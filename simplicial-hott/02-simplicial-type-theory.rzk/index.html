@@ -1,0 +1,2512 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../hott/03-equivalences.rzk/">
+      
+      
+        <link rel="next" href="../03-extension-types.rzk/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+    
+    
+      
+        <title>Simplicial Type Theory - Simplicial HoTT</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/css/rzk-render.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-simplicial-type-theory" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Simplicial HoTT" class="md-header__button md-logo" aria-label="Simplicial HoTT" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Simplicial HoTT
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Simplicial Type Theory
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12c0-2.42-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/LIshy2/sHoTT" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LIshy2/sHoTT
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Simplicial HoTT" class="md-nav__button md-logo" aria-label="Simplicial HoTT" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54Z"/></svg>
+
+    </a>
+    Simplicial HoTT
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/LIshy2/sHoTT" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    LIshy2/sHoTT
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    General
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            General
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STYLEGUIDE/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Code style
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CONTRIBUTORS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contributors
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    HoTT
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            HoTT
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/00-common.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Common
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/01-paths.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Paths
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/02-homotopies.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Homotopies
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/03-equivalences.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Equivalences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/04-half-adjoint-equivalences.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Half Adjoint Equivalences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/05-sigma.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sigma types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/06-contractible.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contractible
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/07-fibers.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Fibers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/08-families-of-maps.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Families of maps
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/09-propositions.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Propositions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/10-trivial-fibrations.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Trivial fibrations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hott/11-homotopy-pullbacks.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Homotopy pullbacks
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Simplicial HoTT
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Simplicial HoTT
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Simplicial Type Theory
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Simplicial Type Theory
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#simplices-and-their-subshapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Simplices and their subshapes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simplices and their subshapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simplices" class="md-nav__link">
+    <span class="md-ellipsis">
+      Simplices
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundaries-of-simplices" class="md-nav__link">
+    <span class="md-ellipsis">
+      Boundaries of simplices
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-2-dimensional-inner-horn" class="md-nav__link">
+    <span class="md-ellipsis">
+      The 2 dimensional inner horn
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-3-dimensional-inner-horns" class="md-nav__link">
+    <span class="md-ellipsis">
+      The 3 dimensional inner horns
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#products" class="md-nav__link">
+    <span class="md-ellipsis">
+      Products
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pushout-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pushout product
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intersections" class="md-nav__link">
+    <span class="md-ellipsis">
+      Intersections
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unions
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-squares" class="md-nav__link">
+    <span class="md-ellipsis">
+      Connection squares
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functorial-comparisons-of-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functorial comparisons of shapes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functorial comparisons of shapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#functorial-retracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functorial retracts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isomorphisms-of-shape-inclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Isomorphisms of shape inclusions
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functorial-retracts-of-shape-inclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functorial retracts of shape inclusions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cubical-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cubical shapes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shape-realizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shape realizations
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shape realizations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependent-functions-on-shape-realizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dependent functions on shape realizations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#n-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      n-shapes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shapes-at-endpoint-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shapes at endpoint 1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monotonicity-of-maps-out-of-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      Monotonicity of maps out of 𝕀
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sections-along-the-form-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sections along the form line
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-extension-types.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Extension Types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-right-orthogonal.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Right Orthogonal Fibrations
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-segal-types.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Segal Types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-2cat-of-segal-types.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    2-Category of Segal Types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-discrete.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Discrete Types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-covariant.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Covariant Families
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-yoneda.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    The Yoneda Lemma
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-rezk-types.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rezk Types
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-adjunctions.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adjunctions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-inner.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Inner Families
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-cocartesian.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Cocartesian Families
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-limits.rzk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Limits and Colimits
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Triangulated Type Theory
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Triangulated Type Theory
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../triangulated/01-modalities.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Modalities
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../triangulated/02-axioms.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Axioms
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../triangulated/03-diruniv.rzk.md" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Directed Univalence in S
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#simplices-and-their-subshapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Simplices and their subshapes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simplices and their subshapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simplices" class="md-nav__link">
+    <span class="md-ellipsis">
+      Simplices
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#boundaries-of-simplices" class="md-nav__link">
+    <span class="md-ellipsis">
+      Boundaries of simplices
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-2-dimensional-inner-horn" class="md-nav__link">
+    <span class="md-ellipsis">
+      The 2 dimensional inner horn
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-3-dimensional-inner-horns" class="md-nav__link">
+    <span class="md-ellipsis">
+      The 3 dimensional inner horns
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#products" class="md-nav__link">
+    <span class="md-ellipsis">
+      Products
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pushout-product" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pushout product
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intersections" class="md-nav__link">
+    <span class="md-ellipsis">
+      Intersections
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Unions
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#connection-squares" class="md-nav__link">
+    <span class="md-ellipsis">
+      Connection squares
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functorial-comparisons-of-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functorial comparisons of shapes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Functorial comparisons of shapes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#functorial-retracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functorial retracts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#isomorphisms-of-shape-inclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Isomorphisms of shape inclusions
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functorial-retracts-of-shape-inclusions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Functorial retracts of shape inclusions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cubical-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cubical shapes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shape-realizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shape realizations
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shape realizations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dependent-functions-on-shape-realizations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dependent functions on shape realizations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#n-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      n-shapes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shapes-at-endpoint-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Shapes at endpoint 1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monotonicity-of-maps-out-of-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      Monotonicity of maps out of 𝕀
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sections-along-the-form-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sections along the form line
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+    <a href="https://github.com/LIshy2/sHoTT/edit/main/src/simplicial-hott/02-simplicial-type-theory.rzk.md" title="Edit this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75L3 17.25Z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="3-simplicial-type-theory">3. Simplicial Type Theory<a class="headerlink" href="#3-simplicial-type-theory" title="Permanent link">&para;</a></h1>
+<p>These formalisations correspond in part to Section 3 of the RS17 paper.</p>
+<p>This is a literate <code>rzk</code> file:</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">#lang</span><span class="p"> </span><span class="s">rzk-1</span>
+</span></code></pre></div>
+<h2 id="simplices-and-their-subshapes">Simplices and their subshapes<a class="headerlink" href="#simplices-and-their-subshapes" title="Permanent link">&para;</a></h2>
+<h3 id="simplices">Simplices<a class="headerlink" href="#simplices" title="Permanent link">&para;</a></h3>
+<div class="language-rzk highlight"><span class="filename">The 1-simplex</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ¹" id="define:Δ¹" style="visibility: visible; position: relative; color: inherit">Δ¹</a></span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  : <span class="kt">2</span> → <span class="kt">TOPE</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  := <span class="p">\ </span>t → <span class="m">TOP</span>
+</span></code></pre></div>
+<div class="language-rzk highlight"><span class="filename">The 2-simplex</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ²" id="define:Δ²" style="visibility: visible; position: relative; color: inherit">Δ²</a></span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span>) → <span class="kt">TOPE</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  := \ (t , s) → s <span class="sx">≤</span> t
+</span></code></pre></div>
+<div class="language-rzk highlight"><span class="filename">The 3-simplex</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ³" id="define:Δ³" style="visibility: visible; position: relative; color: inherit">Δ³</a></span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span> × <span class="kt">2</span>) → <span class="kt">TOPE</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  := \ ((t1 , t2) , t3) → t3 <span class="sx">≤</span> t2 <span class="sx">∧</span> t2 <span class="sx">≤</span> t1
+</span></code></pre></div>
+<h3 id="boundaries-of-simplices">Boundaries of simplices<a class="headerlink" href="#boundaries-of-simplices" title="Permanent link">&para;</a></h3>
+<div class="language-rzk highlight"><span class="filename">The boundary of a 1-simplex</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:∂Δ¹" id="define:∂Δ¹" style="visibility: visible; position: relative; color: inherit">∂Δ¹</a></span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  : Δ¹ → <span class="kt">TOPE</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  := <span class="p">\ </span>t → (t <span class="sx">≡</span> <span class="m">0₂</span> <span class="sx">∨</span> t <span class="sx">≡</span> <span class="m">1₂</span>)
+</span></code></pre></div>
+<div class="language-rzk highlight"><span class="filename">The boundary of a 2-simplex</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:∂Δ²" id="define:∂Δ²" style="visibility: visible; position: relative; color: inherit">∂Δ²</a></span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  : Δ² → <span class="kt">TOPE</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  :=
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    \ (t , s) → (s <span class="sx">≡</span> <span class="m">0₂</span> <span class="sx">∨</span> t <span class="sx">≡</span> <span class="m">1₂</span> <span class="sx">∨</span> s <span class="sx">≡</span> t)
+</span></code></pre></div>
+<h3 id="the-2-dimensional-inner-horn">The 2 dimensional inner horn<a class="headerlink" href="#the-2-dimensional-inner-horn" title="Permanent link">&para;</a></h3>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Λ" id="define:Λ" style="visibility: visible; position: relative; color: inherit">Λ</a></span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span>) → <span class="kt">TOPE</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  := \ (t , s) → (s <span class="sx">≡</span> <span class="m">0₂</span> <span class="sx">∨</span> t <span class="sx">≡</span> <span class="m">1₂</span>)
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Λ²₁" id="define:Λ²₁" style="visibility: visible; position: relative; color: inherit">Λ²₁</a></span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  : Δ² → <span class="kt">TOPE</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>  := \ (s , t) → Λ (s , t)
+</span></code></pre></div>
+<h3 id="the-3-dimensional-inner-horns">The 3 dimensional inner horns<a class="headerlink" href="#the-3-dimensional-inner-horns" title="Permanent link">&para;</a></h3>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Λ³₁" id="define:Λ³₁" style="visibility: visible; position: relative; color: inherit">Λ³₁</a></span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  : Δ³ → <span class="kt">TOPE</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  := \ ((t1 , t2) , t3) → t3 <span class="sx">≡</span> <span class="m">0₂</span> <span class="sx">∨</span> t2 <span class="sx">≡</span> t1 <span class="sx">∨</span> t1 <span class="sx">≡</span> <span class="m">1₂</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Λ³₂" id="define:Λ³₂" style="visibility: visible; position: relative; color: inherit">Λ³₂</a></span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  : Δ³ → <span class="kt">TOPE</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  := \ ((t1 , t2) , t3) → t3 <span class="sx">≡</span> <span class="m">0₂</span> <span class="sx">∨</span> t3 <span class="sx">≡</span> t2 <span class="sx">∨</span> t1 <span class="sx">≡</span> <span class="m">1₂</span>
+</span></code></pre></div>
+<h3 id="products">Products<a class="headerlink" href="#products" title="Permanent link">&para;</a></h3>
+<p>The product of topes defines the product of shapes.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-prod" id="define:shape-prod" style="visibility: visible; position: relative; color: inherit">shape-prod</a></span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  <span class="p">( </span>I J <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  <span class="p">( </span>ψ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>  <span class="p">( </span>χ <span class="p">:</span> J → <span class="kt">TOPE</span>)
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  : ( I × J) → <span class="kt">TOPE</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>  := \ (t , s) → ψ t <span class="sx">∧</span> χ s
+</span></code></pre></div>
+<div class="language-rzk highlight"><span class="filename">The square as a product</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ¹×Δ¹" id="define:Δ¹×Δ¹" style="visibility: visible; position: relative; color: inherit">Δ¹×Δ¹</a></span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span>) → <span class="kt">TOPE</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  := shape-prod <span class="kt">2</span> <span class="kt">2</span> Δ¹ Δ¹
+</span></code></pre></div>
+<div class="language-rzk highlight"><span class="filename">The total boundary of the square</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:∂□" id="define:∂□" style="visibility: visible; position: relative; color: inherit">∂□</a></span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span>) → <span class="kt">TOPE</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>  := \ (t , s) → ((∂Δ¹ t) <span class="sx">∧</span> (Δ¹ s)) <span class="sx">∨</span> ((Δ¹ t) <span class="sx">∧</span> (∂Δ¹ s))
+</span></code></pre></div>
+<div class="language-rzk highlight"><span class="filename">The vertical boundary of the square</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:∂Δ¹×Δ¹" id="define:∂Δ¹×Δ¹" style="visibility: visible; position: relative; color: inherit">∂Δ¹×Δ¹</a></span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span>) → <span class="kt">TOPE</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>  := shape-prod <span class="kt">2</span> <span class="kt">2</span> ∂Δ¹ Δ¹
+</span></code></pre></div>
+<div class="language-rzk highlight"><span class="filename">The horizontal boundary of the square</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ¹×∂Δ¹" id="define:Δ¹×∂Δ¹" style="visibility: visible; position: relative; color: inherit">Δ¹×∂Δ¹</a></span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span>) → <span class="kt">TOPE</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>  := shape-prod <span class="kt">2</span> <span class="kt">2</span> Δ¹ ∂Δ¹
+</span></code></pre></div>
+<div class="language-rzk highlight"><span class="filename">The prism from a 2-simplex in an arrow type</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ²×Δ¹" id="define:Δ²×Δ¹" style="visibility: visible; position: relative; color: inherit">Δ²×Δ¹</a></span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span> × <span class="kt">2</span>) → <span class="kt">TOPE</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  := shape-prod (<span class="kt">2</span> × <span class="kt">2</span>) <span class="kt">2</span> Δ² Δ¹
+</span></code></pre></div>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ³×Δ²" id="define:Δ³×Δ²" style="visibility: visible; position: relative; color: inherit">Δ³×Δ²</a></span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>  : ( ( <span class="kt">2</span> × <span class="kt">2</span> × <span class="kt">2</span>) × (<span class="kt">2</span> × <span class="kt">2</span>)) → <span class="kt">TOPE</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>  := shape-prod (<span class="kt">2</span> × <span class="kt">2</span> × <span class="kt">2</span>) (<span class="kt">2</span> × <span class="kt">2</span>) Δ³ Δ²
+</span></code></pre></div>
+<p>Maps out of <span class="arithmatex">\(Δ²\)</span> are a retract of maps out of <span class="arithmatex">\(Δ¹×Δ¹\)</span>.</p>
+<div class="language-rzk highlight"><span class="filename">RS17, Proposition 3.6</span><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ²-is-retract-Δ¹×Δ¹" id="define:Δ²-is-retract-Δ¹×Δ¹" style="visibility: visible; position: relative; color: inherit">Δ²-is-retract-Δ¹×Δ¹</a></span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>  : is-retract-of (Δ² → A) (Δ¹×Δ¹ → A)
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>  :=
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    ( ( <span class="p">\ </span>f → \ (t , s) →
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>        <span class="s">recOR</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>          ( t <span class="sx">≤</span> s ↦ f (t , t)
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>          , s <span class="sx">≤</span> t ↦ f (t , s)))
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    , ( ( <span class="p">\ </span>f → <span class="p">\ </span>ts → f ts) , <span class="p">\ </span>_ → <span class="s">refl</span>))
+</span></code></pre></div>
+<p>Maps out of <span class="arithmatex">\(Δ³\)</span> are a retract of maps out of <span class="arithmatex">\(Δ²×Δ¹\)</span>.</p>
+<div class="language-rzk highlight"><span class="filename">RS17, Proposition 3.7</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ³-is-retract-Δ²×Δ¹-retraction" id="define:Δ³-is-retract-Δ²×Δ¹-retraction" style="visibility: visible; position: relative; color: inherit">Δ³-is-retract-Δ²×Δ¹-retraction</a></span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>  : ( Δ²×Δ¹ → A) → (Δ³ → A)
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>  := <span class="p">\ </span>f → \ ((t1 , t2) , t3) → f ((t1 , t3) , t2)
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ³-is-retract-Δ²×Δ¹-section" id="define:Δ³-is-retract-Δ²×Δ¹-section" style="visibility: visible; position: relative; color: inherit">Δ³-is-retract-Δ²×Δ¹-section</a></span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>  : ( Δ³ → A) → (Δ²×Δ¹ → A)
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>  :=
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>    <span class="p">\ </span>f → \ ((t1 , t2) , t3) →
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="s">recOR</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>      ( t3 <span class="sx">≤</span> t2 ↦ f ((t1 , t2) , t2)
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>      , t2 <span class="sx">≤</span> t3 ↦
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>          <span class="s">recOR</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>            ( t3 <span class="sx">≤</span> t1 ↦ f ((t1 , t3) , t2)
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a>            , t1 <span class="sx">≤</span> t3 ↦ f ((t1 , t1) , t2)))
+</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a>
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:Δ³-is-retract-Δ²×Δ¹" id="define:Δ³-is-retract-Δ²×Δ¹" style="visibility: visible; position: relative; color: inherit">Δ³-is-retract-Δ²×Δ¹</a></span>
+</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-16-20"><a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a>  : is-retract-of (Δ³ → A) (Δ²×Δ¹ → A)
+</span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a>  :=
+</span><span id="__span-16-22"><a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a>    ( Δ³-is-retract-Δ²×Δ¹-section A
+</span><span id="__span-16-23"><a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>    , ( Δ³-is-retract-Δ²×Δ¹-retraction A , <span class="p">\ </span>_ → <span class="s">refl</span>))
+</span></code></pre></div>
+<h3 id="pushout-product">Pushout product<a class="headerlink" href="#pushout-product" title="Permanent link">&para;</a></h3>
+<p>Pushout product Φ×ζ ∪_{Φ×χ} ψ×χ of Φ ↪ ψ and χ ↪ ζ, domain of the co-gap map.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-pushout-prod" id="define:shape-pushout-prod" style="visibility: visible; position: relative; color: inherit">shape-pushout-prod</a></span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>  <span class="p">( </span>I J <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>  <span class="p">( </span>ψ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>  <span class="p">( </span>Φ <span class="p">:</span> ψ → <span class="kt">TOPE</span>)
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>  <span class="p">( </span>ζ <span class="p">:</span> J → <span class="kt">TOPE</span>)
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>  <span class="p">( </span>χ <span class="p">:</span> ζ → <span class="kt">TOPE</span>)
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>  : ( shape-prod I J ψ ζ) → <span class="kt">TOPE</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>  := \ (t , s) → (Φ t <span class="sx">∧</span> ζ s) <span class="sx">∨</span> (ψ t <span class="sx">∧</span> χ s)
+</span></code></pre></div>
+<h3 id="intersections">Intersections<a class="headerlink" href="#intersections" title="Permanent link">&para;</a></h3>
+<p>The intersection of shapes is defined by conjunction on topes.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-intersection" id="define:shape-intersection" style="visibility: visible; position: relative; color: inherit">shape-intersection</a></span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>  <span class="p">( </span>ψ χ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>  : I → <span class="kt">TOPE</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>  := <span class="p">\ </span>t → ψ t <span class="sx">∧</span> χ t
+</span></code></pre></div>
+<h3 id="unions">Unions<a class="headerlink" href="#unions" title="Permanent link">&para;</a></h3>
+<p>The union of shapes is defined by disjunction on topes.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-union" id="define:shape-union" style="visibility: visible; position: relative; color: inherit">shape-union</a></span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>  <span class="p">( </span>ψ χ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>  : I → <span class="kt">TOPE</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>  := <span class="p">\ </span>t → ψ t <span class="sx">∨</span> χ t
+</span></code></pre></div>
+<h3 id="connection-squares">Connection squares<a class="headerlink" href="#connection-squares" title="Permanent link">&para;</a></h3>
+<!-- This is manually adjusted diagram (hopefully fully supported in the future by rzk) -->
+<p><svg class="rzk-render" viewBox="-175 -100 350 375" width="150" height="150">
+  <path d="M -99.0358460500274 -31.444756515260025 L -89.86020976982607 109.04996702489628 L 78.85622687537837 109.04996702489628 Z" style="fill: purple; opacity: 0.2"><title>f</title></path>
+  <text x="-36.6799429814917" y="62.21839251151084" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke"></text>
+  <path d="M -88.57160646618001 -39.70915201762215 L 98.4961027394271 -39.70915201762215 L 89.32046645922577 100.78557152253414 Z" style="fill: purple; opacity: 0.2"><title>f</title></path>
+  <text x="33.08165424415762" y="7.122422495763279" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke"></text>
+  <polyline points="-108.73641627786154,-28.016064827507464 -100.54837539908667,97.35687983478158" stroke="purple" stroke-width="3" marker-end="url(#arrow)"><title>f</title></polyline>
+  <text x="-104.6423958384741" y="34.67040750363706" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">f</text>
+  <polyline points="-90.03982894447489,-47.97354751998429 90.03982894447466,-47.97354751998429" stroke="purple" stroke-width="3" marker-end="url(#arrow)"><title>f</title></polyline>
+  <text x="-1.1368683772161603e-13" y="-47.97354751998429" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">f</text>
+  <polyline points="-94.34447446980596,-35.57774791227483 83.54960825780415,104.91856291954896" stroke="purple" stroke-width="3" marker-end="url(#arrow)"></polyline>
+  <text x="-5.3974331060009035" y="34.670407503637065" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">f</text>
+  <polyline points="-79.24496273247331,114.31436252725841 79.24496273247308,114.31436252725841" stroke="purple" stroke-width="3"></polyline>
+  <polyline points="-79.24496273247331,120.31436252725841 79.24496273247308,120.31436252725841" stroke="purple" stroke-width="3"></polyline>
+  <text x="-1.1368683772161603e-13" y="117.31436252725841" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke"></text>
+  <polyline points="105.73641627786131,-28.016064827507464  97.54837539908644,97.35687983478158" stroke="purple" stroke-width="3"></polyline>
+  <polyline points="111.73641627786131,-28.016064827507464 103.54837539908644,97.35687983478158" stroke="purple" stroke-width="3"></polyline>
+  <text x="104.64239583847387" y="34.67040750363706" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke"></text>
+  <text x="-110.03982894447489" y="-47.97354751998429" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">•</text>
+  <text x="-99.24496273247331" y="117.31436252725841" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">•</text>
+  <text x="110.03982894447466" y="-47.97354751998429" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">•</text>
+  <text x="99.24496273247308" y="117.31436252725841" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">•</text>
+</svg></p>
+<div class="language-rzk highlight"><span class="filename">RS17 Proposition 3.5(a)</span><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kr">#define</span><span class="p"> </span><span class="nf"><a href="#define:join-square-arrow" id="define:join-square-arrow" style="visibility: visible; position: relative; color: inherit">join-square-arrow</a></span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>  <span class="p">( </span>f <span class="p">:</span> <span class="kt">2</span> → A)
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span>) → A
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>  := \ (t , s) → <span class="s">recOR</span> (t <span class="sx">≤</span> s ↦ f s , s <span class="sx">≤</span> t ↦ f t)
+</span></code></pre></div>
+<!-- This is manually adjusted diagram (hopefully fully supported in the future by rzk) -->
+<p><svg class="rzk-render" viewBox="-175 -100 350 375" width="150" height="150">
+  <path d="M -99.0358460500274 -31.444756515260025 L -89.86020976982607 109.04996702489628 L 78.85622687537837 109.04996702489628 Z" style="fill: purple; opacity: 0.2"><title>f</title></path>
+  <text x="-36.6799429814917" y="62.21839251151084" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke"></text>
+  <path d="M -88.57160646618001 -39.70915201762215 L 98.4961027394271 -39.70915201762215 L 89.32046645922577 100.78557152253414 Z" style="fill: purple; opacity: 0.2"><title>f</title></path>
+  <text x="33.08165424415762" y="7.122422495763279" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke"></text>
+  <polyline points="-105.73641627786154,-28.016064827507464 -97.54837539908667,97.35687983478158" stroke="purple" stroke-width="3"></polyline>
+  <polyline points="-111.73641627786154,-28.016064827507464 -103.54837539908667,97.35687983478158" stroke="purple" stroke-width="3"></polyline>
+  <text x="-104.6423958384741" y="34.67040750363706" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke"></text>
+  <polyline points="-90.03982894447489,-44.97354751998429 90.03982894447466,-44.97354751998429" stroke="purple" stroke-width="3"></polyline>
+  <polyline points="-90.03982894447489,-50.97354751998429 90.03982894447466,-50.97354751998429" stroke="purple" stroke-width="3"></polyline>
+  <text x="-1.1368683772161603e-13" y="-47.97354751998429" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke"></text>
+  <polyline points="-94.34447446980596,-35.57774791227483 83.54960825780415,104.91856291954896" stroke="purple" stroke-width="3" marker-end="url(#arrow)"></polyline>
+  <text x="-5.3974331060009035" y="34.670407503637065" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">f</text>
+  <polyline points="-79.24496273247331,117.31436252725841 79.24496273247308,117.31436252725841" stroke="purple" stroke-width="3" marker-end="url(#arrow)"></polyline>
+  <text x="-1.1368683772161603e-13" y="117.31436252725841" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">f</text>
+  <polyline points="108.73641627786131,-28.016064827507464 100.54837539908644,97.35687983478158" stroke="purple" stroke-width="3" marker-end="url(#arrow)"></polyline>
+  <text x="104.64239583847387" y="34.67040750363706" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">f</text>
+  <text x="-110.03982894447489" y="-47.97354751998429" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">•</text>
+  <text x="-99.24496273247331" y="117.31436252725841" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">•</text>
+  <text x="110.03982894447466" y="-47.97354751998429" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">•</text>
+  <text x="99.24496273247308" y="117.31436252725841" fill="purple" stroke="white" stroke-width="10" stroke-opacity=".8" paint-order="stroke">•</text>
+</svg></p>
+<div class="language-rzk highlight"><span class="filename">RS17 Proposition 3.5(b)</span><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kr">#define</span><span class="p"> </span><span class="nf"><a href="#define:meet-square-arrow" id="define:meet-square-arrow" style="visibility: visible; position: relative; color: inherit">meet-square-arrow</a></span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>  <span class="p">( </span>f <span class="p">:</span> <span class="kt">2</span> → A)
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a>  : ( <span class="kt">2</span> × <span class="kt">2</span>) → A
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a>  := \ (t , s) → <span class="s">recOR</span> (t <span class="sx">≤</span> s ↦ f t , s <span class="sx">≤</span> t ↦ f s)
+</span></code></pre></div>
+<!-- Definitions for the SVG images above -->
+<p><svg width="0" height="0">
+  <defs>
+    <style data-bx-fonts="Noto Serif">@import url(https://fonts.googleapis.com/css2?family=Noto+Serif&amp;display=swap);</style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5"
+      markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 2 L 5 5 L 0 8 z" stroke="black" fill="black" />
+    </marker>
+  </defs>
+<br />
+<style>
+    text, textPath {
+      font-family: Noto Serif;
+      font-size: 28px;
+      dominant-baseline: middle;
+      text-anchor: middle;
+    }
+  </style></p>
+<p></svg></p>
+<h2 id="functorial-comparisons-of-shapes">Functorial comparisons of shapes<a class="headerlink" href="#functorial-comparisons-of-shapes" title="Permanent link">&para;</a></h2>
+<h3 id="functorial-retracts">Functorial retracts<a class="headerlink" href="#functorial-retracts" title="Permanent link">&para;</a></h3>
+<p>For a subshape <code>ϕ ⊂ ψ</code> we have an easy way of stating that it is a retract in a
+strict and functorial way. Intuitively this happens when there is a map from <code>ψ</code>
+to <code>ϕ</code> that fixes the subshape <code>ψ</code>. But in the definition below we actually ask
+for a section of the family of extensions of a function <code>ϕ → A</code> to a function
+<code>ψ → A</code> and we ask for this section to be natural in the type <code>A</code>.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-functorial-shape-retract" id="define:is-functorial-shape-retract" style="visibility: visible; position: relative; color: inherit">is-functorial-shape-retract</a></span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>  <span class="p">( </span>ψ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a>  <span class="p">( </span>ϕ <span class="p">:</span> ψ → <span class="kt">TOPE</span>)
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>  : <span class="kt">U</span>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a>  :=
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>    <span class="p">( </span>A&#39; <span class="p">:</span> <span class="kt">U</span>) → <span class="p">(</span>A <span class="p">:</span> <span class="kt">U</span>) → <span class="p">(</span>α <span class="p">:</span> A&#39; → A)
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a>  → has-section-family-over-map
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a>      ( ϕ → A&#39;) <span class="p">(</span>\ f → (t <span class="p">:</span> ψ) → A&#39; [ϕ t ↦ f t])
+</span><span id="__span-22-10"><a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a>      ( ϕ → A) <span class="p">(</span>\ f → (t <span class="p">:</span> ψ) → A [ϕ t ↦ f t])
+</span><span id="__span-22-11"><a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a>      ( <span class="p">\ </span>f t → α (f t))
+</span><span id="__span-22-12"><a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a>      ( <span class="p">\ </span>_ g t → α (g t))
+</span></code></pre></div>
+<p>For example, this applies to <code>Δ² ⊂ Δ¹×Δ¹</code>.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-functorial-retract-Δ²-Δ¹×Δ¹" id="define:is-functorial-retract-Δ²-Δ¹×Δ¹" style="visibility: visible; position: relative; color: inherit">is-functorial-retract-Δ²-Δ¹×Δ¹</a></span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>  : is-functorial-shape-retract (<span class="kt">2</span> × <span class="kt">2</span>) (Δ¹×Δ¹) (Δ²)
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>  :=
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a>    <span class="p">\ </span>A&#39; A α →
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a>      ( ( <span class="s">first</span> (Δ²-is-retract-Δ¹×Δ¹ A&#39;) , <span class="s">first</span> (Δ²-is-retract-Δ¹×Δ¹ A))
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a>        , <span class="p">\ </span>a&#39; → <span class="s">refl</span>)
+</span></code></pre></div>
+<p>Every functorial shape retract automatically induces a section when restricting
+to diagrams extending a fixed diagram <code>σ': ϕ → A'</code> (or, respectively, its image
+<code>ϕ → A</code> under α).</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:relativize-is-functorial-shape-retract" id="define:relativize-is-functorial-shape-retract" style="visibility: visible; position: relative; color: inherit">relativize-is-functorial-shape-retract</a></span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>  <span class="p">( </span>ψ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a>  <span class="p">( </span>χ <span class="p">:</span> ψ → <span class="kt">TOPE</span>)
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a>  <span class="p">( </span>is-fretract-ψ-χ <span class="p">:</span> is-functorial-shape-retract I ψ χ)
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a>  <span class="p">( </span>ϕ <span class="p">:</span> χ → <span class="kt">TOPE</span>)
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>  <span class="p">( </span>A&#39; A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>  <span class="p">( </span>α <span class="p">:</span> A&#39; → A)
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a>  <span class="p">( </span>σ&#39; <span class="p">:</span> ϕ → A&#39;)
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>  : has-section-family-over-map
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a>      <span class="p">( </span>( t <span class="p">:</span> χ) → A&#39; [ϕ t ↦ σ&#39; t])
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a>      <span class="p">( </span>\ τ&#39; → (t <span class="p">:</span> ψ) → A&#39; [χ t ↦ τ&#39; t])
+</span><span id="__span-24-13"><a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a>      <span class="p">( </span>( t <span class="p">:</span> χ) → A [ϕ t ↦ α (σ&#39; t)])
+</span><span id="__span-24-14"><a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a>      <span class="p">( </span>\ τ → (t <span class="p">:</span> ψ) → A [χ t ↦ τ t])
+</span><span id="__span-24-15"><a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a>      ( <span class="p">\ </span>τ&#39; t → α (τ&#39; t))
+</span><span id="__span-24-16"><a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a>      ( <span class="p">\ </span>_ υ&#39; t → α (υ&#39; t))
+</span><span id="__span-24-17"><a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a>  :=
+</span><span id="__span-24-18"><a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a>    ( ( <span class="p">\ </span>τ&#39; → <span class="s">first</span> (<span class="s">first</span> (is-fretract-ψ-χ A&#39; A α)) τ&#39;
+</span><span id="__span-24-19"><a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a>      , <span class="p">\ </span>τ → <span class="s">second</span> (<span class="s">first</span> (is-fretract-ψ-χ A&#39; A α)) τ
+</span><span id="__span-24-20"><a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a>      )
+</span><span id="__span-24-21"><a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a>    , <span class="p">\ </span>τ&#39; → <span class="s">second</span> (is-fretract-ψ-χ A&#39; A α) τ&#39;
+</span><span id="__span-24-22"><a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a>    )
+</span></code></pre></div>
+<h3 id="isomorphisms-of-shape-inclusions">Isomorphisms of shape inclusions<a class="headerlink" href="#isomorphisms-of-shape-inclusions" title="Permanent link">&para;</a></h3>
+<p>Consider two shape inclusions <code>ϕ ⊂ ψ</code> and <code>ζ ⊂ χ</code>. We want to express the fact
+that there is an isomorphism <code>ψ ≅ χ</code> of shapes which restricts to an isomorphism
+<code>ϕ ≅ ζ</code>. Since shapes are not types themselves, the best we can currently do is
+describe this isomorphism on representables.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:isomorphism-shape-inclusions" id="define:isomorphism-shape-inclusions" style="visibility: visible; position: relative; color: inherit">isomorphism-shape-inclusions</a></span>
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>  <span class="p">( </span>ψ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a>  <span class="p">( </span>ϕ <span class="p">:</span> ψ → <span class="kt">TOPE</span>)
+</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a>  <span class="p">( </span>J <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a>  <span class="p">( </span>χ <span class="p">:</span> J → <span class="kt">TOPE</span>)
+</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a>  <span class="p">( </span>ζ <span class="p">:</span> χ → <span class="kt">TOPE</span>)
+</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a>  : <span class="kt">U</span>
+</span><span id="__span-25-9"><a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a>  :=
+</span><span id="__span-25-10"><a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a>    <span class="p">( </span>Σ ( f <span class="p">:</span> <span class="p">(</span>A <span class="p">:</span> <span class="kt">U</span>) → Equiv (ζ → A) (ϕ → A))
+</span><span id="__span-25-11"><a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a>      , <span class="p">( </span>( A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-25-12"><a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a>        → <span class="p">( </span>σ <span class="p">:</span> ζ → A)
+</span><span id="__span-25-13"><a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a>        → <span class="p">( </span>Equiv
+</span><span id="__span-25-14"><a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a>            ( ( t <span class="p">:</span> χ) → A [ζ t ↦ σ t])
+</span><span id="__span-25-15"><a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a>            <span class="p">( </span>( t <span class="p">:</span> ψ) → A [ϕ t ↦ <span class="s">first</span> (f A) σ t]))))
+</span><span id="__span-25-16"><a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a>
+</span><span id="__span-25-17"><a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:functorial-isomorphism-shape-inclusions" id="define:functorial-isomorphism-shape-inclusions" style="visibility: visible; position: relative; color: inherit">functorial-isomorphism-shape-inclusions</a></span>
+</span><span id="__span-25-18"><a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-25-19"><a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a>  <span class="p">( </span>ψ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-25-20"><a id="__codelineno-25-20" name="__codelineno-25-20" href="#__codelineno-25-20"></a>  <span class="p">( </span>ϕ <span class="p">:</span> ψ → <span class="kt">TOPE</span>)
+</span><span id="__span-25-21"><a id="__codelineno-25-21" name="__codelineno-25-21" href="#__codelineno-25-21"></a>  <span class="p">( </span>J <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-25-22"><a id="__codelineno-25-22" name="__codelineno-25-22" href="#__codelineno-25-22"></a>  <span class="p">( </span>χ <span class="p">:</span> J → <span class="kt">TOPE</span>)
+</span><span id="__span-25-23"><a id="__codelineno-25-23" name="__codelineno-25-23" href="#__codelineno-25-23"></a>  <span class="p">( </span>ζ <span class="p">:</span> χ → <span class="kt">TOPE</span>)
+</span><span id="__span-25-24"><a id="__codelineno-25-24" name="__codelineno-25-24" href="#__codelineno-25-24"></a>  : <span class="kt">U</span>
+</span><span id="__span-25-25"><a id="__codelineno-25-25" name="__codelineno-25-25" href="#__codelineno-25-25"></a>  :=
+</span><span id="__span-25-26"><a id="__codelineno-25-26" name="__codelineno-25-26" href="#__codelineno-25-26"></a>  <span class="kt">Σ</span> ( ( f , F) : isomorphism-shape-inclusions I ψ ϕ J χ ζ)
+</span><span id="__span-25-27"><a id="__codelineno-25-27" name="__codelineno-25-27" href="#__codelineno-25-27"></a>  , <span class="p">( </span>Σ ( e
+</span><span id="__span-25-28"><a id="__codelineno-25-28" name="__codelineno-25-28" href="#__codelineno-25-28"></a> <span class="p">:</span> <span class="p">( </span>A&#39; <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-25-29"><a id="__codelineno-25-29" name="__codelineno-25-29" href="#__codelineno-25-29"></a>        → <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-25-30"><a id="__codelineno-25-30" name="__codelineno-25-30" href="#__codelineno-25-30"></a>        → <span class="p">( </span>α <span class="p">:</span> A&#39; → A)
+</span><span id="__span-25-31"><a id="__codelineno-25-31" name="__codelineno-25-31" href="#__codelineno-25-31"></a>        → <span class="p">( </span>σ&#39; <span class="p">:</span> ζ → A&#39;)
+</span><span id="__span-25-32"><a id="__codelineno-25-32" name="__codelineno-25-32" href="#__codelineno-25-32"></a>        → <span class="p">( </span>( \ (t <span class="p">:</span> I | ϕ t) → α (<span class="s">first</span> (f A&#39;) σ&#39; t))
+</span><span id="__span-25-33"><a id="__codelineno-25-33" name="__codelineno-25-33" href="#__codelineno-25-33"></a>          = ( <span class="s">first</span> (f A) (<span class="p">\ </span>t → α (σ&#39; t)))))
+</span><span id="__span-25-34"><a id="__codelineno-25-34" name="__codelineno-25-34" href="#__codelineno-25-34"></a>      , <span class="p">( </span>( A&#39; <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-25-35"><a id="__codelineno-25-35" name="__codelineno-25-35" href="#__codelineno-25-35"></a>        → <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-25-36"><a id="__codelineno-25-36" name="__codelineno-25-36" href="#__codelineno-25-36"></a>        → <span class="p">( </span>α <span class="p">:</span> A&#39; → A)
+</span><span id="__span-25-37"><a id="__codelineno-25-37" name="__codelineno-25-37" href="#__codelineno-25-37"></a>        → <span class="p">( </span>σ&#39; <span class="p">:</span> ζ → A&#39;)
+</span><span id="__span-25-38"><a id="__codelineno-25-38" name="__codelineno-25-38" href="#__codelineno-25-38"></a>        → <span class="p">( </span>τ&#39; <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> χ) → A&#39; [ζ t ↦ σ&#39; t])
+</span><span id="__span-25-39"><a id="__codelineno-25-39" name="__codelineno-25-39" href="#__codelineno-25-39"></a>        → ( ( transport (ϕ → A) <span class="p">(</span>\ σ → (t <span class="p">:</span> ψ) → A [ϕ t ↦ σ t])
+</span><span id="__span-25-40"><a id="__codelineno-25-40" name="__codelineno-25-40" href="#__codelineno-25-40"></a>              <span class="p">( </span>\ (t <span class="p">:</span> I | ϕ t) → α (<span class="s">first</span> (f A&#39;) σ&#39; t))
+</span><span id="__span-25-41"><a id="__codelineno-25-41" name="__codelineno-25-41" href="#__codelineno-25-41"></a>              ( <span class="s">first</span> (f A) (<span class="p">\ </span>t → α (σ&#39; t)))
+</span><span id="__span-25-42"><a id="__codelineno-25-42" name="__codelineno-25-42" href="#__codelineno-25-42"></a>              ( e A&#39; A α σ&#39;)
+</span><span id="__span-25-43"><a id="__codelineno-25-43" name="__codelineno-25-43" href="#__codelineno-25-43"></a>              <span class="p">( </span>\ (t <span class="p">:</span> ψ) → α (<span class="s">first</span> (F A&#39; σ&#39;) τ&#39; t)))
+</span><span id="__span-25-44"><a id="__codelineno-25-44" name="__codelineno-25-44" href="#__codelineno-25-44"></a>            = <span class="p">( </span>first (F A (\ (t <span class="p">:</span> ζ) → α (σ&#39; t))) <span class="p">(</span>\ (t <span class="p">:</span> χ) → α (τ&#39; t))))))
+</span></code></pre></div>
+<p>In practice, the isomorphisms are usually given via an explicit formula, which
+would define a map <code>ψ → ϕ</code> if <code>ψ</code> and <code>ϕ</code> were themselves types. In this case
+all the coherences are just <code>refl</code>, hence it is easy to produce a term of type
+<code>functorial-isomorphism-shape-inclusions I ψ ϕ J χ ζ</code>.</p>
+<p>For example, consider the two shape inclusions <code>{0} ⊂ Δ¹</code> (subshapes of <code>2</code>) and
+<code>{1} ⊂ right-leg-of-Λ</code> (subshapes of <code>2 × 2</code>), where</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:right-leg-of-Λ" id="define:right-leg-of-Λ" style="visibility: visible; position: relative; color: inherit">right-leg-of-Λ</a></span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>  : Λ → <span class="kt">TOPE</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>  := \ (t , s) → t <span class="sx">≡</span> <span class="m">1₂</span>
+</span></code></pre></div>
+<p>These two shape inclusions are canonically isomorphic via the formulas</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>-- not valid rzk code
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>#def f : Δ¹ → right-leg-of-Λ
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>  \ s → (1₂ , s)
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>#def g : right-leg-of-Λ → Δ¹
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>  \ (t , s) → s
+</span></code></pre></div>
+<p>We turn these formulas into a functorial shape inclusion as follows.
+Unfortunately we have to repeat the same formula multiple times, leading to some
+ugly boilerplate code.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:isomorphism-0-Δ¹-1-right-leg-of-Λ" id="define:isomorphism-0-Δ¹-1-right-leg-of-Λ" style="visibility: visible; position: relative; color: inherit">isomorphism-0-Δ¹-1-right-leg-of-Λ</a></span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>  : isomorphism-shape-inclusions
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>    ( <span class="kt">2</span> × <span class="kt">2</span>) (<span class="p">\ </span>ts → right-leg-of-Λ ts) (\ (t , s) → t <span class="sx">≡</span> <span class="m">1₂</span> <span class="sx">∧</span> s <span class="sx">≡</span> <span class="m">0₂</span>)
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a>    <span class="kt">2</span> Δ¹ (<span class="p">\ </span>t → t <span class="sx">≡</span> <span class="m">0₂</span>)
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>  :=
+</span><span id="__span-28-6"><a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a>    ( <span class="p">\ </span>A →
+</span><span id="__span-28-7"><a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a>      ( <span class="p">\ </span>τ (t , s) → τ s
+</span><span id="__span-28-8"><a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a>      , ( ( <span class="p">\ </span>υ s → υ (<span class="m">1₂</span> , s) , <span class="p">\ </span>_ → <span class="s">refl</span>)
+</span><span id="__span-28-9"><a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a>        , ( <span class="p">\ </span>υ s → υ (<span class="m">1₂</span> , s) , <span class="p">\ </span>_ → <span class="s">refl</span>)))
+</span><span id="__span-28-10"><a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a>    , <span class="p">\ </span>A _ →
+</span><span id="__span-28-11"><a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a>      ( <span class="p">\ </span>τ (t , s) → τ s
+</span><span id="__span-28-12"><a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a>      , ( ( <span class="p">\ </span>υ s → υ (<span class="m">1₂</span> , s) , <span class="p">\ </span>_ → <span class="s">refl</span>)
+</span><span id="__span-28-13"><a id="__codelineno-28-13" name="__codelineno-28-13" href="#__codelineno-28-13"></a>        , ( <span class="p">\ </span>υ s → υ (<span class="m">1₂</span> , s) , <span class="p">\ </span>_ → <span class="s">refl</span>))))
+</span><span id="__span-28-14"><a id="__codelineno-28-14" name="__codelineno-28-14" href="#__codelineno-28-14"></a>
+</span><span id="__span-28-15"><a id="__codelineno-28-15" name="__codelineno-28-15" href="#__codelineno-28-15"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:functorial-isomorphism-0-Δ¹-1-right-leg-of-Λ" id="define:functorial-isomorphism-0-Δ¹-1-right-leg-of-Λ" style="visibility: visible; position: relative; color: inherit">functorial-isomorphism-0-Δ¹-1-right-leg-of-Λ</a></span>
+</span><span id="__span-28-16"><a id="__codelineno-28-16" name="__codelineno-28-16" href="#__codelineno-28-16"></a>  : functorial-isomorphism-shape-inclusions
+</span><span id="__span-28-17"><a id="__codelineno-28-17" name="__codelineno-28-17" href="#__codelineno-28-17"></a>    ( <span class="kt">2</span> × <span class="kt">2</span>) (<span class="p">\ </span>ts → right-leg-of-Λ ts) (\ (t , s) → t <span class="sx">≡</span> <span class="m">1₂</span> <span class="sx">∧</span> s <span class="sx">≡</span> <span class="m">0₂</span>)
+</span><span id="__span-28-18"><a id="__codelineno-28-18" name="__codelineno-28-18" href="#__codelineno-28-18"></a>    <span class="kt">2</span> Δ¹ (<span class="p">\ </span>t → t <span class="sx">≡</span> <span class="m">0₂</span>)
+</span><span id="__span-28-19"><a id="__codelineno-28-19" name="__codelineno-28-19" href="#__codelineno-28-19"></a>  :=
+</span><span id="__span-28-20"><a id="__codelineno-28-20" name="__codelineno-28-20" href="#__codelineno-28-20"></a>    ( isomorphism-0-Δ¹-1-right-leg-of-Λ
+</span><span id="__span-28-21"><a id="__codelineno-28-21" name="__codelineno-28-21" href="#__codelineno-28-21"></a>    , ( <span class="p">\ </span>_ _ _ _ → <span class="s">refl</span> , <span class="p">\ </span>_ _ _ _ _ → <span class="s">refl</span>))
+</span></code></pre></div>
+<h3 id="functorial-retracts-of-shape-inclusions">Functorial retracts of shape inclusions<a class="headerlink" href="#functorial-retracts-of-shape-inclusions" title="Permanent link">&para;</a></h3>
+<p>We want to express what it means for a shape inclusion <code>ζ ⊂ χ</code> to be a retract
+of another shape inclusion <code>ϕ ⊂ ψ</code>.</p>
+<p>If these shapes were types, we would require a commutative diagram</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ζ ⊂ χ
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>↓   ↓
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a>ϕ ⊂ ψ
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a>↓   ↓
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a>ζ ⊂ χ
+</span></code></pre></div>
+<p>such that the vertical composites are the identity. As before, we cannot say
+this directly; instead we express this property on representables. Since the
+upper vertical maps are necessarily monomorphisms, we may we may assume up to
+isomorphism (which we already dealt with) that <code>ζ ⊂ χ</code> are actual subshapes of
+<code>ϕ ⊂ ψ</code>.</p>
+<p>We observe that we must have <code>ζ = χ ∧ ϕ</code>. Thus we have the following setting:</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nd">#section</span><span class="n"> retracts-shape-inclusions</span>
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="kr">#variable</span><span class="p"> </span>I : <span class="kt">CUBE</span>
+</span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a><span class="kr">#variable</span><span class="p"> </span>ψ : I → <span class="kt">TOPE</span>
+</span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a><span class="kr">#variables</span><span class="p"> </span>ϕ χ : ψ → <span class="kt">TOPE</span>
+</span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a><span class="c">-- ζ := χ ∧ ϕ</span>
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>
+</span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:retract-shape-inclusion" id="define:retract-shape-inclusion" style="visibility: visible; position: relative; color: inherit">retract-shape-inclusion</a></span>
+</span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>  : <span class="kt">U</span>
+</span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a>  :=
+</span><span id="__span-30-11"><a id="__codelineno-30-11" name="__codelineno-30-11" href="#__codelineno-30-11"></a>  <span class="kt">Σ</span> <span class="p">( </span>s
+</span><span id="__span-30-12"><a id="__codelineno-30-12" name="__codelineno-30-12" href="#__codelineno-30-12"></a> <span class="p">:</span> <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-30-13"><a id="__codelineno-30-13" name="__codelineno-30-13" href="#__codelineno-30-13"></a>    → <span class="p">( </span>σ <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> I | χ t <span class="sx">∧</span> ϕ t) → A)
+</span><span id="__span-30-14"><a id="__codelineno-30-14" name="__codelineno-30-14" href="#__codelineno-30-14"></a>    → <span class="p">( </span>t <span class="p">:</span> ϕ)
+</span><span id="__span-30-15"><a id="__codelineno-30-15" name="__codelineno-30-15" href="#__codelineno-30-15"></a>    → A [ χ t <span class="sx">∧</span> ϕ t ↦ σ t])
+</span><span id="__span-30-16"><a id="__codelineno-30-16" name="__codelineno-30-16" href="#__codelineno-30-16"></a>  , <span class="p">( </span>( A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-30-17"><a id="__codelineno-30-17" name="__codelineno-30-17" href="#__codelineno-30-17"></a>    → <span class="p">( </span>σ <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> I | χ t <span class="sx">∧</span> ϕ t) → A)
+</span><span id="__span-30-18"><a id="__codelineno-30-18" name="__codelineno-30-18" href="#__codelineno-30-18"></a>    → <span class="p">( </span>τ <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> χ) → A [χ t <span class="sx">∧</span> ϕ t ↦ σ t])
+</span><span id="__span-30-19"><a id="__codelineno-30-19" name="__codelineno-30-19" href="#__codelineno-30-19"></a>    → <span class="p">( </span>t <span class="p">:</span> ψ)
+</span><span id="__span-30-20"><a id="__codelineno-30-20" name="__codelineno-30-20" href="#__codelineno-30-20"></a>    → A [χ t ↦ τ t , ϕ t ↦ s A σ t])
+</span><span id="__span-30-21"><a id="__codelineno-30-21" name="__codelineno-30-21" href="#__codelineno-30-21"></a>
+</span><span id="__span-30-22"><a id="__codelineno-30-22" name="__codelineno-30-22" href="#__codelineno-30-22"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:functorial-retract-shape-inclusion" id="define:functorial-retract-shape-inclusion" style="visibility: visible; position: relative; color: inherit">functorial-retract-shape-inclusion</a></span>
+</span><span id="__span-30-23"><a id="__codelineno-30-23" name="__codelineno-30-23" href="#__codelineno-30-23"></a>  : <span class="kt">U</span>
+</span><span id="__span-30-24"><a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a>  :=
+</span><span id="__span-30-25"><a id="__codelineno-30-25" name="__codelineno-30-25" href="#__codelineno-30-25"></a>  <span class="kt">Σ</span> ( ( s , S) : retract-shape-inclusion)
+</span><span id="__span-30-26"><a id="__codelineno-30-26" name="__codelineno-30-26" href="#__codelineno-30-26"></a>  , <span class="kt">Σ</span> <span class="p">( </span>h
+</span><span id="__span-30-27"><a id="__codelineno-30-27" name="__codelineno-30-27" href="#__codelineno-30-27"></a> <span class="p">:</span> <span class="p">( </span>A&#39; <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-30-28"><a id="__codelineno-30-28" name="__codelineno-30-28" href="#__codelineno-30-28"></a>      → <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-30-29"><a id="__codelineno-30-29" name="__codelineno-30-29" href="#__codelineno-30-29"></a>      → <span class="p">( </span>α <span class="p">:</span> A&#39; → A)
+</span><span id="__span-30-30"><a id="__codelineno-30-30" name="__codelineno-30-30" href="#__codelineno-30-30"></a>      → <span class="p">( </span>σ&#39; <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> I | χ t <span class="sx">∧</span> ϕ t) → A&#39;)
+</span><span id="__span-30-31"><a id="__codelineno-30-31" name="__codelineno-30-31" href="#__codelineno-30-31"></a>      → <span class="p">( </span>( \ (t <span class="p">:</span> I | ϕ t) → α (s A&#39; σ&#39; t))
+</span><span id="__span-30-32"><a id="__codelineno-30-32" name="__codelineno-30-32" href="#__codelineno-30-32"></a>        =_{ <span class="p">(</span>t <span class="p">:</span> ϕ) → A [χ t <span class="sx">∧</span> ϕ t ↦ α (σ&#39; t)]}
+</span><span id="__span-30-33"><a id="__codelineno-30-33" name="__codelineno-30-33" href="#__codelineno-30-33"></a>          ( s A (<span class="p">\ </span>t → α (σ&#39; t)))))
+</span><span id="__span-30-34"><a id="__codelineno-30-34" name="__codelineno-30-34" href="#__codelineno-30-34"></a>    , <span class="p">( </span>( A&#39; <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-30-35"><a id="__codelineno-30-35" name="__codelineno-30-35" href="#__codelineno-30-35"></a>      → <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-30-36"><a id="__codelineno-30-36" name="__codelineno-30-36" href="#__codelineno-30-36"></a>      → <span class="p">( </span>α <span class="p">:</span> A&#39; → A)
+</span><span id="__span-30-37"><a id="__codelineno-30-37" name="__codelineno-30-37" href="#__codelineno-30-37"></a>      → <span class="p">( </span>σ&#39; <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> I | χ t <span class="sx">∧</span> ϕ t) → A&#39;)
+</span><span id="__span-30-38"><a id="__codelineno-30-38" name="__codelineno-30-38" href="#__codelineno-30-38"></a>      → <span class="p">( </span>τ&#39; <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> χ) → A&#39; [χ t <span class="sx">∧</span> ϕ t ↦ σ&#39; t])
+</span><span id="__span-30-39"><a id="__codelineno-30-39" name="__codelineno-30-39" href="#__codelineno-30-39"></a>      → <span class="p">( </span>( transport
+</span><span id="__span-30-40"><a id="__codelineno-30-40" name="__codelineno-30-40" href="#__codelineno-30-40"></a>            ( ( t <span class="p">:</span> ϕ) → A [χ t <span class="sx">∧</span> ϕ t ↦ α (σ&#39; t)])
+</span><span id="__span-30-41"><a id="__codelineno-30-41" name="__codelineno-30-41" href="#__codelineno-30-41"></a>            <span class="p">( </span>\ σ → (t <span class="p">:</span> ψ) → A [χ t ↦ α (τ&#39; t) , ϕ t ↦ σ t])
+</span><span id="__span-30-42"><a id="__codelineno-30-42" name="__codelineno-30-42" href="#__codelineno-30-42"></a>            ( <span class="p">\ </span>t → α (s A&#39; σ&#39; t))
+</span><span id="__span-30-43"><a id="__codelineno-30-43" name="__codelineno-30-43" href="#__codelineno-30-43"></a>            ( <span class="p">\ </span>t → s A (<span class="p">\ </span>t&#39; → α (σ&#39; t&#39;)) t)
+</span><span id="__span-30-44"><a id="__codelineno-30-44" name="__codelineno-30-44" href="#__codelineno-30-44"></a>            ( h A&#39; A α σ&#39;)
+</span><span id="__span-30-45"><a id="__codelineno-30-45" name="__codelineno-30-45" href="#__codelineno-30-45"></a>            ( <span class="p">\ </span>t → α (S A&#39; σ&#39; τ&#39; t)))
+</span><span id="__span-30-46"><a id="__codelineno-30-46" name="__codelineno-30-46" href="#__codelineno-30-46"></a>        =_{ <span class="p">(</span>t <span class="p">:</span> ψ) → A [χ t ↦ α (τ&#39; t) , ϕ t ↦ s A (<span class="p">\ </span>t&#39; → α (σ&#39; t&#39;)) t]}
+</span><span id="__span-30-47"><a id="__codelineno-30-47" name="__codelineno-30-47" href="#__codelineno-30-47"></a>          ( S A (<span class="p">\ </span>t → α (σ&#39; t)) (<span class="p">\ </span>t → α (τ&#39; t)))))
+</span><span id="__span-30-48"><a id="__codelineno-30-48" name="__codelineno-30-48" href="#__codelineno-30-48"></a>
+</span><span id="__span-30-49"><a id="__codelineno-30-49" name="__codelineno-30-49" href="#__codelineno-30-49"></a><span class="nd">#end</span><span class="n"> retracts-shape-inclusions</span>
+</span></code></pre></div>
+<p>For example the pair <code>{00} ⊂ Δ²</code> is a retract of <code>{0} × Δ¹ ⊂ Δ¹ × Δ¹</code>.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:functorial-retract-00-Δ²-0Δ¹-Δ¹×Δ¹" id="define:functorial-retract-00-Δ²-0Δ¹-Δ¹×Δ¹" style="visibility: visible; position: relative; color: inherit">functorial-retract-00-Δ²-0Δ¹-Δ¹×Δ¹</a></span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a>  : functorial-retract-shape-inclusion (<span class="kt">2</span> × <span class="kt">2</span>)
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a>    ( Δ¹×Δ¹) (\ (t , _) → t <span class="sx">≡</span> <span class="m">0₂</span>)
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>    ( <span class="p">\ </span>ts → Δ² ts)
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>  :=
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>  ( ( ( <span class="p">\ </span>_ f (t , s) → <span class="s">recOR</span> (t <span class="sx">≤</span> s ↦ f (t , t) , s <span class="sx">≤</span> t ↦ f (t , s)))
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>    , ( <span class="p">\ </span>_ _ f (t , s) → <span class="s">recOR</span> (t <span class="sx">≤</span> s ↦ f (t , t) , s <span class="sx">≤</span> t ↦ f (t , s))))
+</span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>  , ( <span class="p">\ </span>_ _ _ _ → <span class="s">refl</span> , <span class="p">\ </span>_ _ _ _ _ → <span class="s">refl</span>))
+</span></code></pre></div>
+<p>For completeness we verify that the intesection <code>Δ² ∧ {0}×Δ¹</code> is indeed <code>{00}</code>.</p>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:verify-functorial-retract-0-Δ²-0Δ¹-Δ¹×Δ¹" id="define:verify-functorial-retract-0-Δ²-0Δ¹-Δ¹×Δ¹" style="visibility: visible; position: relative; color: inherit">verify-functorial-retract-0-Δ²-0Δ¹-Δ¹×Δ¹</a></span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>  : ( ( shape-intersection (<span class="kt">2</span> × <span class="kt">2</span>) (<span class="p">\ </span>ts → Δ² ts) (\ (t , _) → t <span class="sx">≡</span> <span class="m">0₂</span>) → A)
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a>    = ( ( ( t , s) : <span class="kt">2</span> × <span class="kt">2</span> | t <span class="sx">≡</span> <span class="m">0₂</span> <span class="sx">∧</span> s <span class="sx">≡</span> <span class="m">0₂</span>) → A))
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a>  := <span class="s">refl</span>
+</span></code></pre></div>
+<h2 id="cubical-shapes">Cubical shapes<a class="headerlink" href="#cubical-shapes" title="Permanent link">&para;</a></h2>
+<div class="language-rzk highlight"><span class="filename">The 1-cube</span><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:□¹" id="define:□¹" style="visibility: visible; position: relative; color: inherit">□¹</a></span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a>  : 𝕀 → <span class="kt">TOPE</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a>  := <span class="p">\ </span>i → <span class="m">TOP</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:∂□¹" id="define:∂□¹" style="visibility: visible; position: relative; color: inherit">∂□¹</a></span>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a>  : 𝕀 → <span class="kt">TOPE</span>
+</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a>  := <span class="p">\ </span>t → (t <span class="sx">≡</span> <span class="m">0₂</span> <span class="sx">∨</span> t <span class="sx">≡</span> <span class="m">1₂</span>)
+</span></code></pre></div>
+<h2 id="shape-realizations">Shape realizations<a class="headerlink" href="#shape-realizations" title="Permanent link">&para;</a></h2>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a>#data Shape <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>) <span class="p">( </span>φ <span class="p">:</span> I → <span class="kt">TOPE</span>) := point <span class="p">( </span>t <span class="p">:</span> φ)
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:⌈1⌉" id="define:⌈1⌉" style="visibility: visible; position: relative; color: inherit">⌈1⌉</a></span> : <span class="kt">U</span> := Shape <span class="kt">1</span> ( <span class="p">\ </span>_ → <span class="m">TOP</span>)
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a>
+</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:⌈𝕀⌉" id="define:⌈𝕀⌉" style="visibility: visible; position: relative; color: inherit">⌈𝕀⌉</a></span> : <span class="kt">U</span> := Shape 𝕀 □¹
+</span><span id="__span-34-6"><a id="__codelineno-34-6" name="__codelineno-34-6" href="#__codelineno-34-6"></a>
+</span><span id="__span-34-7"><a id="__codelineno-34-7" name="__codelineno-34-7" href="#__codelineno-34-7"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:⌈♭𝕀⌉" id="define:⌈♭𝕀⌉" style="visibility: visible; position: relative; color: inherit">⌈♭𝕀⌉</a></span> : <span class="kt">U</span> := Shape (<span class="nd">♭</span> 𝕀) ( <span class="p">\ </span>_ → <span class="m">TOP</span>)
+</span><span id="__span-34-8"><a id="__codelineno-34-8" name="__codelineno-34-8" href="#__codelineno-34-8"></a>
+</span><span id="__span-34-9"><a id="__codelineno-34-9" name="__codelineno-34-9" href="#__codelineno-34-9"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:pt-⌈1⌉" id="define:pt-⌈1⌉" style="visibility: visible; position: relative; color: inherit">pt-⌈1⌉</a></span> : ⌈1⌉ := point <span class="kt">1</span> ( <span class="p">\ </span>_ → <span class="m">TOP</span>) <span class="m">*₁</span>
+</span><span id="__span-34-10"><a id="__codelineno-34-10" name="__codelineno-34-10" href="#__codelineno-34-10"></a>
+</span><span id="__span-34-11"><a id="__codelineno-34-11" name="__codelineno-34-11" href="#__codelineno-34-11"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:pt-⌈𝕀⌉" id="define:pt-⌈𝕀⌉" style="visibility: visible; position: relative; color: inherit">pt-⌈𝕀⌉</a></span> <span class="p">( </span>i <span class="p">:</span> 𝕀) : ⌈𝕀⌉ := point 𝕀 □¹ i
+</span><span id="__span-34-12"><a id="__codelineno-34-12" name="__codelineno-34-12" href="#__codelineno-34-12"></a>
+</span><span id="__span-34-13"><a id="__codelineno-34-13" name="__codelineno-34-13" href="#__codelineno-34-13"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:pt-♭𝕀" id="define:pt-♭𝕀" style="visibility: visible; position: relative; color: inherit">pt-♭𝕀</a></span> ( i :♭ 𝕀) : ⌈♭𝕀⌉ :=
+</span><span id="__span-34-14"><a id="__codelineno-34-14" name="__codelineno-34-14" href="#__codelineno-34-14"></a>  point (<span class="nd">♭</span> 𝕀) ( <span class="p">\ </span>_ → <span class="m">TOP</span>) (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> i)
+</span><span id="__span-34-15"><a id="__codelineno-34-15" name="__codelineno-34-15" href="#__codelineno-34-15"></a>
+</span><span id="__span-34-16"><a id="__codelineno-34-16" name="__codelineno-34-16" href="#__codelineno-34-16"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-shape-I-bool" id="define:equiv-shape-I-bool" style="visibility: visible; position: relative; color: inherit">equiv-shape-I-bool</a></span>
+</span><span id="__span-34-17"><a id="__codelineno-34-17" name="__codelineno-34-17" href="#__codelineno-34-17"></a>  : Equiv ⌈♭𝕀⌉ Bool
+</span><span id="__span-34-18"><a id="__codelineno-34-18" name="__codelineno-34-18" href="#__codelineno-34-18"></a>  :=
+</span><span id="__span-34-19"><a id="__codelineno-34-19" name="__codelineno-34-19" href="#__codelineno-34-19"></a>    <span class="k">let</span> f : ⌈♭𝕀⌉ → Bool :=
+</span><span id="__span-34-20"><a id="__codelineno-34-20" name="__codelineno-34-20" href="#__codelineno-34-20"></a>      <span class="p">\ </span>p →
+</span><span id="__span-34-21"><a id="__codelineno-34-21" name="__codelineno-34-21" href="#__codelineno-34-21"></a>        match p
+</span><span id="__span-34-22"><a id="__codelineno-34-22" name="__codelineno-34-22" href="#__codelineno-34-22"></a>          ( point i ⇒
+</span><span id="__span-34-23"><a id="__codelineno-34-23" name="__codelineno-34-23" href="#__codelineno-34-23"></a>              <span class="k">let mod</span> <span class="nd">♭</span> j := i <span class="k">in</span>
+</span><span id="__span-34-24"><a id="__codelineno-34-24" name="__codelineno-34-24" href="#__codelineno-34-24"></a>              discrete-interval-elim j (<span class="p">\ </span>_ → Bool) false true) <span class="k">in</span>
+</span><span id="__span-34-25"><a id="__codelineno-34-25" name="__codelineno-34-25" href="#__codelineno-34-25"></a>    <span class="k">let</span> g : Bool → ⌈♭𝕀⌉ :=
+</span><span id="__span-34-26"><a id="__codelineno-34-26" name="__codelineno-34-26" href="#__codelineno-34-26"></a>      <span class="p">\ </span>b → match b (false ⇒ pt-♭𝕀 0ᵢ | true ⇒ pt-♭𝕀 1ᵢ) <span class="k">in</span>
+</span><span id="__span-34-27"><a id="__codelineno-34-27" name="__codelineno-34-27" href="#__codelineno-34-27"></a>    equiv-has-inverse
+</span><span id="__span-34-28"><a id="__codelineno-34-28" name="__codelineno-34-28" href="#__codelineno-34-28"></a>      ( ⌈♭𝕀⌉)
+</span><span id="__span-34-29"><a id="__codelineno-34-29" name="__codelineno-34-29" href="#__codelineno-34-29"></a>      Bool
+</span><span id="__span-34-30"><a id="__codelineno-34-30" name="__codelineno-34-30" href="#__codelineno-34-30"></a>      ( f)
+</span><span id="__span-34-31"><a id="__codelineno-34-31" name="__codelineno-34-31" href="#__codelineno-34-31"></a>      ( g)
+</span><span id="__span-34-32"><a id="__codelineno-34-32" name="__codelineno-34-32" href="#__codelineno-34-32"></a>      ( <span class="p">\ </span>p →
+</span><span id="__span-34-33"><a id="__codelineno-34-33" name="__codelineno-34-33" href="#__codelineno-34-33"></a>          match p
+</span><span id="__span-34-34"><a id="__codelineno-34-34" name="__codelineno-34-34" href="#__codelineno-34-34"></a>            ( point i ⇒
+</span><span id="__span-34-35"><a id="__codelineno-34-35" name="__codelineno-34-35" href="#__codelineno-34-35"></a>                <span class="k">let mod</span> <span class="nd">♭</span> j := i into
+</span><span id="__span-34-36"><a id="__codelineno-34-36" name="__codelineno-34-36" href="#__codelineno-34-36"></a>                  ( <span class="p">\ </span>k →
+</span><span id="__span-34-37"><a id="__codelineno-34-37" name="__codelineno-34-37" href="#__codelineno-34-37"></a>                      g (f (point (<span class="nd">♭</span> 𝕀) (<span class="p">\ </span>_ → <span class="m">TOP</span>) k))
+</span><span id="__span-34-38"><a id="__codelineno-34-38" name="__codelineno-34-38" href="#__codelineno-34-38"></a>                        = point (<span class="nd">♭</span> 𝕀) (<span class="p">\ </span>_ → <span class="m">TOP</span>) k) <span class="k">in</span>
+</span><span id="__span-34-39"><a id="__codelineno-34-39" name="__codelineno-34-39" href="#__codelineno-34-39"></a>                discrete-interval-elim j
+</span><span id="__span-34-40"><a id="__codelineno-34-40" name="__codelineno-34-40" href="#__codelineno-34-40"></a>                  ( <span class="p">\ </span>l →
+</span><span id="__span-34-41"><a id="__codelineno-34-41" name="__codelineno-34-41" href="#__codelineno-34-41"></a>                      g (f (point (<span class="nd">♭</span> 𝕀) (<span class="p">\ </span>_ → <span class="m">TOP</span>) (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> l)))
+</span><span id="__span-34-42"><a id="__codelineno-34-42" name="__codelineno-34-42" href="#__codelineno-34-42"></a>                        = point (<span class="nd">♭</span> 𝕀) (<span class="p">\ </span>_ → <span class="m">TOP</span>) (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> l))
+</span><span id="__span-34-43"><a id="__codelineno-34-43" name="__codelineno-34-43" href="#__codelineno-34-43"></a>                  ( <span class="s">refl</span>)
+</span><span id="__span-34-44"><a id="__codelineno-34-44" name="__codelineno-34-44" href="#__codelineno-34-44"></a>                  ( <span class="s">refl</span>)))
+</span><span id="__span-34-45"><a id="__codelineno-34-45" name="__codelineno-34-45" href="#__codelineno-34-45"></a>      ( <span class="p">\ </span>b → match b (false ⇒ <span class="s">refl</span> | true ⇒ <span class="s">refl</span>))
+</span></code></pre></div>
+<h3 id="dependent-functions-on-shape-realizations">Dependent functions on shape realizations<a class="headerlink" href="#dependent-functions-on-shape-realizations" title="Permanent link">&para;</a></h3>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-ind" id="define:shape-ind" style="visibility: visible; position: relative; color: inherit">shape-ind</a></span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-4"><a id="__codelineno-35-4" name="__codelineno-35-4" href="#__codelineno-35-4"></a>  <span class="p">( </span>B <span class="p">:</span> Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-5"><a id="__codelineno-35-5" name="__codelineno-35-5" href="#__codelineno-35-5"></a>  <span class="p">( </span>d <span class="p">:</span> <span class="p">(</span>x <span class="p">:</span> I | ϕ x) → B (point I ϕ x))
+</span><span id="__span-35-6"><a id="__codelineno-35-6" name="__codelineno-35-6" href="#__codelineno-35-6"></a>  <span class="p">( </span>t <span class="p">:</span> Shape I ϕ)
+</span><span id="__span-35-7"><a id="__codelineno-35-7" name="__codelineno-35-7" href="#__codelineno-35-7"></a>  : B t
+</span><span id="__span-35-8"><a id="__codelineno-35-8" name="__codelineno-35-8" href="#__codelineno-35-8"></a>  := match t ( point x ⇒ d x)
+</span><span id="__span-35-9"><a id="__codelineno-35-9" name="__codelineno-35-9" href="#__codelineno-35-9"></a>
+</span><span id="__span-35-10"><a id="__codelineno-35-10" name="__codelineno-35-10" href="#__codelineno-35-10"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:b-total-shape-ind" id="define:b-total-shape-ind" style="visibility: visible; position: relative; color: inherit">b-total-shape-ind</a></span>
+</span><span id="__span-35-11"><a id="__codelineno-35-11" name="__codelineno-35-11" href="#__codelineno-35-11"></a>  ( I :♭ <span class="kt">CUBE</span>)
+</span><span id="__span-35-12"><a id="__codelineno-35-12" name="__codelineno-35-12" href="#__codelineno-35-12"></a>  <span class="p">( </span>B <span class="p">:</span> <span class="nd">♭</span> (Shape I (<span class="p">\ </span>_ → <span class="m">TOP</span>)) → <span class="kt">U</span>)
+</span><span id="__span-35-13"><a id="__codelineno-35-13" name="__codelineno-35-13" href="#__codelineno-35-13"></a>  <span class="p">( </span>d <span class="p">:</span> (x :_b I) → B (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> (point I (<span class="p">\ </span>_ → <span class="m">TOP</span>) x)))
+</span><span id="__span-35-14"><a id="__codelineno-35-14" name="__codelineno-35-14" href="#__codelineno-35-14"></a>  <span class="p">( </span>t <span class="p">:</span> <span class="nd">♭</span> (Shape I (<span class="p">\ </span>_ → <span class="m">TOP</span>)))
+</span><span id="__span-35-15"><a id="__codelineno-35-15" name="__codelineno-35-15" href="#__codelineno-35-15"></a>  : B t
+</span><span id="__span-35-16"><a id="__codelineno-35-16" name="__codelineno-35-16" href="#__codelineno-35-16"></a>  := <span class="k">let mod</span> <span class="nd">♭</span> q := t into B <span class="k">in</span>
+</span><span id="__span-35-17"><a id="__codelineno-35-17" name="__codelineno-35-17" href="#__codelineno-35-17"></a>    match <span class="nd">♭</span> q ( point x ⇒ d x)
+</span><span id="__span-35-18"><a id="__codelineno-35-18" name="__codelineno-35-18" href="#__codelineno-35-18"></a>
+</span><span id="__span-35-19"><a id="__codelineno-35-19" name="__codelineno-35-19" href="#__codelineno-35-19"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:b-equiv-total-shape" id="define:b-equiv-total-shape" style="visibility: visible; position: relative; color: inherit">b-equiv-total-shape</a></span>
+</span><span id="__span-35-20"><a id="__codelineno-35-20" name="__codelineno-35-20" href="#__codelineno-35-20"></a>  ( I :♭ <span class="kt">CUBE</span>)
+</span><span id="__span-35-21"><a id="__codelineno-35-21" name="__codelineno-35-21" href="#__codelineno-35-21"></a>  ( F G :♭ Shape I (<span class="p">\ </span>_ → <span class="m">TOP</span>) → <span class="kt">U</span>)
+</span><span id="__span-35-22"><a id="__codelineno-35-22" name="__codelineno-35-22" href="#__codelineno-35-22"></a>  ( f :♭ <span class="p">(</span>s <span class="p">:</span> Shape I (<span class="p">\ </span>_ → <span class="m">TOP</span>)) → F s → G s)
+</span><span id="__span-35-23"><a id="__codelineno-35-23" name="__codelineno-35-23" href="#__codelineno-35-23"></a>  ( e :♭ (x :_b I) →
+</span><span id="__span-35-24"><a id="__codelineno-35-24" name="__codelineno-35-24" href="#__codelineno-35-24"></a>      is-equiv
+</span><span id="__span-35-25"><a id="__codelineno-35-25" name="__codelineno-35-25" href="#__codelineno-35-25"></a>        ( F (point I (<span class="p">\ </span>_ → <span class="m">TOP</span>) x))
+</span><span id="__span-35-26"><a id="__codelineno-35-26" name="__codelineno-35-26" href="#__codelineno-35-26"></a>        ( G (point I (<span class="p">\ </span>_ → <span class="m">TOP</span>) x))
+</span><span id="__span-35-27"><a id="__codelineno-35-27" name="__codelineno-35-27" href="#__codelineno-35-27"></a>        ( f (point I (<span class="p">\ </span>_ → <span class="m">TOP</span>) x)))
+</span><span id="__span-35-28"><a id="__codelineno-35-28" name="__codelineno-35-28" href="#__codelineno-35-28"></a>  <span class="p">( </span>t <span class="p">:</span> <span class="nd">♭</span> (Shape I (<span class="p">\ </span>_ → <span class="m">TOP</span>)))
+</span><span id="__span-35-29"><a id="__codelineno-35-29" name="__codelineno-35-29" href="#__codelineno-35-29"></a>  : <span class="k">let mod</span> <span class="nd">♭</span> q := t <span class="k">in</span> Equiv (<span class="nd">♭</span> (F q)) (<span class="nd">♭</span> (G q))
+</span><span id="__span-35-30"><a id="__codelineno-35-30" name="__codelineno-35-30" href="#__codelineno-35-30"></a>  :=
+</span><span id="__span-35-31"><a id="__codelineno-35-31" name="__codelineno-35-31" href="#__codelineno-35-31"></a>    <span class="k">let</span> C : <span class="nd">♭</span> (Shape I (<span class="p">\ </span>_ → <span class="m">TOP</span>)) → <span class="kt">U</span> :=
+</span><span id="__span-35-32"><a id="__codelineno-35-32" name="__codelineno-35-32" href="#__codelineno-35-32"></a>      <span class="p">\ </span>z →
+</span><span id="__span-35-33"><a id="__codelineno-35-33" name="__codelineno-35-33" href="#__codelineno-35-33"></a>        <span class="k">let mod</span> <span class="nd">♭</span> q := z <span class="k">in</span>
+</span><span id="__span-35-34"><a id="__codelineno-35-34" name="__codelineno-35-34" href="#__codelineno-35-34"></a>        Equiv (<span class="nd">♭</span> (F q)) (<span class="nd">♭</span> (G q)) <span class="k">in</span>
+</span><span id="__span-35-35"><a id="__codelineno-35-35" name="__codelineno-35-35" href="#__codelineno-35-35"></a>    <span class="k">let mod</span> <span class="nd">♭</span> q := t into C <span class="k">in</span>
+</span><span id="__span-35-36"><a id="__codelineno-35-36" name="__codelineno-35-36" href="#__codelineno-35-36"></a>    ( b-map (F q) (G q) (f q)
+</span><span id="__span-35-37"><a id="__codelineno-35-37" name="__codelineno-35-37" href="#__codelineno-35-37"></a>    , b-total-shape-ind I
+</span><span id="__span-35-38"><a id="__codelineno-35-38" name="__codelineno-35-38" href="#__codelineno-35-38"></a>        ( <span class="p">\ </span>z →
+</span><span id="__span-35-39"><a id="__codelineno-35-39" name="__codelineno-35-39" href="#__codelineno-35-39"></a>            <span class="k">let mod</span> <span class="nd">♭</span> s := z <span class="k">in</span>
+</span><span id="__span-35-40"><a id="__codelineno-35-40" name="__codelineno-35-40" href="#__codelineno-35-40"></a>            is-equiv
+</span><span id="__span-35-41"><a id="__codelineno-35-41" name="__codelineno-35-41" href="#__codelineno-35-41"></a>              ( <span class="nd">♭</span> (F s)) (<span class="nd">♭</span> (G s))
+</span><span id="__span-35-42"><a id="__codelineno-35-42" name="__codelineno-35-42" href="#__codelineno-35-42"></a>              ( b-map (F s) (G s) (f s)))
+</span><span id="__span-35-43"><a id="__codelineno-35-43" name="__codelineno-35-43" href="#__codelineno-35-43"></a>        ( \ (x :_b I) →
+</span><span id="__span-35-44"><a id="__codelineno-35-44" name="__codelineno-35-44" href="#__codelineno-35-44"></a>            <span class="s">second</span> (b-equiv
+</span><span id="__span-35-45"><a id="__codelineno-35-45" name="__codelineno-35-45" href="#__codelineno-35-45"></a>              ( F (point I (<span class="p">\ </span>_ → <span class="m">TOP</span>) x))
+</span><span id="__span-35-46"><a id="__codelineno-35-46" name="__codelineno-35-46" href="#__codelineno-35-46"></a>              ( G (point I (<span class="p">\ </span>_ → <span class="m">TOP</span>) x))
+</span><span id="__span-35-47"><a id="__codelineno-35-47" name="__codelineno-35-47" href="#__codelineno-35-47"></a>              ( f (point I (<span class="p">\ </span>_ → <span class="m">TOP</span>) x) , e x)))
+</span><span id="__span-35-48"><a id="__codelineno-35-48" name="__codelineno-35-48" href="#__codelineno-35-48"></a>        ( <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> q))
+</span><span id="__span-35-49"><a id="__codelineno-35-49" name="__codelineno-35-49" href="#__codelineno-35-49"></a>
+</span><span id="__span-35-50"><a id="__codelineno-35-50" name="__codelineno-35-50" href="#__codelineno-35-50"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-ind-η" id="define:shape-ind-η" style="visibility: visible; position: relative; color: inherit">shape-ind-η</a></span>
+</span><span id="__span-35-51"><a id="__codelineno-35-51" name="__codelineno-35-51" href="#__codelineno-35-51"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-52"><a id="__codelineno-35-52" name="__codelineno-35-52" href="#__codelineno-35-52"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-53"><a id="__codelineno-35-53" name="__codelineno-35-53" href="#__codelineno-35-53"></a>  <span class="p">( </span>B <span class="p">:</span> Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-54"><a id="__codelineno-35-54" name="__codelineno-35-54" href="#__codelineno-35-54"></a>  <span class="p">( </span>g <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> Shape I ϕ) → B t)
+</span><span id="__span-35-55"><a id="__codelineno-35-55" name="__codelineno-35-55" href="#__codelineno-35-55"></a>  <span class="p">( </span>t <span class="p">:</span> Shape I ϕ)
+</span><span id="__span-35-56"><a id="__codelineno-35-56" name="__codelineno-35-56" href="#__codelineno-35-56"></a>  : shape-ind I ϕ B (<span class="p">\ </span>x → g (point I ϕ x)) t = g t
+</span><span id="__span-35-57"><a id="__codelineno-35-57" name="__codelineno-35-57" href="#__codelineno-35-57"></a>  := match t ( point x ⇒ <span class="s">refl</span>)
+</span><span id="__span-35-58"><a id="__codelineno-35-58" name="__codelineno-35-58" href="#__codelineno-35-58"></a>
+</span><span id="__span-35-59"><a id="__codelineno-35-59" name="__codelineno-35-59" href="#__codelineno-35-59"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-convoy" id="define:shape-convoy" style="visibility: visible; position: relative; color: inherit">shape-convoy</a></span>
+</span><span id="__span-35-60"><a id="__codelineno-35-60" name="__codelineno-35-60" href="#__codelineno-35-60"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-61"><a id="__codelineno-35-61" name="__codelineno-35-61" href="#__codelineno-35-61"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-62"><a id="__codelineno-35-62" name="__codelineno-35-62" href="#__codelineno-35-62"></a>  <span class="p">( </span>P <span class="p">:</span> Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-63"><a id="__codelineno-35-63" name="__codelineno-35-63" href="#__codelineno-35-63"></a>  <span class="p">( </span>Q <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> Shape I ϕ) → P t → <span class="kt">U</span>)
+</span><span id="__span-35-64"><a id="__codelineno-35-64" name="__codelineno-35-64" href="#__codelineno-35-64"></a>  <span class="p">( </span>d <span class="p">:</span> <span class="p">(</span>x <span class="p">:</span> I | ϕ x)
+</span><span id="__span-35-65"><a id="__codelineno-35-65" name="__codelineno-35-65" href="#__codelineno-35-65"></a>      → <span class="p">(</span>p <span class="p">:</span> P (point I ϕ x))
+</span><span id="__span-35-66"><a id="__codelineno-35-66" name="__codelineno-35-66" href="#__codelineno-35-66"></a>      → Q (point I ϕ x) p)
+</span><span id="__span-35-67"><a id="__codelineno-35-67" name="__codelineno-35-67" href="#__codelineno-35-67"></a>  <span class="p">( </span>t <span class="p">:</span> Shape I ϕ)
+</span><span id="__span-35-68"><a id="__codelineno-35-68" name="__codelineno-35-68" href="#__codelineno-35-68"></a>  <span class="p">( </span>p <span class="p">:</span> P t)
+</span><span id="__span-35-69"><a id="__codelineno-35-69" name="__codelineno-35-69" href="#__codelineno-35-69"></a>  : Q t p
+</span><span id="__span-35-70"><a id="__codelineno-35-70" name="__codelineno-35-70" href="#__codelineno-35-70"></a>  := shape-ind I ϕ <span class="p">(</span>\ t&#39; → (p&#39; <span class="p">:</span> P t&#39;) → Q t&#39; p&#39;) d t p
+</span><span id="__span-35-71"><a id="__codelineno-35-71" name="__codelineno-35-71" href="#__codelineno-35-71"></a>
+</span><span id="__span-35-72"><a id="__codelineno-35-72" name="__codelineno-35-72" href="#__codelineno-35-72"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-convoy-path" id="define:shape-convoy-path" style="visibility: visible; position: relative; color: inherit">shape-convoy-path</a></span>
+</span><span id="__span-35-73"><a id="__codelineno-35-73" name="__codelineno-35-73" href="#__codelineno-35-73"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-74"><a id="__codelineno-35-74" name="__codelineno-35-74" href="#__codelineno-35-74"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-75"><a id="__codelineno-35-75" name="__codelineno-35-75" href="#__codelineno-35-75"></a>  <span class="p">( </span>P <span class="p">:</span> Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-76"><a id="__codelineno-35-76" name="__codelineno-35-76" href="#__codelineno-35-76"></a>  <span class="p">( </span>a <span class="p">:</span> Shape I ϕ)
+</span><span id="__span-35-77"><a id="__codelineno-35-77" name="__codelineno-35-77" href="#__codelineno-35-77"></a>  <span class="p">( </span>d <span class="p">:</span> <span class="p">(</span>x <span class="p">:</span> I | ϕ x)
+</span><span id="__span-35-78"><a id="__codelineno-35-78" name="__codelineno-35-78" href="#__codelineno-35-78"></a>      → <span class="p">(</span>p <span class="p">:</span> P (point I ϕ x))
+</span><span id="__span-35-79"><a id="__codelineno-35-79" name="__codelineno-35-79" href="#__codelineno-35-79"></a>      → point I ϕ x = a)
+</span><span id="__span-35-80"><a id="__codelineno-35-80" name="__codelineno-35-80" href="#__codelineno-35-80"></a>  <span class="p">( </span>t <span class="p">:</span> Shape I ϕ)
+</span><span id="__span-35-81"><a id="__codelineno-35-81" name="__codelineno-35-81" href="#__codelineno-35-81"></a>  <span class="p">( </span>p <span class="p">:</span> P t)
+</span><span id="__span-35-82"><a id="__codelineno-35-82" name="__codelineno-35-82" href="#__codelineno-35-82"></a>  : t = a
+</span><span id="__span-35-83"><a id="__codelineno-35-83" name="__codelineno-35-83" href="#__codelineno-35-83"></a>  := shape-convoy I ϕ P (<span class="p">\ </span>t&#39; _ → t&#39; =_{Shape I ϕ} a) d t p
+</span><span id="__span-35-84"><a id="__codelineno-35-84" name="__codelineno-35-84" href="#__codelineno-35-84"></a>
+</span><span id="__span-35-85"><a id="__codelineno-35-85" name="__codelineno-35-85" href="#__codelineno-35-85"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-ext-shape-fun-fwd" id="define:equiv-ext-shape-fun-fwd" style="visibility: visible; position: relative; color: inherit">equiv-ext-shape-fun-fwd</a></span>
+</span><span id="__span-35-86"><a id="__codelineno-35-86" name="__codelineno-35-86" href="#__codelineno-35-86"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-87"><a id="__codelineno-35-87" name="__codelineno-35-87" href="#__codelineno-35-87"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-88"><a id="__codelineno-35-88" name="__codelineno-35-88" href="#__codelineno-35-88"></a>  <span class="p">( </span>B <span class="p">:</span> Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-89"><a id="__codelineno-35-89" name="__codelineno-35-89" href="#__codelineno-35-89"></a>  : <span class="p">( </span>( x <span class="p">:</span> I | ϕ x) → B (point I ϕ x))
+</span><span id="__span-35-90"><a id="__codelineno-35-90" name="__codelineno-35-90" href="#__codelineno-35-90"></a>  → <span class="p">( </span>( t <span class="p">:</span> Shape I ϕ) → B t)
+</span><span id="__span-35-91"><a id="__codelineno-35-91" name="__codelineno-35-91" href="#__codelineno-35-91"></a>  := shape-ind I ϕ B
+</span><span id="__span-35-92"><a id="__codelineno-35-92" name="__codelineno-35-92" href="#__codelineno-35-92"></a>
+</span><span id="__span-35-93"><a id="__codelineno-35-93" name="__codelineno-35-93" href="#__codelineno-35-93"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-ext-shape-fun-bwd" id="define:equiv-ext-shape-fun-bwd" style="visibility: visible; position: relative; color: inherit">equiv-ext-shape-fun-bwd</a></span>
+</span><span id="__span-35-94"><a id="__codelineno-35-94" name="__codelineno-35-94" href="#__codelineno-35-94"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-95"><a id="__codelineno-35-95" name="__codelineno-35-95" href="#__codelineno-35-95"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-96"><a id="__codelineno-35-96" name="__codelineno-35-96" href="#__codelineno-35-96"></a>  <span class="p">( </span>B <span class="p">:</span> Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-97"><a id="__codelineno-35-97" name="__codelineno-35-97" href="#__codelineno-35-97"></a>  : <span class="p">( </span>( t <span class="p">:</span> Shape I ϕ) → B t)
+</span><span id="__span-35-98"><a id="__codelineno-35-98" name="__codelineno-35-98" href="#__codelineno-35-98"></a>  → <span class="p">( </span>( x <span class="p">:</span> I | ϕ x) → B (point I ϕ x))
+</span><span id="__span-35-99"><a id="__codelineno-35-99" name="__codelineno-35-99" href="#__codelineno-35-99"></a>  := <span class="p">\ </span>g x → g (point I ϕ x)
+</span><span id="__span-35-100"><a id="__codelineno-35-100" name="__codelineno-35-100" href="#__codelineno-35-100"></a>
+</span><span id="__span-35-101"><a id="__codelineno-35-101" name="__codelineno-35-101" href="#__codelineno-35-101"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-ext-shape-fun" id="define:equiv-ext-shape-fun" style="visibility: visible; position: relative; color: inherit">equiv-ext-shape-fun</a></span>
+</span><span id="__span-35-102"><a id="__codelineno-35-102" name="__codelineno-35-102" href="#__codelineno-35-102"></a>  <span class="p">( </span>funext <span class="p">:</span> FunExt)
+</span><span id="__span-35-103"><a id="__codelineno-35-103" name="__codelineno-35-103" href="#__codelineno-35-103"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-104"><a id="__codelineno-35-104" name="__codelineno-35-104" href="#__codelineno-35-104"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-105"><a id="__codelineno-35-105" name="__codelineno-35-105" href="#__codelineno-35-105"></a>  <span class="p">( </span>B <span class="p">:</span> Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-106"><a id="__codelineno-35-106" name="__codelineno-35-106" href="#__codelineno-35-106"></a>  : Equiv
+</span><span id="__span-35-107"><a id="__codelineno-35-107" name="__codelineno-35-107" href="#__codelineno-35-107"></a>      <span class="p">( </span>( x <span class="p">:</span> I | ϕ x) → B (point I ϕ x))
+</span><span id="__span-35-108"><a id="__codelineno-35-108" name="__codelineno-35-108" href="#__codelineno-35-108"></a>      <span class="p">( </span>( t <span class="p">:</span> Shape I ϕ) → B t)
+</span><span id="__span-35-109"><a id="__codelineno-35-109" name="__codelineno-35-109" href="#__codelineno-35-109"></a>  :=
+</span><span id="__span-35-110"><a id="__codelineno-35-110" name="__codelineno-35-110" href="#__codelineno-35-110"></a>    equiv-has-inverse
+</span><span id="__span-35-111"><a id="__codelineno-35-111" name="__codelineno-35-111" href="#__codelineno-35-111"></a>      <span class="p">( </span>( x <span class="p">:</span> I | ϕ x) → B (point I ϕ x))
+</span><span id="__span-35-112"><a id="__codelineno-35-112" name="__codelineno-35-112" href="#__codelineno-35-112"></a>      <span class="p">( </span>( t <span class="p">:</span> Shape I ϕ) → B t)
+</span><span id="__span-35-113"><a id="__codelineno-35-113" name="__codelineno-35-113" href="#__codelineno-35-113"></a>      ( equiv-ext-shape-fun-fwd I ϕ B)
+</span><span id="__span-35-114"><a id="__codelineno-35-114" name="__codelineno-35-114" href="#__codelineno-35-114"></a>      ( equiv-ext-shape-fun-bwd I ϕ B)
+</span><span id="__span-35-115"><a id="__codelineno-35-115" name="__codelineno-35-115" href="#__codelineno-35-115"></a>      ( <span class="p">\ </span>f → <span class="s">refl</span>)
+</span><span id="__span-35-116"><a id="__codelineno-35-116" name="__codelineno-35-116" href="#__codelineno-35-116"></a>      ( <span class="p">\ </span>g →
+</span><span id="__span-35-117"><a id="__codelineno-35-117" name="__codelineno-35-117" href="#__codelineno-35-117"></a>          eq-htpy funext
+</span><span id="__span-35-118"><a id="__codelineno-35-118" name="__codelineno-35-118" href="#__codelineno-35-118"></a>            ( Shape I ϕ)
+</span><span id="__span-35-119"><a id="__codelineno-35-119" name="__codelineno-35-119" href="#__codelineno-35-119"></a>            ( B)
+</span><span id="__span-35-120"><a id="__codelineno-35-120" name="__codelineno-35-120" href="#__codelineno-35-120"></a>            ( equiv-ext-shape-fun-fwd I ϕ B
+</span><span id="__span-35-121"><a id="__codelineno-35-121" name="__codelineno-35-121" href="#__codelineno-35-121"></a>                (equiv-ext-shape-fun-bwd I ϕ B g))
+</span><span id="__span-35-122"><a id="__codelineno-35-122" name="__codelineno-35-122" href="#__codelineno-35-122"></a>            ( g)
+</span><span id="__span-35-123"><a id="__codelineno-35-123" name="__codelineno-35-123" href="#__codelineno-35-123"></a>            ( shape-ind-η I ϕ B g))
+</span><span id="__span-35-124"><a id="__codelineno-35-124" name="__codelineno-35-124" href="#__codelineno-35-124"></a>
+</span><span id="__span-35-125"><a id="__codelineno-35-125" name="__codelineno-35-125" href="#__codelineno-35-125"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-ext-shape-family-fwd" id="define:equiv-ext-shape-family-fwd" style="visibility: visible; position: relative; color: inherit">equiv-ext-shape-family-fwd</a></span>
+</span><span id="__span-35-126"><a id="__codelineno-35-126" name="__codelineno-35-126" href="#__codelineno-35-126"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-127"><a id="__codelineno-35-127" name="__codelineno-35-127" href="#__codelineno-35-127"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-128"><a id="__codelineno-35-128" name="__codelineno-35-128" href="#__codelineno-35-128"></a>  : <span class="p">( </span>(x <span class="p">:</span> I | ϕ x) → <span class="kt">U</span>)
+</span><span id="__span-35-129"><a id="__codelineno-35-129" name="__codelineno-35-129" href="#__codelineno-35-129"></a>  → ( Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-130"><a id="__codelineno-35-130" name="__codelineno-35-130" href="#__codelineno-35-130"></a>  := <span class="p">\ </span>C t → match t ( point x ⇒ C x)
+</span><span id="__span-35-131"><a id="__codelineno-35-131" name="__codelineno-35-131" href="#__codelineno-35-131"></a>
+</span><span id="__span-35-132"><a id="__codelineno-35-132" name="__codelineno-35-132" href="#__codelineno-35-132"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-ext-shape-family-bwd" id="define:equiv-ext-shape-family-bwd" style="visibility: visible; position: relative; color: inherit">equiv-ext-shape-family-bwd</a></span>
+</span><span id="__span-35-133"><a id="__codelineno-35-133" name="__codelineno-35-133" href="#__codelineno-35-133"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-134"><a id="__codelineno-35-134" name="__codelineno-35-134" href="#__codelineno-35-134"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-135"><a id="__codelineno-35-135" name="__codelineno-35-135" href="#__codelineno-35-135"></a>  : ( Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-136"><a id="__codelineno-35-136" name="__codelineno-35-136" href="#__codelineno-35-136"></a>  → <span class="p">( </span>(x <span class="p">:</span> I | ϕ x) → <span class="kt">U</span>)
+</span><span id="__span-35-137"><a id="__codelineno-35-137" name="__codelineno-35-137" href="#__codelineno-35-137"></a>  := <span class="p">\ </span>C x → C (point I ϕ x)
+</span><span id="__span-35-138"><a id="__codelineno-35-138" name="__codelineno-35-138" href="#__codelineno-35-138"></a>
+</span><span id="__span-35-139"><a id="__codelineno-35-139" name="__codelineno-35-139" href="#__codelineno-35-139"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-ext-shape-family" id="define:equiv-ext-shape-family" style="visibility: visible; position: relative; color: inherit">equiv-ext-shape-family</a></span>
+</span><span id="__span-35-140"><a id="__codelineno-35-140" name="__codelineno-35-140" href="#__codelineno-35-140"></a>  <span class="p">( </span>funext <span class="p">:</span> FunExt)
+</span><span id="__span-35-141"><a id="__codelineno-35-141" name="__codelineno-35-141" href="#__codelineno-35-141"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
+</span><span id="__span-35-142"><a id="__codelineno-35-142" name="__codelineno-35-142" href="#__codelineno-35-142"></a>  <span class="p">( </span>ϕ <span class="p">:</span> I → <span class="kt">TOPE</span>)
+</span><span id="__span-35-143"><a id="__codelineno-35-143" name="__codelineno-35-143" href="#__codelineno-35-143"></a>  : Equiv
+</span><span id="__span-35-144"><a id="__codelineno-35-144" name="__codelineno-35-144" href="#__codelineno-35-144"></a>      <span class="p">( </span>(x <span class="p">:</span> I | ϕ x) → <span class="kt">U</span>)
+</span><span id="__span-35-145"><a id="__codelineno-35-145" name="__codelineno-35-145" href="#__codelineno-35-145"></a>      ( Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-146"><a id="__codelineno-35-146" name="__codelineno-35-146" href="#__codelineno-35-146"></a>  :=
+</span><span id="__span-35-147"><a id="__codelineno-35-147" name="__codelineno-35-147" href="#__codelineno-35-147"></a>    equiv-has-inverse
+</span><span id="__span-35-148"><a id="__codelineno-35-148" name="__codelineno-35-148" href="#__codelineno-35-148"></a>      <span class="p">( </span>(x <span class="p">:</span> I | ϕ x) → <span class="kt">U</span>)
+</span><span id="__span-35-149"><a id="__codelineno-35-149" name="__codelineno-35-149" href="#__codelineno-35-149"></a>      ( Shape I ϕ → <span class="kt">U</span>)
+</span><span id="__span-35-150"><a id="__codelineno-35-150" name="__codelineno-35-150" href="#__codelineno-35-150"></a>      ( <span class="p">\ </span>C → equiv-ext-shape-family-fwd I ϕ C)
+</span><span id="__span-35-151"><a id="__codelineno-35-151" name="__codelineno-35-151" href="#__codelineno-35-151"></a>      ( <span class="p">\ </span>C → equiv-ext-shape-family-bwd I ϕ C)
+</span><span id="__span-35-152"><a id="__codelineno-35-152" name="__codelineno-35-152" href="#__codelineno-35-152"></a>      ( <span class="p">\ </span>C → <span class="s">refl</span>)
+</span><span id="__span-35-153"><a id="__codelineno-35-153" name="__codelineno-35-153" href="#__codelineno-35-153"></a>      ( <span class="p">\ </span>C →
+</span><span id="__span-35-154"><a id="__codelineno-35-154" name="__codelineno-35-154" href="#__codelineno-35-154"></a>          eq-htpy funext
+</span><span id="__span-35-155"><a id="__codelineno-35-155" name="__codelineno-35-155" href="#__codelineno-35-155"></a>            ( Shape I ϕ)
+</span><span id="__span-35-156"><a id="__codelineno-35-156" name="__codelineno-35-156" href="#__codelineno-35-156"></a>            ( <span class="p">\ </span>_ → <span class="kt">U</span>)
+</span><span id="__span-35-157"><a id="__codelineno-35-157" name="__codelineno-35-157" href="#__codelineno-35-157"></a>            ( equiv-ext-shape-family-fwd I ϕ
+</span><span id="__span-35-158"><a id="__codelineno-35-158" name="__codelineno-35-158" href="#__codelineno-35-158"></a>                (equiv-ext-shape-family-bwd I ϕ C))
+</span><span id="__span-35-159"><a id="__codelineno-35-159" name="__codelineno-35-159" href="#__codelineno-35-159"></a>            ( C)
+</span><span id="__span-35-160"><a id="__codelineno-35-160" name="__codelineno-35-160" href="#__codelineno-35-160"></a>            ( <span class="p">\ </span>t → match t ( point x ⇒ <span class="s">refl</span>)))
+</span></code></pre></div>
+<h2 id="n-shapes">n-shapes<a class="headerlink" href="#n-shapes" title="Permanent link">&para;</a></h2>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:I^n" id="define:I^n" style="visibility: visible; position: relative; color: inherit">I^n</a></span> <span class="p">(</span>n <span class="p">:</span> nat)
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a>  : <span class="kt">U</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a>  := match n
+</span><span id="__span-36-4"><a id="__codelineno-36-4" name="__codelineno-36-4" href="#__codelineno-36-4"></a>      (zero ⇒ ⌈1⌉
+</span><span id="__span-36-5"><a id="__codelineno-36-5" name="__codelineno-36-5" href="#__codelineno-36-5"></a>      | suc k ih ⇒ product ⌈𝕀⌉ ih)
+</span><span id="__span-36-6"><a id="__codelineno-36-6" name="__codelineno-36-6" href="#__codelineno-36-6"></a>
+</span><span id="__span-36-7"><a id="__codelineno-36-7" name="__codelineno-36-7" href="#__codelineno-36-7"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:zero-vec-I^n" id="define:zero-vec-I^n" style="visibility: visible; position: relative; color: inherit">zero-vec-I^n</a></span>
+</span><span id="__span-36-8"><a id="__codelineno-36-8" name="__codelineno-36-8" href="#__codelineno-36-8"></a>  <span class="p">( </span>m <span class="p">:</span> nat)
+</span><span id="__span-36-9"><a id="__codelineno-36-9" name="__codelineno-36-9" href="#__codelineno-36-9"></a>  : I^n m
+</span><span id="__span-36-10"><a id="__codelineno-36-10" name="__codelineno-36-10" href="#__codelineno-36-10"></a>  := match m (zero ⇒ pt-⌈1⌉ | suc k ih ⇒ (pt-⌈𝕀⌉ <span class="m">0₂</span> , ih))
+</span></code></pre></div>
+<h2 id="shapes-at-endpoint-1">Shapes at endpoint 1<a class="headerlink" href="#shapes-at-endpoint-1" title="Permanent link">&para;</a></h2>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-at-1" id="define:shape-at-1" style="visibility: visible; position: relative; color: inherit">shape-at-1</a></span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a>  <span class="p">( </span>t <span class="p">:</span> ⌈𝕀⌉)
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a>  : <span class="kt">U</span>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a>  := match t ( point i ⇒ Shape <span class="kt">1</span> ( <span class="p">\ </span>_ → i <span class="sx">≡</span> <span class="m">1₂</span>))
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a>
+</span><span id="__span-37-6"><a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-contr-op-shape-helper" id="define:is-contr-op-shape-helper" style="visibility: visible; position: relative; color: inherit">is-contr-op-shape-helper</a></span>
+</span><span id="__span-37-7"><a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a>  ( A :ᵒᵖ <span class="kt">U</span>)
+</span><span id="__span-37-8"><a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a>  <span class="p">( </span>ic <span class="p">:</span> <span class="nd">ᵒᵖ</span> (is-contr A))
+</span><span id="__span-37-9"><a id="__codelineno-37-9" name="__codelineno-37-9" href="#__codelineno-37-9"></a>  : is-contr (<span class="nd">ᵒᵖ</span> A)
+</span><span id="__span-37-10"><a id="__codelineno-37-10" name="__codelineno-37-10" href="#__codelineno-37-10"></a>  :=
+</span><span id="__span-37-11"><a id="__codelineno-37-11" name="__codelineno-37-11" href="#__codelineno-37-11"></a>    <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> (center , contr) := ic <span class="k">in</span>
+</span><span id="__span-37-12"><a id="__codelineno-37-12" name="__codelineno-37-12" href="#__codelineno-37-12"></a>      ( <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">ᵒᵖ</span> center
+</span><span id="__span-37-13"><a id="__codelineno-37-13" name="__codelineno-37-13" href="#__codelineno-37-13"></a>      , <span class="p">\ </span>y →
+</span><span id="__span-37-14"><a id="__codelineno-37-14" name="__codelineno-37-14" href="#__codelineno-37-14"></a>          <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> y0 := y <span class="k">in</span>
+</span><span id="__span-37-15"><a id="__codelineno-37-15" name="__codelineno-37-15" href="#__codelineno-37-15"></a>            op-path-commute-fwd A center y0 (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">ᵒᵖ</span> (contr y0)))
+</span><span id="__span-37-16"><a id="__codelineno-37-16" name="__codelineno-37-16" href="#__codelineno-37-16"></a>
+</span><span id="__span-37-17"><a id="__codelineno-37-17" name="__codelineno-37-17" href="#__codelineno-37-17"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-shape-1-op-uninv" id="define:equiv-shape-1-op-uninv" style="visibility: visible; position: relative; color: inherit">equiv-shape-1-op-uninv</a></span>
+</span><span id="__span-37-18"><a id="__codelineno-37-18" name="__codelineno-37-18" href="#__codelineno-37-18"></a>  <span class="p">( </span>psi <span class="p">:</span> <span class="nd">ᵒᵖ</span> <span class="kt">TOPE</span>)
+</span><span id="__span-37-19"><a id="__codelineno-37-19" name="__codelineno-37-19" href="#__codelineno-37-19"></a>  : Equiv
+</span><span id="__span-37-20"><a id="__codelineno-37-20" name="__codelineno-37-20" href="#__codelineno-37-20"></a>      ( <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> p := psi <span class="k">in</span> <span class="nd">ᵒᵖ</span> (Shape <span class="kt">1</span> ( <span class="p">\ </span>_ → p)))
+</span><span id="__span-37-21"><a id="__codelineno-37-21" name="__codelineno-37-21" href="#__codelineno-37-21"></a>      ( Shape <span class="kt">1</span> ( <span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi))
+</span><span id="__span-37-22"><a id="__codelineno-37-22" name="__codelineno-37-22" href="#__codelineno-37-22"></a>  :=
+</span><span id="__span-37-23"><a id="__codelineno-37-23" name="__codelineno-37-23" href="#__codelineno-37-23"></a>    equiv-iff-is-prop-is-prop
+</span><span id="__span-37-24"><a id="__codelineno-37-24" name="__codelineno-37-24" href="#__codelineno-37-24"></a>      ( <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> p := psi <span class="k">in</span> <span class="nd">ᵒᵖ</span> (Shape <span class="kt">1</span> ( <span class="p">\ </span>_ → p)))
+</span><span id="__span-37-25"><a id="__codelineno-37-25" name="__codelineno-37-25" href="#__codelineno-37-25"></a>      ( Shape <span class="kt">1</span> ( <span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi))
+</span><span id="__span-37-26"><a id="__codelineno-37-26" name="__codelineno-37-26" href="#__codelineno-37-26"></a>      ( <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> p := psi <span class="k">in</span>
+</span><span id="__span-37-27"><a id="__codelineno-37-27" name="__codelineno-37-27" href="#__codelineno-37-27"></a>          <span class="p">\ </span>x y →
+</span><span id="__span-37-28"><a id="__codelineno-37-28" name="__codelineno-37-28" href="#__codelineno-37-28"></a>            <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> x0 := x <span class="k">in</span>
+</span><span id="__span-37-29"><a id="__codelineno-37-29" name="__codelineno-37-29" href="#__codelineno-37-29"></a>            <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> y0 := y <span class="k">in</span>
+</span><span id="__span-37-30"><a id="__codelineno-37-30" name="__codelineno-37-30" href="#__codelineno-37-30"></a>            is-contr-equiv-is-contr
+</span><span id="__span-37-31"><a id="__codelineno-37-31" name="__codelineno-37-31" href="#__codelineno-37-31"></a>              ( <span class="nd">ᵒᵖ</span> (x0 = y0))
+</span><span id="__span-37-32"><a id="__codelineno-37-32" name="__codelineno-37-32" href="#__codelineno-37-32"></a>              ( (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">ᵒᵖ</span> x0) = (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">ᵒᵖ</span> y0))
+</span><span id="__span-37-33"><a id="__codelineno-37-33" name="__codelineno-37-33" href="#__codelineno-37-33"></a>              ( op-path-commute-fwd (Shape <span class="kt">1</span> (<span class="p">\ </span>_ → p)) x0 y0
+</span><span id="__span-37-34"><a id="__codelineno-37-34" name="__codelineno-37-34" href="#__codelineno-37-34"></a>              , op-path-commute-equiv (Shape <span class="kt">1</span> (<span class="p">\ </span>_ → p)) x0 y0)
+</span><span id="__span-37-35"><a id="__codelineno-37-35" name="__codelineno-37-35" href="#__codelineno-37-35"></a>              ( is-contr-op-shape-helper
+</span><span id="__span-37-36"><a id="__codelineno-37-36" name="__codelineno-37-36" href="#__codelineno-37-36"></a>                  ( x0 = y0)
+</span><span id="__span-37-37"><a id="__codelineno-37-37" name="__codelineno-37-37" href="#__codelineno-37-37"></a>                  <span class="p">( </span>mod ᵒᵖ (
+</span><span id="__span-37-38"><a id="__codelineno-37-38" name="__codelineno-37-38" href="#__codelineno-37-38"></a>                      let is-prop-shape
+</span><span id="__span-37-39"><a id="__codelineno-37-39" name="__codelineno-37-39" href="#__codelineno-37-39"></a>                        <span class="p">:</span> is-prop (Shape <span class="kt">1</span> (<span class="p">\ </span>_ → p))
+</span><span id="__span-37-40"><a id="__codelineno-37-40" name="__codelineno-37-40" href="#__codelineno-37-40"></a>                        :=
+</span><span id="__span-37-41"><a id="__codelineno-37-41" name="__codelineno-37-41" href="#__codelineno-37-41"></a>                          <span class="p">\ </span>a b →
+</span><span id="__span-37-42"><a id="__codelineno-37-42" name="__codelineno-37-42" href="#__codelineno-37-42"></a>                            match a
+</span><span id="__span-37-43"><a id="__codelineno-37-43" name="__codelineno-37-43" href="#__codelineno-37-43"></a>                              ( point u ⇒
+</span><span id="__span-37-44"><a id="__codelineno-37-44" name="__codelineno-37-44" href="#__codelineno-37-44"></a>                                  is-prop-is-contr
+</span><span id="__span-37-45"><a id="__codelineno-37-45" name="__codelineno-37-45" href="#__codelineno-37-45"></a>                                    ( Shape <span class="kt">1</span> (<span class="p">\ </span>_ → p))
+</span><span id="__span-37-46"><a id="__codelineno-37-46" name="__codelineno-37-46" href="#__codelineno-37-46"></a>                                    ( point <span class="kt">1</span> (<span class="p">\ </span>_ → p) <span class="m">*₁</span>
+</span><span id="__span-37-47"><a id="__codelineno-37-47" name="__codelineno-37-47" href="#__codelineno-37-47"></a>                                    , <span class="p">\ </span>z → match z ( point v ⇒ <span class="s">refl</span>))
+</span><span id="__span-37-48"><a id="__codelineno-37-48" name="__codelineno-37-48" href="#__codelineno-37-48"></a>                                    ( point <span class="kt">1</span> (<span class="p">\ </span>_ → p) u)
+</span><span id="__span-37-49"><a id="__codelineno-37-49" name="__codelineno-37-49" href="#__codelineno-37-49"></a>                                    ( b))
+</span><span id="__span-37-50"><a id="__codelineno-37-50" name="__codelineno-37-50" href="#__codelineno-37-50"></a>                      <span class="k">in</span>
+</span><span id="__span-37-51"><a id="__codelineno-37-51" name="__codelineno-37-51" href="#__codelineno-37-51"></a>                        is-prop-shape x0 y0))))
+</span><span id="__span-37-52"><a id="__codelineno-37-52" name="__codelineno-37-52" href="#__codelineno-37-52"></a>      <span class="p">( </span>\ (x <span class="p">:</span> Shape <span class="kt">1</span> (<span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi))
+</span><span id="__span-37-53"><a id="__codelineno-37-53" name="__codelineno-37-53" href="#__codelineno-37-53"></a>          <span class="p">(</span>y <span class="p">:</span> Shape <span class="kt">1</span> (<span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi)) →
+</span><span id="__span-37-54"><a id="__codelineno-37-54" name="__codelineno-37-54" href="#__codelineno-37-54"></a>          match x
+</span><span id="__span-37-55"><a id="__codelineno-37-55" name="__codelineno-37-55" href="#__codelineno-37-55"></a>            ( point u ⇒
+</span><span id="__span-37-56"><a id="__codelineno-37-56" name="__codelineno-37-56" href="#__codelineno-37-56"></a>                is-prop-is-contr
+</span><span id="__span-37-57"><a id="__codelineno-37-57" name="__codelineno-37-57" href="#__codelineno-37-57"></a>                  ( Shape <span class="kt">1</span> (<span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi))
+</span><span id="__span-37-58"><a id="__codelineno-37-58" name="__codelineno-37-58" href="#__codelineno-37-58"></a>                  ( point <span class="kt">1</span> (<span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi) <span class="m">*₁</span>
+</span><span id="__span-37-59"><a id="__codelineno-37-59" name="__codelineno-37-59" href="#__codelineno-37-59"></a>                  , <span class="p">\ </span>z → match z ( point v ⇒ <span class="s">refl</span>))
+</span><span id="__span-37-60"><a id="__codelineno-37-60" name="__codelineno-37-60" href="#__codelineno-37-60"></a>                  ( point <span class="kt">1</span> (<span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi) u)
+</span><span id="__span-37-61"><a id="__codelineno-37-61" name="__codelineno-37-61" href="#__codelineno-37-61"></a>                  ( y)))
+</span><span id="__span-37-62"><a id="__codelineno-37-62" name="__codelineno-37-62" href="#__codelineno-37-62"></a>      ( ( <span class="p">\ </span>s →
+</span><span id="__span-37-63"><a id="__codelineno-37-63" name="__codelineno-37-63" href="#__codelineno-37-63"></a>            <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> s0 := s <span class="k">in</span>
+</span><span id="__span-37-64"><a id="__codelineno-37-64" name="__codelineno-37-64" href="#__codelineno-37-64"></a>              double-op
+</span><span id="__span-37-65"><a id="__codelineno-37-65" name="__codelineno-37-65" href="#__codelineno-37-65"></a>                ( Shape <span class="kt">1</span> (<span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi))
+</span><span id="__span-37-66"><a id="__codelineno-37-66" name="__codelineno-37-66" href="#__codelineno-37-66"></a>                ( <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">ᵒᵖ</span> (
+</span><span id="__span-37-67"><a id="__codelineno-37-67" name="__codelineno-37-67" href="#__codelineno-37-67"></a>                    match s0
+</span><span id="__span-37-68"><a id="__codelineno-37-68" name="__codelineno-37-68" href="#__codelineno-37-68"></a>                      ( point u ⇒
+</span><span id="__span-37-69"><a id="__codelineno-37-69" name="__codelineno-37-69" href="#__codelineno-37-69"></a>                          <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">ᵒᵖ</span>
+</span><span id="__span-37-70"><a id="__codelineno-37-70" name="__codelineno-37-70" href="#__codelineno-37-70"></a>                            ( point <span class="kt">1</span> (<span class="p">\ </span>_ → <span class="s">uninvᵒᵖ</span> psi) <span class="m">*₁</span>)))))
+</span><span id="__span-37-71"><a id="__codelineno-37-71" name="__codelineno-37-71" href="#__codelineno-37-71"></a>        , <span class="p">\ </span>t →
+</span><span id="__span-37-72"><a id="__codelineno-37-72" name="__codelineno-37-72" href="#__codelineno-37-72"></a>            match t
+</span><span id="__span-37-73"><a id="__codelineno-37-73" name="__codelineno-37-73" href="#__codelineno-37-73"></a>              ( point u ⇒
+</span><span id="__span-37-74"><a id="__codelineno-37-74" name="__codelineno-37-74" href="#__codelineno-37-74"></a>                  <span class="k">let mod</span> <span class="nd">ᵒᵖ</span> p := psi <span class="k">in</span>
+</span><span id="__span-37-75"><a id="__codelineno-37-75" name="__codelineno-37-75" href="#__codelineno-37-75"></a>                    <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">ᵒᵖ</span> (point <span class="kt">1</span> (<span class="p">\ </span>_ → p) <span class="m">*₁</span>)))
+</span><span id="__span-37-76"><a id="__codelineno-37-76" name="__codelineno-37-76" href="#__codelineno-37-76"></a>
+</span><span id="__span-37-77"><a id="__codelineno-37-77" name="__codelineno-37-77" href="#__codelineno-37-77"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:shape-at-1-of-eq-form-1" id="define:shape-at-1-of-eq-form-1" style="visibility: visible; position: relative; color: inherit">shape-at-1-of-eq-form-1</a></span>
+</span><span id="__span-37-78"><a id="__codelineno-37-78" name="__codelineno-37-78" href="#__codelineno-37-78"></a>  <span class="p">( </span>t <span class="p">:</span> ⌈𝕀⌉)
+</span><span id="__span-37-79"><a id="__codelineno-37-79" name="__codelineno-37-79" href="#__codelineno-37-79"></a>  <span class="p">( </span>e <span class="p">:</span> t = pt-⌈𝕀⌉ <span class="m">1₂</span>)
+</span><span id="__span-37-80"><a id="__codelineno-37-80" name="__codelineno-37-80" href="#__codelineno-37-80"></a>  : shape-at-1 t
+</span><span id="__span-37-81"><a id="__codelineno-37-81" name="__codelineno-37-81" href="#__codelineno-37-81"></a>  :=
+</span><span id="__span-37-82"><a id="__codelineno-37-82" name="__codelineno-37-82" href="#__codelineno-37-82"></a>    transport
+</span><span id="__span-37-83"><a id="__codelineno-37-83" name="__codelineno-37-83" href="#__codelineno-37-83"></a>      ( ⌈𝕀⌉)
+</span><span id="__span-37-84"><a id="__codelineno-37-84" name="__codelineno-37-84" href="#__codelineno-37-84"></a>      ( shape-at-1)
+</span><span id="__span-37-85"><a id="__codelineno-37-85" name="__codelineno-37-85" href="#__codelineno-37-85"></a>      ( pt-⌈𝕀⌉ <span class="m">1₂</span>)
+</span><span id="__span-37-86"><a id="__codelineno-37-86" name="__codelineno-37-86" href="#__codelineno-37-86"></a>      ( t)
+</span><span id="__span-37-87"><a id="__codelineno-37-87" name="__codelineno-37-87" href="#__codelineno-37-87"></a>      ( rev (⌈𝕀⌉) t (pt-⌈𝕀⌉ <span class="m">1₂</span>) e)
+</span><span id="__span-37-88"><a id="__codelineno-37-88" name="__codelineno-37-88" href="#__codelineno-37-88"></a>      ( point <span class="kt">1</span> ( <span class="p">\ </span>_ → <span class="m">1₂</span> <span class="sx">≡</span> <span class="m">1₂</span>) <span class="m">*₁</span>)
+</span><span id="__span-37-89"><a id="__codelineno-37-89" name="__codelineno-37-89" href="#__codelineno-37-89"></a>
+</span><span id="__span-37-90"><a id="__codelineno-37-90" name="__codelineno-37-90" href="#__codelineno-37-90"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:eq-form-1-of-shape-at-1" id="define:eq-form-1-of-shape-at-1" style="visibility: visible; position: relative; color: inherit">eq-form-1-of-shape-at-1</a></span>
+</span><span id="__span-37-91"><a id="__codelineno-37-91" name="__codelineno-37-91" href="#__codelineno-37-91"></a>  <span class="p">( </span>t <span class="p">:</span> ⌈𝕀⌉)
+</span><span id="__span-37-92"><a id="__codelineno-37-92" name="__codelineno-37-92" href="#__codelineno-37-92"></a>  <span class="p">( </span>s <span class="p">:</span> shape-at-1 t)
+</span><span id="__span-37-93"><a id="__codelineno-37-93" name="__codelineno-37-93" href="#__codelineno-37-93"></a>  : t = pt-⌈𝕀⌉ <span class="m">1₂</span>
+</span><span id="__span-37-94"><a id="__codelineno-37-94" name="__codelineno-37-94" href="#__codelineno-37-94"></a>  :=
+</span><span id="__span-37-95"><a id="__codelineno-37-95" name="__codelineno-37-95" href="#__codelineno-37-95"></a>    shape-convoy-path
+</span><span id="__span-37-96"><a id="__codelineno-37-96" name="__codelineno-37-96" href="#__codelineno-37-96"></a>      𝕀 (□¹)
+</span><span id="__span-37-97"><a id="__codelineno-37-97" name="__codelineno-37-97" href="#__codelineno-37-97"></a>      ( shape-at-1)
+</span><span id="__span-37-98"><a id="__codelineno-37-98" name="__codelineno-37-98" href="#__codelineno-37-98"></a>      ( pt-⌈𝕀⌉ <span class="m">1₂</span>)
+</span><span id="__span-37-99"><a id="__codelineno-37-99" name="__codelineno-37-99" href="#__codelineno-37-99"></a>      ( <span class="p">\ </span>i s&#39; → match s&#39; ( point u ⇒ <span class="s">refl</span>))
+</span><span id="__span-37-100"><a id="__codelineno-37-100" name="__codelineno-37-100" href="#__codelineno-37-100"></a>      ( t) (s)
+</span><span id="__span-37-101"><a id="__codelineno-37-101" name="__codelineno-37-101" href="#__codelineno-37-101"></a>
+</span><span id="__span-37-102"><a id="__codelineno-37-102" name="__codelineno-37-102" href="#__codelineno-37-102"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-prop-shape-at-1" id="define:is-prop-shape-at-1" style="visibility: visible; position: relative; color: inherit">is-prop-shape-at-1</a></span>
+</span><span id="__span-37-103"><a id="__codelineno-37-103" name="__codelineno-37-103" href="#__codelineno-37-103"></a>  <span class="p">( </span>t <span class="p">:</span> ⌈𝕀⌉)
+</span><span id="__span-37-104"><a id="__codelineno-37-104" name="__codelineno-37-104" href="#__codelineno-37-104"></a>  : is-prop (shape-at-1 t)
+</span><span id="__span-37-105"><a id="__codelineno-37-105" name="__codelineno-37-105" href="#__codelineno-37-105"></a>  :=
+</span><span id="__span-37-106"><a id="__codelineno-37-106" name="__codelineno-37-106" href="#__codelineno-37-106"></a>    match t
+</span><span id="__span-37-107"><a id="__codelineno-37-107" name="__codelineno-37-107" href="#__codelineno-37-107"></a>      ( point i ⇒
+</span><span id="__span-37-108"><a id="__codelineno-37-108" name="__codelineno-37-108" href="#__codelineno-37-108"></a>          <span class="p">\ </span>a b →
+</span><span id="__span-37-109"><a id="__codelineno-37-109" name="__codelineno-37-109" href="#__codelineno-37-109"></a>            match a
+</span><span id="__span-37-110"><a id="__codelineno-37-110" name="__codelineno-37-110" href="#__codelineno-37-110"></a>              ( point u ⇒
+</span><span id="__span-37-111"><a id="__codelineno-37-111" name="__codelineno-37-111" href="#__codelineno-37-111"></a>                  is-prop-is-contr
+</span><span id="__span-37-112"><a id="__codelineno-37-112" name="__codelineno-37-112" href="#__codelineno-37-112"></a>                    ( Shape <span class="kt">1</span> ( <span class="p">\ </span>_ → i <span class="sx">≡</span> <span class="m">1₂</span>))
+</span><span id="__span-37-113"><a id="__codelineno-37-113" name="__codelineno-37-113" href="#__codelineno-37-113"></a>                    ( point <span class="kt">1</span> ( <span class="p">\ </span>_ → i <span class="sx">≡</span> <span class="m">1₂</span>) <span class="m">*₁</span>
+</span><span id="__span-37-114"><a id="__codelineno-37-114" name="__codelineno-37-114" href="#__codelineno-37-114"></a>                    , <span class="p">\ </span>x → match x ( point v ⇒ <span class="s">refl</span>))
+</span><span id="__span-37-115"><a id="__codelineno-37-115" name="__codelineno-37-115" href="#__codelineno-37-115"></a>                    ( point <span class="kt">1</span> ( <span class="p">\ </span>_ → i <span class="sx">≡</span> <span class="m">1₂</span>) u)
+</span><span id="__span-37-116"><a id="__codelineno-37-116" name="__codelineno-37-116" href="#__codelineno-37-116"></a>                    ( b)))
+</span></code></pre></div>
+<h2 id="monotonicity-of-maps-out-of-i">Monotonicity of maps out of 𝕀<a class="headerlink" href="#monotonicity-of-maps-out-of-i" title="Permanent link">&para;</a></h2>
+<p>GWB24, axiom 10 weakened
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="kr">#postulate</span><span class="p"> </span><span class="nf"><a href="#define:fun-monotonicity-at" id="define:fun-monotonicity-at" style="visibility: visible; position: relative; color: inherit">fun-monotonicity-at</a></span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a>  <span class="p">( </span>f <span class="p">:</span> 𝕀 → ⌈𝕀⌉)
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a>  <span class="p">( </span>e <span class="p">:</span> (f <span class="m">0₂</span>) = (pt-⌈𝕀⌉ <span class="m">1₂</span>))
+</span><span id="__span-38-4"><a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a>  <span class="p">( </span>t <span class="p">:</span> 𝕀)
+</span><span id="__span-38-5"><a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>  : (f t) = pt-⌈𝕀⌉ (<span class="m">1₂</span>)
+</span><span id="__span-38-6"><a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a>
+</span><span id="__span-38-7"><a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:fun-monotonicity" id="define:fun-monotonicity" style="visibility: visible; position: relative; color: inherit">fun-monotonicity</a></span>
+</span><span id="__span-38-8"><a id="__codelineno-38-8" name="__codelineno-38-8" href="#__codelineno-38-8"></a>  <span class="p">( </span>f <span class="p">:</span> 𝕀 → ⌈𝕀⌉)
+</span><span id="__span-38-9"><a id="__codelineno-38-9" name="__codelineno-38-9" href="#__codelineno-38-9"></a>  <span class="p">( </span>e <span class="p">:</span> (f <span class="m">0₂</span>) = (pt-⌈𝕀⌉ <span class="m">1₂</span>))
+</span><span id="__span-38-10"><a id="__codelineno-38-10" name="__codelineno-38-10" href="#__codelineno-38-10"></a>  : (f <span class="m">1₂</span>) = pt-⌈𝕀⌉ (<span class="m">1₂</span>)
+</span><span id="__span-38-11"><a id="__codelineno-38-11" name="__codelineno-38-11" href="#__codelineno-38-11"></a>  := fun-monotonicity-at f e <span class="m">1₂</span>
+</span></code></pre></div></p>
+<h2 id="sections-along-the-form-line">Sections along the form line<a class="headerlink" href="#sections-along-the-form-line" title="Permanent link">&para;</a></h2>
+<div class="language-rzk highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:sec-shape-at-1-along-form" id="define:sec-shape-at-1-along-form" style="visibility: visible; position: relative; color: inherit">sec-shape-at-1-along-form</a></span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a>  <span class="p">( </span>f <span class="p">:</span> 𝕀 → ⌈𝕀⌉)
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a>  <span class="p">( </span>e0 <span class="p">:</span> (f <span class="m">0₂</span>) = pt-⌈𝕀⌉ (<span class="m">1₂</span>))
+</span><span id="__span-39-4"><a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>  : <span class="p">( </span>j <span class="p">:</span> 𝕀) → shape-at-1 (f j)
+</span><span id="__span-39-5"><a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a>  := <span class="p">\ </span>j → shape-at-1-of-eq-form-1 (f j) (fun-monotonicity-at f e0 j)
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../hott/03-equivalences.rzk/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Equivalences">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Equivalences
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../03-extension-types.rzk/" class="md-footer__link md-footer__link--next" aria-label="Next: Extension Types">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Extension Types
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy", "content.action.edit", "navigation.footer", "navigation.sections", "navigation.path"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+        <script src="../../javascript/mathjax.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
