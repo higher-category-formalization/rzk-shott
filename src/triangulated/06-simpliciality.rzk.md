@@ -21,8 +21,8 @@ comparability.
 #def is-simplicial
   ( A : U)
   : U
-  := (i j : 𝕀) →
-    is-equiv A (totality-shape i j → A) (\ a _ → a)
+  := (i j : 𝕀)
+  → is-equiv A (totality-shape i j → A) (\ a _ → a)
 ```
 
 Simpliciality is invariant under equivalence.
@@ -63,8 +63,8 @@ Simplicial types are closed under dependent function types.
     \ i j →
       let P : U := totality-shape i j in
       is-equiv-comp
-        ( (x : X) → A x)
-        ( (x : X) → P → A x)
+        ( ( x : X) → A x)
+        ( ( x : X) → P → A x)
         ( P → (x : X) → A x)
         ( \ f x _ → f x)
         ( is-equiv-function-is-equiv-family
@@ -73,11 +73,11 @@ Simplicial types are closed under dependent function types.
             ( \ x → is-simplicial-A x i j))
         ( \ f p x → f x p)
         ( is-equiv-has-inverse
-            ( (x : X) → P → A x)
+            ( ( x : X) → P → A x)
             ( P → (x : X) → A x)
             ( \ f p x → f x p)
             ( \ g x p → g p x
-            , (\ _ → refl , \ _ → refl)))
+            , ( \ _ → refl , \ _ → refl)))
 ```
 
 Simplicial types are closed under dependent sums.
@@ -94,9 +94,9 @@ Simplicial types are closed under dependent sums.
       let P : U := totality-shape i j in
       second
         ( equiv-triple-comp
-            ( Σ (a : A) , B a)
-            ( Σ (a : A) , P → B a)
-            ( Σ (f : P → A) , (p : P) → B (f p))
+            ( Σ ( a : A) , B a)
+            ( Σ ( a : A) , P → B a)
+            ( Σ ( f : P → A) , (p : P) → B (f p))
             ( P → Σ (a : A) , B a)
             ( total-equiv-family-of-equiv
                 A B (\ a → P → B a)
@@ -124,7 +124,7 @@ Simplicial types are closed under identity types.
       let e : Equiv (x = y) (P → (x = y))
         := equiv-comp
             ( x = y)
-            ( (\ (_ : P) → x) = (\ (_ : P) → y))
+            ( ( \ (_ : P) → x) = (\ (_ : P) → y))
             ( P → (x = y))
             ( equiv-ap-is-equiv
                 A (P → A) (\ a _ → a) is-equiv-const x y)
@@ -138,10 +138,10 @@ Simplicial types are closed under identity types.
         ( \ p →
             ind-path A x
               ( \ y' p' →
-                  (\ (_ : P) → p')
+                  ( \ (_ : P) → p')
                   = htpy-eq P (\ _ → A)
-                      (\ _ → x) (\ _ → y')
-                      (ap A (P → A) x y' (\ a _ → a) p'))
+                      ( \ _ → x) (\ _ → y')
+                      ( ap A (P → A) x y' (\ a _ → a) p'))
               ( refl)
               ( y) (p))
         ( second e)
@@ -152,12 +152,14 @@ Simplicial types are closed under identity types.
 GWB24, Proposition 3.1.
 
 ```rzk
-#postulate simp-monad (A : U) : U
+#postulate simp-monad (A : U)
+  : U
 
 #postulate is-simplicial-simp-monad (A : U)
   : is-simplicial (simp-monad A)
 
-#postulate simp-monad-pure (A : U) : A → simp-monad A
+#postulate simp-monad-pure (A : U)
+  : A → simp-monad A
 ```
 
 Consequently, a type equivalent to its simplicial reflection is simplicial.

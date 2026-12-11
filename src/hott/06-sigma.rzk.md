@@ -173,7 +173,7 @@ Here we've decomposed `#!rzk e : Eq-Σ s t` as `#!rzk (e0, e1)` and decomposed
   → ( e1 : (transport A B s0 t0 e0 s1) = t1)
   → ( ( pair-eq (s0 , s1) (t0 , t1) (eq-pair (s0 , s1) (t0 , t1) (e0 , e1)))
       =_{Eq-Σ (s0 , s1) (t0 , t1)}
-      ( e0 , e1))
+  ( e0 , e1))
   :=
     ind-path
       ( A)
@@ -183,7 +183,7 @@ Here we've decomposed `#!rzk e : Eq-Σ s t` as `#!rzk (e0, e1)` and decomposed
       → ( e1 : (transport A B s0 t0' e0' s1) = t1)
       → ( pair-eq (s0 , s1) (t0' , t1) (eq-pair (s0 , s1) (t0' , t1) (e0' , e1)))
         =_{Eq-Σ (s0 , s1) (t0' , t1)}
-        ( e0' , e1))
+  ( e0' , e1))
       ( ind-path
         ( B s0)
         ( s1)
@@ -193,7 +193,7 @@ Here we've decomposed `#!rzk e : Eq-Σ s t` as `#!rzk (e0, e1)` and decomposed
             ( s0 , t1')
             ( eq-pair (s0 , s1) (s0 , t1') (refl , e1')))
           =_{Eq-Σ (s0 , s1) (s0 , t1')}
-          ( refl , e1'))
+  ( refl , e1'))
         ( refl))
       ( t0)
       ( e0)
@@ -570,7 +570,7 @@ Here we've decomposed `#!rzk s`, `#!rzk t` and `#!rzk e` for induction purposes:
   ( c c' : C a b)
   : ( product-transport A B C a a' b b' p q c
     = product-transport A B C a a' b b' p q c')
-  → (c = c')
+  → ( c = c')
   :=
     ind-path
       ( A)
@@ -581,7 +581,7 @@ Here we've decomposed `#!rzk s`, `#!rzk t` and `#!rzk e` for induction purposes:
         → ( c c' : C a b)
         → ( product-transport A B C a a'' b b' p'' q' c
           = product-transport A B C a a'' b b' p'' q' c')
-        → (c = c'))
+        → ( c = c'))
       ( \ b' q' c c' r →
           ind-path
             ( B)
@@ -590,7 +590,7 @@ Here we've decomposed `#!rzk s`, `#!rzk t` and `#!rzk e` for induction purposes:
                 ( c c' : C a b)
               → ( product-transport A B C a a b b'' refl q'' c
                 = product-transport A B C a a b b'' refl q'' c')
-              → (c = c'))
+              → ( c = c'))
             ( \ c c' r' → r')
             ( b')
             ( q')
@@ -615,8 +615,8 @@ Here we've decomposed `#!rzk s`, `#!rzk t` and `#!rzk e` for induction purposes:
   ( g : el Y → el Z)
   : product-transport W W (\ A C → el A → el C) X X' Z Z' p r
       ( comp (el X) (el Y) (el Z) g f)
-    =
-    comp (el X') (el Y') (el Z')
+
+  = comp (el X') (el Y') (el Z')
       ( product-transport W W (\ B C → el B → el C) Y Y' Z Z' q r g)
       ( product-transport W W (\ A B → el A → el B) X X' Y Y' p q f)
   :=
@@ -632,8 +632,8 @@ Here we've decomposed `#!rzk s`, `#!rzk t` and `#!rzk e` for induction purposes:
         → ( g : el Y → el Z)
         → product-transport W W (\ A C → el A → el C) X X' Z Z'' p' r''
             ( comp (el X) (el Y) (el Z) g f)
-          =
-          comp (el X') (el Y') (el Z'')
+
+        = comp (el X') (el Y') (el Z'')
             ( product-transport W W (\ B C → el B → el C) Y Y' Z Z'' q' r'' g)
             ( product-transport W W (\ A B → el A → el B) X X' Y Y' p' q' f))
       ( \ Y' q' X' p' f g →
@@ -647,8 +647,8 @@ Here we've decomposed `#!rzk s`, `#!rzk t` and `#!rzk e` for induction purposes:
               → ( g : el Y → el Z)
               → product-transport W W (\ A C → el A → el C) X X' Z Z p' refl
                   ( comp (el X) (el Y) (el Z) g f)
-                =
-                comp (el X') (el Y'') (el Z)
+
+              = comp (el X') (el Y'') (el Z)
                   ( product-transport W W (\ B C → el B → el C) Y Y'' Z Z q'' refl g)
                   ( product-transport W W (\ A B → el A → el B) X X' Y Y'' p' q'' f))
             ( \ X' p' f g →
@@ -660,8 +660,8 @@ Here we've decomposed `#!rzk s`, `#!rzk t` and `#!rzk e` for induction purposes:
                     → ( g : el Y → el Z)
                     → product-transport W W (\ A C → el A → el C) X X'' Z Z p'' refl
                         ( comp (el X) (el Y) (el Z) g f)
-                      =
-                      comp (el X'') (el Y) (el Z)
+
+                    = comp (el X'') (el Y) (el Z)
                         ( product-transport W W (\ B C → el B → el C) Y Y Z Z refl refl g)
                         ( product-transport W W (\ A B → el A → el B) X X'' Y Y p'' refl f))
                   ( \ f g → refl)
@@ -839,7 +839,7 @@ This is the dependent version of the currying equivalence.
   ( C : (x : A) → B x → U)
   ( D : (x : A) → (y : B x) → C x y → U)
   : ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , D x y z)
-  → ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
+  → ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
   :=
     \ h →
       ( \ x → first (h x)
@@ -851,7 +851,7 @@ This is the dependent version of the currying equivalence.
   ( B : A → U)
   ( C : (x : A) → B x → U)
   ( D : (x : A) → (y : B x) → C x y → U)
-  : ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
+  : ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
   → ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , D x y z)
   := \ (f , (g , d)) → \ x → (f x , (g x , d x))
 
@@ -862,12 +862,12 @@ This is the dependent version of the currying equivalence.
   ( D : (x : A) → (y : B x) → C x y → U)
   : is-equiv
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , D x y z)
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
       ( choice2 A B C D)
   :=
     is-equiv-has-inverse
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , D x y z)
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
       ( choice2 A B C D)
       ( choice2-inverse A B C D , (\ h → refl , \ s → refl))
 
@@ -878,7 +878,7 @@ This is the dependent version of the currying equivalence.
   ( D : (x : A) → (y : B x) → C x y → U)
   : Equiv
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , D x y z)
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
   := (choice2 A B C D , is-equiv-choice2 A B C D)
 
 #def inv-equiv-choice2
@@ -887,12 +887,12 @@ This is the dependent version of the currying equivalence.
   ( C : (x : A) → B x → U)
   ( D : (x : A) → (y : B x) → C x y → U)
   : Equiv
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , D x y z)
   :=
     inv-equiv
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , D x y z)
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , (x : A) → D x (f x) (g x))
       ( equiv-choice2 A B C D)
 
 #def choice3
@@ -902,7 +902,7 @@ This is the dependent version of the currying equivalence.
   ( D : (x : A) → (y : B x) → C x y → U)
   ( E : (x : A) → (y : B x) → (z : C x y) → D x y z → U)
   : ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , Σ (w : D x y z) , E x y z w)
-  → ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , Σ ( h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
+  → ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , Σ (h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
   :=
     \ h →
       ( \ x → first (h x)
@@ -916,7 +916,7 @@ This is the dependent version of the currying equivalence.
   ( C : (x : A) → B x → U)
   ( D : (x : A) → (y : B x) → C x y → U)
   ( E : (x : A) → (y : B x) → (z : C x y) → D x y z → U)
-  : ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , Σ ( h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
+  : ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , Σ (h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
   → ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , Σ (w : D x y z) , E x y z w)
   := \ (f , (g , (h , e))) → \ x → (f x , (g x , (h x , e x)))
 
@@ -928,12 +928,12 @@ This is the dependent version of the currying equivalence.
   ( E : (x : A) → (y : B x) → (z : C x y) → D x y z → U)
   : is-equiv
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , Σ (w : D x y z) , E x y z w)
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , Σ ( h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , Σ (h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
       ( choice3 A B C D E)
   :=
     is-equiv-has-inverse
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , Σ (w : D x y z) , E x y z w)
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , Σ ( h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , Σ (h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
       ( choice3 A B C D E)
       ( choice3-inverse A B C D E , (\ h → refl , \ s → refl))
 
@@ -945,7 +945,7 @@ This is the dependent version of the currying equivalence.
   ( E : (x : A) → (y : B x) → (z : C x y) → D x y z → U)
   : Equiv
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , Σ (w : D x y z) , E x y z w)
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , Σ ( h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , Σ (h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
   := (choice3 A B C D E , is-equiv-choice3 A B C D E)
 
 #def inv-equiv-choice3
@@ -955,11 +955,11 @@ This is the dependent version of the currying equivalence.
   ( D : (x : A) → (y : B x) → C x y → U)
   ( E : (x : A) → (y : B x) → (z : C x y) → D x y z → U)
   : Equiv
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , Σ ( h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , Σ (h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , Σ (w : D x y z) , E x y z w)
   :=
     inv-equiv
       ( ( x : A) → Σ (y : B x) , Σ (z : C x y) , Σ (w : D x y z) , E x y z w)
-      ( Σ ( f : (x : A) → B x) , Σ ( g : (x : A) → C x (f x)) , Σ ( h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
+      ( Σ ( f : (x : A) → B x) , Σ (g : (x : A) → C x (f x)) , Σ (h : (x : A) → D x (f x) (g x)) , (x : A) → E x (f x) (g x) (h x))
       ( equiv-choice3 A B C D E)
 ```

@@ -9,7 +9,8 @@ This is a literate `rzk` file:
 ## Prerequisites
 
 - `hott/01-paths.rzk.md` — `ap`.
-- `hott/03-equivalences.rzk.md` — `Equiv`, `is-equiv`, `equiv-has-inverse`, `is-equiv-Equiv-is-equiv`.
+- `hott/03-equivalences.rzk.md` — `Equiv`, `is-equiv`, `equiv-has-inverse`,
+  `is-equiv-Equiv-is-equiv`.
 
 ## Flat
 
@@ -38,18 +39,18 @@ This is a literate `rzk` file:
   ( A :♭ U)
   ( C : ♭ A → U)
   ( t : ♭ A)
-  ( d : (x :_b A) → (mod ♭ x =_{♭ A} t) → C (mod ♭ x))
+  ( d : (x :♭ A) → (mod ♭ x =_{♭ A} t) → C (mod ♭ x))
   : C t
-  := ( let mod ♭ x := t into (\ (z : ♭ A) → (z =_{♭ A} t) → C z) in (\ (e : mod ♭ x =_{♭ A} t) → d x e)) refl
+  := (let mod ♭ x := t into (\ (z : ♭ A) → (z =_{♭ A} t) → C z) in (\ (e : mod ♭ x =_{♭ A} t) → d x e)) refl
 
 #def b-b-elim
   ( A :♭ U)
   ( C : ♭ A → U)
-  ( t :_b ♭ A)
-  ( d : (x :_b A) → (♭ (mod ♭ x =_{♭ A} t)) → C (mod ♭ x))
+  ( t :♭ ♭ A)
+  ( d : (x :♭ A) → (♭ (mod ♭ x =_{♭ A} t)) → C (mod ♭ x))
   : C t
-  := ( let ♭ mod ♭ x := t
-         into (\ (z :_b ♭ A) → (♭ (z =_{♭ A} t)) → C z)
+  := (let ♭ mod ♭ x := t
+         into (\ (z :♭ ♭ A) → (♭ (z =_{♭ A} t)) → C z)
        in (\ (e : ♭ (mod ♭ x =_{♭ A} t)) → d x e))
      ( mod ♭ refl)
 
@@ -60,7 +61,7 @@ This is a literate `rzk` file:
   := ap (♭ A) A x y (b-extract A) p
 
 #def b-beta (Q R :♭ U) (K :♭ Q → R) (a :♭ Q)
-  : (let mod ♭ x := mod ♭ a in mod ♭ (K x)) =_{♭ R} mod ♭ (K a)
+  : ( let mod ♭ x := mod ♭ a in mod ♭ (K x)) =_{♭ R} mod ♭ (K a)
   := let mod ♭ x := mod ♭ a into (\ (z : ♭ Q) → (let mod ♭ y := z in mod ♭ (K y)) =_{♭ R} mod ♭ (K a)) in refl
 
 #def b-naturality (P Q R :♭ U)
@@ -72,21 +73,21 @@ This is a literate `rzk` file:
        ( P)
        ( \ (z : ♭ P) → F (let mod ♭ y := z in mod ♭ (G y)) = (let mod ♭ y := z in F (mod ♭ (G y))))
        ( w)
-       ( \ (x :_b P) → \ (e : mod ♭ x =_{♭ P} w) → refl)
+       ( \ (x :♭ P) → \ (e : mod ♭ x =_{♭ P} w) → refl)
 
 #def b-let-commute (P :♭ U) (D : U) (H : P → D) (w : ♭ P)
-  : (let mod ♭ x := w in H x) =_{D} H (b-extract P w)
+  : ( let mod ♭ x := w in H x) =_{D} H (b-extract P w)
   := b-elim
        ( P)
        ( \ (z : ♭ P) → (let mod ♭ y := z in H y) = H (b-extract P z))
        ( w)
-       ( \ (x :_b P) → \ (e : mod ♭ x =_{♭ P} w) → refl)
+       ( \ (x :♭ P) → \ (e : mod ♭ x =_{♭ P} w) → refl)
 ```
 
 ### Interval
 
-
 GWB 24, axiom 7
+
 ```rzk
 #def discrete-interval-elim
   ( i :♭ 𝕀)
@@ -117,6 +118,7 @@ GWB 24, axiom 7
 ### Path
 
 GWB, axiom 4
+
 ```rzk
 #postulate b-path-commute-fwd (A :♭ U) (x y :♭ A)
   : ( ♭ ( x = y)) → (mod ♭ x) = (mod ♭ y)
@@ -129,7 +131,7 @@ GWB, axiom 4
       ( mod ♭ x)
       ( \ z _ →
         let mod ♭ y' := z in
-        ♭ (x = y'))
+        ♭ ( x = y'))
       ( mod ♭ refl)
       ( mod ♭ y)
       ( p)
@@ -173,8 +175,8 @@ Lifting equivalences through the flat (`♭`) modality.
     , ( ( b-map B A (first (first (second e)))
         , \ x →
             b-elim A
-              (\ z → b-map B A (first (first (second e))) (b-map A B (first e) z) = z) x
-              (\ (a :_b A) → \ _ →
+              ( \ z → b-map B A (first (first (second e))) (b-map A B (first e) z) = z) x
+              ( \ (a :♭ A) → \ _ →
                 b-path-commute-fwd A
                   ( first (first (second e)) (first e a))
                   a
@@ -182,8 +184,8 @@ Lifting equivalences through the flat (`♭`) modality.
       , ( b-map B A (first (second (second e)))
         , \ y →
             b-elim B
-              (\ z → b-map A B (first e) (b-map B A (first (second (second e))) z) = z) y
-              (\ (b :_b B) → \ _ →
+              ( \ z → b-map A B (first e) (b-map B A (first (second (second e))) z) = z) y
+              ( \ (b :♭ B) → \ _ →
                 b-path-commute-fwd B
                   ( first e (first (second (second e)) b))
                   b
@@ -191,19 +193,19 @@ Lifting equivalences through the flat (`♭`) modality.
 
 #def is-equiv-b-map-via-splits
   ( A' A :♭ U)
-  ( f :_b A' → A)
+  ( f :♭ A' → A)
   ( B' B : U)
   ( eA' : Equiv (♭ A') B')
   ( eA : Equiv (♭ A) B)
   ( eB : Equiv B' B)
-  ( η : (a :_b A') →
-      first eB (first eA' (mod ♭ a))
+  ( η : (a :♭ A')
+    → first eB (first eA' (mod ♭ a))
       = first eA (b-map A' A f (mod ♭ a)))
   : is-equiv (♭ A') (♭ A) (b-map A' A f)
   :=
     is-equiv-Equiv-is-equiv
-      ( ♭ A') ( ♭ A) ( b-map A' A f)
-      ( B') ( B) ( first eB)
+      ( ♭ A') (♭ A) (b-map A' A f)
+      ( B') (B) (first eB)
       ( ( ( first eA' , first eA)
         , \ w →
             b-elim A'
@@ -211,7 +213,7 @@ Lifting equivalences through the flat (`♭`) modality.
                   first eB (first eA' z)
                   = first eA (b-map A' A f z))
               w
-              ( \ (a :_b A') → \ _ → η a))
+              ( \ (a :♭ A') → \ _ → η a))
       , ( second eA' , second eA))
       ( second eB)
 ```
@@ -220,58 +222,58 @@ Lifting equivalences through the flat (`♭`) modality.
 
 ```rzk
 #def b-sigma-commute-fwd (C :♭ U) (D :♭ C → U)
-  : ♭ (Σ (c : C) , D c) → (Σ (c : ♭ C) , (let mod ♭ c0 := c in ♭ (D c0)))
+  : ♭ ( Σ ( c : C) , D c) → (Σ (c : ♭ C) , (let mod ♭ c0 := c in ♭ (D c0)))
   := \ w → let mod ♭ (c , d) := w in (mod ♭ c , mod ♭ d)
 
 #def b-sigma-commute-bwd (C :♭ U) (D :♭ C → U)
-  : (Σ (c : ♭ C) , (let mod ♭ c0 := c in ♭ (D c0))) → ♭ (Σ (c : C) , D c)
+  : ( Σ ( c : ♭ C) , (let mod ♭ c0 := c in ♭ (D c0))) → ♭ (Σ (c : C) , D c)
   := \ (c' , d') →
       b-elim C
-        (\ z → (let mod ♭ c0 := z in ♭ (D c0)) → ♭ (Σ (c : C) , D c))
+        ( \ z → (let mod ♭ c0 := z in ♭ (D c0)) → ♭ (Σ (c : C) , D c))
         c'
-        (\ (c :_b C) → \ _ → \ d'' →
+        ( \ (c :♭ C) → \ _ → \ d'' →
           let mod ♭ d := d'' in
           mod ♭ (c , d))
         d'
 
 #def b-sigma-commute-equiv (C :♭ U) (D :♭ C → U)
   : Equiv
-      ( ♭ (Σ (c : C) , D c))
-      ( Σ (c : ♭ C) , (let mod ♭ c0 := c in ♭ (D c0)))
+      ( ♭ ( Σ ( c : C) , D c))
+      ( Σ ( c : ♭ C) , (let mod ♭ c0 := c in ♭ (D c0)))
   :=
     equiv-has-inverse
-      ( ♭ (Σ (c : C) , D c))
-      ( Σ (c : ♭ C) , (let mod ♭ c0 := c in ♭ (D c0)))
+      ( ♭ ( Σ ( c : C) , D c))
+      ( Σ ( c : ♭ C) , (let mod ♭ c0 := c in ♭ (D c0)))
       ( b-sigma-commute-fwd C D)
       ( b-sigma-commute-bwd C D)
       ( \ w →
           b-elim (Σ (c : C) , D c)
-            (\ z → b-sigma-commute-bwd C D (b-sigma-commute-fwd C D z) = z)
+            ( \ z → b-sigma-commute-bwd C D (b-sigma-commute-fwd C D z) = z)
             w
-            (\ (p :_b (Σ (c : C) , D c)) → \ _ → refl))
+            ( \ (p :♭ (Σ (c : C) , D c)) → \ _ → refl))
       ( \ z →
           let c' := first z in
           let d' := second z in
           b-elim C
-            (\ z' → (d'' : let mod ♭ c0 := z' in ♭ (D c0)) →
-              b-sigma-commute-fwd C D (b-sigma-commute-bwd C D (z' , d'')) = (z' , d''))
+            ( \ z' → (d'' : let mod ♭ c0 := z' in ♭ (D c0))
+            → b-sigma-commute-fwd C D (b-sigma-commute-bwd C D (z' , d'')) = (z' , d''))
             c'
-            (\ (c :_b C) → \ _ → \ d'' →
+            ( \ (c :♭ C) → \ _ → \ d'' →
               b-elim (D c)
-                (\ dflat →
+                ( \ dflat →
                   b-sigma-commute-fwd C D (b-sigma-commute-bwd C D (mod ♭ c , dflat))
-                  = (mod ♭ c , dflat))
+                  = ( mod ♭ c , dflat))
                 d''
-                (\ (d :_b D c) → \ _ → refl))
+                ( \ (d :♭ D c) → \ _ → refl))
             d')
 
 #def b-sigma2-commute-fwd
   ( A B :♭ U)
   ( C :♭ A → B → U)
-  : ♭ (Σ (a : A) , Σ (b : B) , C a b)
-  → Σ (a : ♭ A)
+  : ♭ ( Σ ( a : A) , Σ (b : B) , C a b)
+  → Σ ( a : ♭ A)
     , ( let mod ♭ a0 := a in
-        Σ (b : ♭ B)
+        Σ ( b : ♭ B)
         , ( let mod ♭ b0 := b in ♭ (C a0 b0)))
   := \ w →
       let mod ♭ (a , (b , c)) := w in
@@ -280,26 +282,26 @@ Lifting equivalences through the flat (`♭`) modality.
 #def b-sigma2-commute-bwd
   ( A B :♭ U)
   ( C :♭ A → B → U)
-  : ( Σ (a : ♭ A)
+  : ( Σ ( a : ♭ A)
     , ( let mod ♭ a0 := a in
-        Σ (b : ♭ B)
+        Σ ( b : ♭ B)
         , ( let mod ♭ b0 := b in ♭ (C a0 b0))))
-  → ♭ (Σ (a : A) , Σ (b : B) , C a b)
+  → ♭ ( Σ ( a : A) , Σ (b : B) , C a b)
   := \ (a' , rest) →
       b-elim A
-        (\ a →
+        ( \ a →
           ( let mod ♭ a0 := a in
-            Σ (b : ♭ B)
+            Σ ( b : ♭ B)
             , ( let mod ♭ b0 := b in ♭ (C a0 b0)))
-          → ♭ (Σ (x : A) , Σ (y : B) , C x y))
+          → ♭ ( Σ ( x : A) , Σ (y : B) , C x y))
         a'
-        (\ (a :_b A) → \ _ → \ (b' , c') →
+        ( \ (a :♭ A) → \ _ → \ (b' , c') →
           b-elim B
-            (\ b →
+            ( \ b →
               ( let mod ♭ b0 := b in ♭ (C a b0))
-              → ♭ (Σ (x : A) , Σ (y : B) , C x y))
+              → ♭ ( Σ ( x : A) , Σ (y : B) , C x y))
             b'
-            (\ (b :_b B) → \ _ → \ c'' →
+            ( \ (b :♭ B) → \ _ → \ c'' →
               let mod ♭ c := c'' in
               mod ♭ (a , (b , c)))
             c')
@@ -309,49 +311,49 @@ Lifting equivalences through the flat (`♭`) modality.
   ( A B :♭ U)
   ( C :♭ A → B → U)
   : Equiv
-    ( ♭ (Σ (a : A) , Σ (b : B) , C a b))
-    ( Σ (a : ♭ A)
+    ( ♭ ( Σ ( a : A) , Σ (b : B) , C a b))
+    ( Σ ( a : ♭ A)
     , ( let mod ♭ a0 := a in
-        Σ (b : ♭ B)
+        Σ ( b : ♭ B)
         , ( let mod ♭ b0 := b in ♭ (C a0 b0))))
   :=
     equiv-has-inverse
-      ( ♭ (Σ (a : A) , Σ (b : B) , C a b))
-      ( Σ (a : ♭ A)
+      ( ♭ ( Σ ( a : A) , Σ (b : B) , C a b))
+      ( Σ ( a : ♭ A)
         , ( let mod ♭ a0 := a in
-            Σ (b : ♭ B)
+            Σ ( b : ♭ B)
             , ( let mod ♭ b0 := b in ♭ (C a0 b0))))
       ( b-sigma2-commute-fwd A B C)
       ( b-sigma2-commute-bwd A B C)
       ( \ w →
           b-elim (Σ (a : A) , Σ (b : B) , C a b)
-            (\ z → b-sigma2-commute-bwd A B C (b-sigma2-commute-fwd A B C z) = z)
+            ( \ z → b-sigma2-commute-bwd A B C (b-sigma2-commute-fwd A B C z) = z)
             w
-            (\ (p :_b (Σ (a : A) , Σ (b : B) , C a b)) → \ _ → refl))
+            ( \ (p :♭ (Σ (a : A) , Σ (b : B) , C a b)) → \ _ → refl))
       ( \ z →
           b-elim A
-            (\ a' →
+            ( \ a' →
               ( rest :
                 let mod ♭ a0 := a' in
-                Σ (b : ♭ B)
+                Σ ( b : ♭ B)
                 , ( let mod ♭ b0 := b in ♭ (C a0 b0)))
               → b-sigma2-commute-fwd A B C (b-sigma2-commute-bwd A B C (a' , rest)) = (a' , rest))
             ( first z)
-            (\ (a :_b A) → \ _ → \ rest →
+            ( \ (a :♭ A) → \ _ → \ rest →
               b-elim B
-                (\ b' →
+                ( \ b' →
                   ( c' : let mod ♭ b0 := b' in ♭ (C a b0))
                   → b-sigma2-commute-fwd A B C (b-sigma2-commute-bwd A B C (mod ♭ a , (b' , c')))
-                    = (mod ♭ a , (b' , c')))
+                    = ( mod ♭ a , (b' , c')))
                 ( first rest)
-                (\ (b :_b B) → \ _ → \ c' →
+                ( \ (b :♭ B) → \ _ → \ c' →
                   b-elim (C a b)
-                    (\ cflat →
+                    ( \ cflat →
                       b-sigma2-commute-fwd A B C
-                        (b-sigma2-commute-bwd A B C (mod ♭ a , (mod ♭ b , cflat)))
-                      = (mod ♭ a , (mod ♭ b , cflat)))
+                        ( b-sigma2-commute-bwd A B C (mod ♭ a , (mod ♭ b , cflat)))
+                      = ( mod ♭ a , (mod ♭ b , cflat)))
                     c'
-                    (\ (c :_b C a b) → \ _ → refl))
+                    ( \ (c :♭ C a b) → \ _ → refl))
                 ( second rest))
             ( second z))
 
@@ -360,12 +362,12 @@ Lifting equivalences through the flat (`♭`) modality.
   ( B :♭ A → U)
   ( C :♭ (a : A) → B a → U)
   ( D :♭ (a : A) → (b : B a) → C a b → U)
-  : ♭ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
-  → Σ (a : ♭ A)
+  : ♭ ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
+  → Σ ( a : ♭ A)
     , ( let mod ♭ a0 := a in
-        Σ (b : ♭ (B a0))
+        Σ ( b : ♭ (B a0))
         , ( let mod ♭ b0 := b in
-            Σ (c : ♭ (C a0 b0))
+            Σ ( c : ♭ (C a0 b0))
             , ( let mod ♭ c0 := c in ♭ (D a0 b0 c0))))
   := \ w →
       let mod ♭ (a , (b , (c , d))) := w in
@@ -376,38 +378,38 @@ Lifting equivalences through the flat (`♭`) modality.
   ( B :♭ A → U)
   ( C :♭ (a : A) → B a → U)
   ( D :♭ (a : A) → (b : B a) → C a b → U)
-  : ( Σ (a : ♭ A)
+  : ( Σ ( a : ♭ A)
     , ( let mod ♭ a0 := a in
-        Σ (b : ♭ (B a0))
+        Σ ( b : ♭ (B a0))
         , ( let mod ♭ b0 := b in
-            Σ (c : ♭ (C a0 b0))
+            Σ ( c : ♭ (C a0 b0))
             , ( let mod ♭ c0 := c in ♭ (D a0 b0 c0)))))
-  → ♭ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
+  → ♭ ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
   := \ (a' , rest) →
       b-elim A
-        (\ a →
+        ( \ a →
           ( let mod ♭ a0 := a in
-            Σ (b : ♭ (B a0))
+            Σ ( b : ♭ (B a0))
             , ( let mod ♭ b0 := b in
-                Σ (c : ♭ (C a0 b0))
+                Σ ( c : ♭ (C a0 b0))
                 , ( let mod ♭ c0 := c in ♭ (D a0 b0 c0))))
-          → ♭ (Σ (x : A) , Σ (b : B x) , Σ (c : C x b) , D x b c))
+          → ♭ ( Σ ( x : A) , Σ (b : B x) , Σ (c : C x b) , D x b c))
         a'
-        (\ (a :_b A) → \ _ → \ (b' , rest2) →
+        ( \ (a :♭ A) → \ _ → \ (b' , rest2) →
           b-elim (B a)
-            (\ b →
+            ( \ b →
               ( let mod ♭ b0 := b in
-                Σ (c : ♭ (C a b0))
+                Σ ( c : ♭ (C a b0))
                 , ( let mod ♭ c0 := c in ♭ (D a b0 c0)))
-              → ♭ (Σ (x : A) , Σ (y : B x) , Σ (c : C x y) , D x y c))
+              → ♭ ( Σ ( x : A) , Σ (y : B x) , Σ (c : C x y) , D x y c))
             b'
-            (\ (b :_b B a) → \ _ → \ (c' , d') →
+            ( \ (b :♭ B a) → \ _ → \ (c' , d') →
               b-elim (C a b)
-                (\ c →
+                ( \ c →
                   ( let mod ♭ c0 := c in ♭ (D a b c0))
-                  → ♭ (Σ (x : A) , Σ (y : B x) , Σ (z : C x y) , D x y z))
+                  → ♭ ( Σ ( x : A) , Σ (y : B x) , Σ (z : C x y) , D x y z))
                 c'
-                (\ (c :_b C a b) → \ _ → \ d' →
+                ( \ (c :♭ C a b) → \ _ → \ d' →
                   let mod ♭ d := d' in
                   mod ♭ (a , (b , (c , d))))
                 d')
@@ -420,67 +422,67 @@ Lifting equivalences through the flat (`♭`) modality.
   ( C :♭ (a : A) → B a → U)
   ( D :♭ (a : A) → (b : B a) → C a b → U)
   : Equiv
-    ( ♭ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
-    ( Σ (a : ♭ A)
+    ( ♭ ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
+    ( Σ ( a : ♭ A)
     , ( let mod ♭ a0 := a in
-        Σ (b : ♭ (B a0))
+        Σ ( b : ♭ (B a0))
         , ( let mod ♭ b0 := b in
-            Σ (c : ♭ (C a0 b0))
+            Σ ( c : ♭ (C a0 b0))
             , ( let mod ♭ c0 := c in ♭ (D a0 b0 c0)))))
   :=
     equiv-has-inverse
-      ( ♭ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
-      ( Σ (a : ♭ A)
+      ( ♭ ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
+      ( Σ ( a : ♭ A)
         , ( let mod ♭ a0 := a in
-            Σ (b : ♭ (B a0))
+            Σ ( b : ♭ (B a0))
             , ( let mod ♭ b0 := b in
-                Σ (c : ♭ (C a0 b0))
+                Σ ( c : ♭ (C a0 b0))
                 , ( let mod ♭ c0 := c in ♭ (D a0 b0 c0)))))
       ( b-sigma3-commute-fwd A B C D)
       ( b-sigma3-commute-bwd A B C D)
       ( \ w →
           b-elim (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
-            (\ z → b-sigma3-commute-bwd A B C D (b-sigma3-commute-fwd A B C D z) = z)
+            ( \ z → b-sigma3-commute-bwd A B C D (b-sigma3-commute-fwd A B C D z) = z)
             w
-            (\ (p :_b (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)) → \ _ → refl))
+            ( \ (p :♭ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)) → \ _ → refl))
       ( \ z →
           b-elim A
-            (\ a' →
+            ( \ a' →
               ( rest :
                 let mod ♭ a0 := a' in
-                Σ (b : ♭ (B a0))
+                Σ ( b : ♭ (B a0))
                 , ( let mod ♭ b0 := b in
-                    Σ (c : ♭ (C a0 b0))
+                    Σ ( c : ♭ (C a0 b0))
                     , ( let mod ♭ c0 := c in ♭ (D a0 b0 c0))))
               → b-sigma3-commute-fwd A B C D (b-sigma3-commute-bwd A B C D (a' , rest)) = (a' , rest))
             ( first z)
-            (\ (a :_b A) → \ _ → \ rest →
+            ( \ (a :♭ A) → \ _ → \ rest →
               b-elim (B a)
-                (\ b' →
+                ( \ b' →
                   ( rest2 :
                     let mod ♭ b0 := b' in
-                    Σ (c : ♭ (C a b0))
+                    Σ ( c : ♭ (C a b0))
                     , ( let mod ♭ c0 := c in ♭ (D a b0 c0)))
                   → b-sigma3-commute-fwd A B C D
-                      (b-sigma3-commute-bwd A B C D (mod ♭ a , (b' , rest2)))
-                    = (mod ♭ a , (b' , rest2)))
+                      ( b-sigma3-commute-bwd A B C D (mod ♭ a , (b' , rest2)))
+                    = ( mod ♭ a , (b' , rest2)))
                 ( first rest)
-                (\ (b :_b B a) → \ _ → \ rest2 →
+                ( \ (b :♭ B a) → \ _ → \ rest2 →
                   b-elim (C a b)
-                    (\ c' →
+                    ( \ c' →
                       ( d' : let mod ♭ c0 := c' in ♭ (D a b c0))
                       → b-sigma3-commute-fwd A B C D
-                          (b-sigma3-commute-bwd A B C D (mod ♭ a , (mod ♭ b , (c' , d'))))
-                        = (mod ♭ a , (mod ♭ b , (c' , d'))))
+                          ( b-sigma3-commute-bwd A B C D (mod ♭ a , (mod ♭ b , (c' , d'))))
+                        = ( mod ♭ a , (mod ♭ b , (c' , d'))))
                     ( first rest2)
-                    (\ (c :_b C a b) → \ _ → \ d' →
+                    ( \ (c :♭ C a b) → \ _ → \ d' →
                       b-elim (D a b c)
-                        (\ dflat →
+                        ( \ dflat →
                           b-sigma3-commute-fwd A B C D
-                            (b-sigma3-commute-bwd A B C D (mod ♭ a , (mod ♭ b , (mod ♭ c , dflat))))
-                          = (mod ♭ a , (mod ♭ b , (mod ♭ c , dflat))))
+                            ( b-sigma3-commute-bwd A B C D (mod ♭ a , (mod ♭ b , (mod ♭ c , dflat))))
+                          = ( mod ♭ a , (mod ♭ b , (mod ♭ c , dflat))))
                         d'
-                        (\ (d :_b D a b c) → \ _ → refl))
+                        ( \ (d :♭ D a b c) → \ _ → refl))
                     ( second rest2))
                 ( second rest))
             ( second z))
@@ -560,7 +562,7 @@ Lifting equivalences through the flat (`♭`) modality.
 #def op-sigma-commute-bwd
   ( A :ᵒᵖ U)
   ( B :ᵒᵖ A → U)
-  ( w : Σ ( a' : ᵒᵖ A) , (let mod ᵒᵖ a := a' in ᵒᵖ (B a)))
+  ( w : Σ (a' : ᵒᵖ A) , (let mod ᵒᵖ a := a' in ᵒᵖ (B a)))
   : ᵒᵖ (Σ (a : A) , B a)
   :=
     let (a' , b') := w in
@@ -573,11 +575,11 @@ Lifting equivalences through the flat (`♭`) modality.
   ( B :ᵒᵖ A → U)
   : Equiv
       ( ᵒᵖ (Σ (a : A) , B a))
-      ( Σ (a : ᵒᵖ A) , (let mod ᵒᵖ a := a in ᵒᵖ (B a)))
+      ( Σ ( a : ᵒᵖ A) , (let mod ᵒᵖ a := a in ᵒᵖ (B a)))
   :=
     equiv-has-inverse
       ( ᵒᵖ (Σ (a : A) , B a))
-      ( Σ (a : ᵒᵖ A) , (let mod ᵒᵖ a := a in ᵒᵖ (B a)))
+      ( Σ ( a : ᵒᵖ A) , (let mod ᵒᵖ a := a in ᵒᵖ (B a)))
       ( op-sigma-commute-fwd A B)
       ( op-sigma-commute-bwd A B)
       ( \ _ → refl)
@@ -589,7 +591,7 @@ Lifting equivalences through the flat (`♭`) modality.
   ( w : ᵒᵖ (Σ (a : A) , Σ (b : B) , C a b))
   : Σ ( a : ᵒᵖ A)
     , ( let mod ᵒᵖ a0 := a in
-        Σ (b : ᵒᵖ B)
+        Σ ( b : ᵒᵖ B)
         , ( let mod ᵒᵖ b0 := b in ᵒᵖ (C a0 b0)))
   :=
     let mod ᵒᵖ (a , (b , c)) := w in
@@ -598,9 +600,9 @@ Lifting equivalences through the flat (`♭`) modality.
 #def op-sigma2-commute-bwd
   ( A B :ᵒᵖ U)
   ( C :ᵒᵖ A → B → U)
-  ( w : Σ ( a : ᵒᵖ A)
+  ( w : Σ (a : ᵒᵖ A)
         , ( let mod ᵒᵖ a0 := a in
-            Σ (b : ᵒᵖ B)
+            Σ ( b : ᵒᵖ B)
             , ( let mod ᵒᵖ b0 := b in ᵒᵖ (C a0 b0))))
   : ᵒᵖ (Σ (a : A) , Σ (b : B) , C a b)
   :=
@@ -617,14 +619,14 @@ Lifting equivalences through the flat (`♭`) modality.
       ( ᵒᵖ (Σ (a : A) , Σ (b : B) , C a b))
       ( Σ ( a : ᵒᵖ A)
         , ( let mod ᵒᵖ a0 := a in
-            Σ (b : ᵒᵖ B)
+            Σ ( b : ᵒᵖ B)
             , ( let mod ᵒᵖ b0 := b in ᵒᵖ (C a0 b0))))
   :=
     equiv-has-inverse
       ( ᵒᵖ (Σ (a : A) , Σ (b : B) , C a b))
       ( Σ ( a : ᵒᵖ A)
         , ( let mod ᵒᵖ a0 := a in
-            Σ (b : ᵒᵖ B)
+            Σ ( b : ᵒᵖ B)
             , ( let mod ᵒᵖ b0 := b in ᵒᵖ (C a0 b0))))
       ( op-sigma2-commute-fwd A B C)
       ( op-sigma2-commute-bwd A B C)
@@ -639,9 +641,9 @@ Lifting equivalences through the flat (`♭`) modality.
   ( w : ᵒᵖ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
   : Σ ( a : ᵒᵖ A)
     , ( let mod ᵒᵖ a0 := a in
-        Σ (b : ᵒᵖ (B a0))
+        Σ ( b : ᵒᵖ (B a0))
         , ( let mod ᵒᵖ b0 := b in
-            Σ (c : ᵒᵖ (C a0 b0))
+            Σ ( c : ᵒᵖ (C a0 b0))
             , ( let mod ᵒᵖ c0 := c in ᵒᵖ (D a0 b0 c0))))
   :=
     let mod ᵒᵖ (a , (b , (c , d))) := w in
@@ -652,11 +654,11 @@ Lifting equivalences through the flat (`♭`) modality.
   ( B :ᵒᵖ A → U)
   ( C :ᵒᵖ ((a : A) → B a → U))
   ( D :ᵒᵖ ((a : A) → (b : B a) → C a b → U))
-  ( w : Σ ( a : ᵒᵖ A)
+  ( w : Σ (a : ᵒᵖ A)
         , ( let mod ᵒᵖ a0 := a in
-            Σ (b : ᵒᵖ (B a0))
+            Σ ( b : ᵒᵖ (B a0))
             , ( let mod ᵒᵖ b0 := b in
-                Σ (c : ᵒᵖ (C a0 b0))
+                Σ ( c : ᵒᵖ (C a0 b0))
                 , ( let mod ᵒᵖ c0 := c in ᵒᵖ (D a0 b0 c0)))))
   : ᵒᵖ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
   :=
@@ -676,18 +678,18 @@ Lifting equivalences through the flat (`♭`) modality.
       ( ᵒᵖ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
       ( Σ ( a : ᵒᵖ A)
         , ( let mod ᵒᵖ a0 := a in
-            Σ (b : ᵒᵖ (B a0))
+            Σ ( b : ᵒᵖ (B a0))
             , ( let mod ᵒᵖ b0 := b in
-                Σ (c : ᵒᵖ (C a0 b0))
+                Σ ( c : ᵒᵖ (C a0 b0))
                 , ( let mod ᵒᵖ c0 := c in ᵒᵖ (D a0 b0 c0)))))
   :=
     equiv-has-inverse
       ( ᵒᵖ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
       ( Σ ( a : ᵒᵖ A)
         , ( let mod ᵒᵖ a0 := a in
-            Σ (b : ᵒᵖ (B a0))
+            Σ ( b : ᵒᵖ (B a0))
             , ( let mod ᵒᵖ b0 := b in
-                Σ (c : ᵒᵖ (C a0 b0))
+                Σ ( c : ᵒᵖ (C a0 b0))
                 , ( let mod ᵒᵖ c0 := c in ᵒᵖ (D a0 b0 c0)))))
       ( op-sigma3-commute-fwd A B C D)
       ( op-sigma3-commute-bwd A B C D)
@@ -702,7 +704,7 @@ Lifting equivalences through the flat (`♭`) modality.
   ( A :ᵒᵖ U)
   ( B :ᵒᵖ A → U)
   ( f : ᵒᵖ ((x : A) → B x))
-  : (x : ᵒᵖ A) → (let mod ᵒᵖ a := x in ᵒᵖ (B a))
+  : ( x : ᵒᵖ A) → (let mod ᵒᵖ a := x in ᵒᵖ (B a))
   :=
     \ x →
       let mod ᵒᵖ a := x in
@@ -724,11 +726,11 @@ Lifting equivalences through the flat (`♭`) modality.
   ( B :ᵒᵖ A → U)
   : Equiv
       ( ᵒᵖ ((x : A) → B x))
-      ( (x : ᵒᵖ A) → (let mod ᵒᵖ a := x in ᵒᵖ (B a)))
+      ( ( x : ᵒᵖ A) → (let mod ᵒᵖ a := x in ᵒᵖ (B a)))
   :=
     equiv-has-inverse
       ( ᵒᵖ ((x : A) → B x))
-      ( (x : ᵒᵖ A) → (let mod ᵒᵖ a := x in ᵒᵖ (B a)))
+      ( ( x : ᵒᵖ A) → (let mod ᵒᵖ a := x in ᵒᵖ (B a)))
       ( op-fun-commute-fwd A B)
       ( op-fun-commute-bwd A B)
       ( \ _ → refl)
@@ -772,7 +774,7 @@ Lifting equivalences through the flat (`♭`) modality.
 #def op-ext-commute-fwd
   ( C :ᵒᵖ ((i : 𝕀) → U))
   ( f : ᵒᵖ ((i : 𝕀) → C i))
-  : (i : 𝕀) → (let mod ᵒᵖ j := flipᵒᵖ i in ᵒᵖ (C j))
+  : ( i : 𝕀) → (let mod ᵒᵖ j := flipᵒᵖ i in ᵒᵖ (C j))
   :=
     \ i →
       let mod ᵒᵖ f0 := f in
@@ -792,11 +794,11 @@ Lifting equivalences through the flat (`♭`) modality.
   ( C :ᵒᵖ ((i : 𝕀) → U))
   : Equiv
       ( ᵒᵖ ((i : 𝕀) → C i))
-      ( (i : 𝕀) → (let mod ᵒᵖ j := flipᵒᵖ i in ᵒᵖ (C j)))
+      ( ( i : 𝕀) → (let mod ᵒᵖ j := flipᵒᵖ i in ᵒᵖ (C j)))
   :=
     equiv-has-inverse
       ( ᵒᵖ ((i : 𝕀) → C i))
-      ( (i : 𝕀) → (let mod ᵒᵖ j := flipᵒᵖ i in ᵒᵖ (C j)))
+      ( ( i : 𝕀) → (let mod ᵒᵖ j := flipᵒᵖ i in ᵒᵖ (C j)))
       ( op-ext-commute-fwd C)
       ( op-ext-commute-bwd C)
       ( \ _ → refl)
@@ -827,8 +829,8 @@ Lifting equivalences through the flat (`♭`) modality.
 
 ### Path
 
-
 GWB24, axiom 5
+
 ```rzk
 #postulate sharp-path-commute-fwd (A :♯ U) (x y :♯ A)
   : ( ♯ ( x = y)) → (mod ♯ x) = (mod ♯ y)
@@ -871,8 +873,8 @@ GWB24, axiom 5
 #def sharp-sigma-commute-bwd
   ( A :♯ U)
   ( B :♯ A → U)
-  ( w : Σ ( a' : ♯ A) , (let mod ♯ a := a' in ♯ (B a)))
-  : ♯ (Σ (a : A) , B a)
+  ( w : Σ (a' : ♯ A) , (let mod ♯ a := a' in ♯ (B a)))
+  : ♯ ( Σ ( a : A) , B a)
   :=
     let (a' , b') := w in
     let mod ♯ a := a' in
@@ -883,12 +885,12 @@ GWB24, axiom 5
   ( A :♯ U)
   ( B :♯ A → U)
   : Equiv
-      ( ♯ (Σ (a : A) , B a))
-      ( Σ (a : ♯ A) , (let mod ♯ a := a in ♯ (B a)))
+      ( ♯ ( Σ ( a : A) , B a))
+      ( Σ ( a : ♯ A) , (let mod ♯ a := a in ♯ (B a)))
   :=
     equiv-has-inverse
-      ( ♯ (Σ (a : A) , B a))
-      ( Σ (a : ♯ A) , (let mod ♯ a := a in ♯ (B a)))
+      ( ♯ ( Σ ( a : A) , B a))
+      ( Σ ( a : ♯ A) , (let mod ♯ a := a in ♯ (B a)))
       ( sharp-sigma-commute-fwd A B)
       ( sharp-sigma-commute-bwd A B)
       ( \ _ → refl)
@@ -900,7 +902,7 @@ GWB24, axiom 5
   ( w : ♯ (Σ (a : A) , Σ (b : B) , C a b))
   : Σ ( a : ♯ A)
     , ( let mod ♯ a0 := a in
-        Σ (b : ♯ B)
+        Σ ( b : ♯ B)
         , ( let mod ♯ b0 := b in ♯ (C a0 b0)))
   :=
     let mod ♯ (a , (b , c)) := w in
@@ -909,11 +911,11 @@ GWB24, axiom 5
 #def sharp-sigma2-commute-bwd
   ( A B :♯ U)
   ( C :♯ A → B → U)
-  ( w : Σ ( a : ♯ A)
+  ( w : Σ (a : ♯ A)
         , ( let mod ♯ a0 := a in
-            Σ (b : ♯ B)
+            Σ ( b : ♯ B)
             , ( let mod ♯ b0 := b in ♯ (C a0 b0))))
-  : ♯ (Σ (a : A) , Σ (b : B) , C a b)
+  : ♯ ( Σ ( a : A) , Σ (b : B) , C a b)
   :=
     let (a' , (b' , c')) := w in
     let mod ♯ a := a' in
@@ -925,17 +927,17 @@ GWB24, axiom 5
   ( A B :♯ U)
   ( C :♯ A → B → U)
   : Equiv
-      ( ♯ (Σ (a : A) , Σ (b : B) , C a b))
+      ( ♯ ( Σ ( a : A) , Σ (b : B) , C a b))
       ( Σ ( a : ♯ A)
         , ( let mod ♯ a0 := a in
-            Σ (b : ♯ B)
+            Σ ( b : ♯ B)
             , ( let mod ♯ b0 := b in ♯ (C a0 b0))))
   :=
     equiv-has-inverse
-      ( ♯ (Σ (a : A) , Σ (b : B) , C a b))
+      ( ♯ ( Σ ( a : A) , Σ (b : B) , C a b))
       ( Σ ( a : ♯ A)
         , ( let mod ♯ a0 := a in
-            Σ (b : ♯ B)
+            Σ ( b : ♯ B)
             , ( let mod ♯ b0 := b in ♯ (C a0 b0))))
       ( sharp-sigma2-commute-fwd A B C)
       ( sharp-sigma2-commute-bwd A B C)
@@ -950,9 +952,9 @@ GWB24, axiom 5
   ( w : ♯ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
   : Σ ( a : ♯ A)
     , ( let mod ♯ a0 := a in
-        Σ (b : ♯ (B a0))
+        Σ ( b : ♯ (B a0))
         , ( let mod ♯ b0 := b in
-            Σ (c : ♯ (C a0 b0))
+            Σ ( c : ♯ (C a0 b0))
             , ( let mod ♯ c0 := c in ♯ (D a0 b0 c0))))
   :=
     let mod ♯ (a , (b , (c , d))) := w in
@@ -963,13 +965,13 @@ GWB24, axiom 5
   ( B :♯ A → U)
   ( C :♯ ((a : A) → B a → U))
   ( D :♯ ((a : A) → (b : B a) → C a b → U))
-  ( w : Σ ( a : ♯ A)
+  ( w : Σ (a : ♯ A)
         , ( let mod ♯ a0 := a in
-            Σ (b : ♯ (B a0))
+            Σ ( b : ♯ (B a0))
             , ( let mod ♯ b0 := b in
-                Σ (c : ♯ (C a0 b0))
+                Σ ( c : ♯ (C a0 b0))
                 , ( let mod ♯ c0 := c in ♯ (D a0 b0 c0)))))
-  : ♯ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
+  : ♯ ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
   :=
     let (a' , (b' , (c' , d'))) := w in
     let mod ♯ a := a' in
@@ -984,21 +986,21 @@ GWB24, axiom 5
   ( C :♯ ((a : A) → B a → U))
   ( D :♯ ((a : A) → (b : B a) → C a b → U))
   : Equiv
-      ( ♯ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
+      ( ♯ ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
       ( Σ ( a : ♯ A)
         , ( let mod ♯ a0 := a in
-            Σ (b : ♯ (B a0))
+            Σ ( b : ♯ (B a0))
             , ( let mod ♯ b0 := b in
-                Σ (c : ♯ (C a0 b0))
+                Σ ( c : ♯ (C a0 b0))
                 , ( let mod ♯ c0 := c in ♯ (D a0 b0 c0)))))
   :=
     equiv-has-inverse
-      ( ♯ (Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
+      ( ♯ ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c))
       ( Σ ( a : ♯ A)
         , ( let mod ♯ a0 := a in
-            Σ (b : ♯ (B a0))
+            Σ ( b : ♯ (B a0))
             , ( let mod ♯ b0 := b in
-                Σ (c : ♯ (C a0 b0))
+                Σ ( c : ♯ (C a0 b0))
                 , ( let mod ♯ c0 := c in ♯ (D a0 b0 c0)))))
       ( sharp-sigma3-commute-fwd A B C D)
       ( sharp-sigma3-commute-bwd A B C D)

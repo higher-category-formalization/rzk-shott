@@ -92,7 +92,7 @@ The same hom type but generalized to `𝕀` with untotal order.
   ( a0 : shape-at-1 (f 0₂))
   ( a1 : shape-at-1 (f 1₂))
   ( e0 : (f 0₂) = pt-⌈𝕀⌉ (1₂))
-  : dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ shape-at-1 (f i))) a0 a1
+  : dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ shape-at-1 (f i))) a0 a1
   :=
     let a0'
       : shape-at-1 (f 0₂)
@@ -103,7 +103,7 @@ The same hom type but generalized to `𝕀` with untotal order.
       := sec-shape-at-1-along-form f e0 1₂
     in
     let h'
-      : dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ shape-at-1 (f i))) a0' a1'
+      : dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ shape-at-1 (f i))) a0' a1'
       := sec-shape-at-1-along-form f e0
     in
     let p0
@@ -115,11 +115,11 @@ The same hom type but generalized to `𝕀` with untotal order.
       := first (is-prop-shape-at-1 (f 1₂) a1' a1)
     in
     let h1
-      : dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ shape-at-1 (f i))) a0' a1
+      : dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ shape-at-1 (f i))) a0' a1
       :=
         transport
           ( shape-at-1 (f 1₂))
-          ( \ y → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ shape-at-1 (f i))) a0' y)
+          ( \ y → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ shape-at-1 (f i))) a0' y)
           ( a1')
           ( a1)
           ( p1)
@@ -127,7 +127,7 @@ The same hom type but generalized to `𝕀` with untotal order.
     in
       transport
         ( shape-at-1 (f 0₂))
-        ( \ x → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ shape-at-1 (f i))) x a1)
+        ( \ x → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ shape-at-1 (f i))) x a1)
         ( a0')
         ( a0)
         ( p0)
@@ -137,7 +137,7 @@ The same hom type but generalized to `𝕀` with untotal order.
   ( f : 𝕀 → ⌈𝕀⌉)
   ( a0 : shape-at-1 (f 0₂))
   ( a1 : shape-at-1 (f 1₂))
-  : is-prop (dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ shape-at-1 (f i))) a0 a1)
+  : is-prop (dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ shape-at-1 (f i))) a0 a1)
   :=
     is-prop-extension-type-is-locally-prop
       ( naiveextext-extext extext)
@@ -153,12 +153,12 @@ The same hom type but generalized to `𝕀` with untotal order.
   ( a0 : shape-at-1 (f 0₂))
   : is-prop (
       Σ ( a1 : shape-at-1 (f 1₂))
-    , dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ shape-at-1 (f i))) a0 a1)
+    , dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ shape-at-1 (f i))) a0 a1)
   :=
     is-prop-total-type-is-fiberwise-prop-is-prop-base
       ( shape-at-1 (f 1₂))
       ( is-prop-shape-at-1 (f 1₂))
-      ( \ a1 → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ shape-at-1 (f i))) a0 a1)
+      ( \ a1 → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ shape-at-1 (f i))) a0 a1)
       ( \ a1 → is-prop-dhom-II-form-line-shape-at-1 f a0 a1)
 
 #def equiv-dhom-II-form-line-Σ
@@ -166,16 +166,16 @@ The same hom type but generalized to `𝕀` with untotal order.
   ( x : A 0₂)
   ( y : A 1₂)
   : Equiv
-      ( dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ A i)) x y)
-      ( Σ (φ : (i : 𝕀) → A i) , product (φ 0₂ = x) (φ 1₂ = y))
+      ( dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ A i)) x y)
+      ( Σ ( φ : (i : 𝕀) → A i) , product (φ 0₂ = x) (φ 1₂ = y))
   :=
     equiv-has-inverse
-      ( dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ A i)) x y)
-      ( Σ (φ : (i : 𝕀) → A i) , product (φ 0₂ = x) (φ 1₂ = y))
+      ( dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ A i)) x y)
+      ( Σ ( φ : (i : 𝕀) → A i) , product (φ 0₂ = x) (φ 1₂ = y))
       ( \ h → (\ t → h t , (refl , refl)))
       ( \ (φ , (p , q)) →
-          ind-path (A 0₂) (φ 0₂) (\ x' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ A i)) x' y) (
-            ind-path (A 1₂) (φ 1₂) (\ y' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ A i)) (φ 0₂) y') (
+          ind-path (A 0₂) (φ 0₂) (\ x' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ A i)) x' y) (
+            ind-path (A 1₂) (φ 1₂) (\ y' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ A i)) (φ 0₂) y') (
               \ t → φ t
             ) y q
           ) x p)
@@ -184,23 +184,23 @@ The same hom type but generalized to `𝕀` with untotal order.
           ind-path (A 0₂) (φ 0₂)
             ( \ x' p' →
                 ( \ t →
-                    ind-path (A 0₂) (φ 0₂) (\ x'' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ A i)) x'' y) (
-                      ind-path (A 1₂) (φ 1₂) (\ y' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ A i)) (φ 0₂) y') (
+                    ind-path (A 0₂) (φ 0₂) (\ x'' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ A i)) x'' y) (
+                      ind-path (A 1₂) (φ 1₂) (\ y' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ A i)) (φ 0₂) y') (
                         \ t' → φ t'
                       ) y q
                     ) x' p' t
-                , (refl , refl))
+                , ( refl , refl))
                 =_{Σ (ψ : (i : 𝕀) → A i) , product (ψ 0₂ = x') (ψ 1₂ = y)}
-                  (φ , (p' , q)))
+  ( φ , (p' , q)))
             ( ind-path (A 1₂) (φ 1₂)
                 ( \ y' q' →
                     ( \ t →
-                        ind-path (A 1₂) (φ 1₂) (\ y'' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s ( point i ⇒ A i)) (φ 0₂) y'') (
+                        ind-path (A 1₂) (φ 1₂) (\ y'' _ → dhom-II (⌈𝕀⌉) (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) (\ s → match s (point i ⇒ A i)) (φ 0₂) y'') (
                           \ t' → φ t'
                         ) y' q' t
-                    , (refl , refl))
+                    , ( refl , refl))
                     =_{Σ (ψ : (i : 𝕀) → A i) , product (ψ 0₂ = φ 0₂) (ψ 1₂ = y')}
-                      (φ , (refl , q')))
+  ( φ , (refl , q')))
                 ( refl)
                 y q)
             x p)
@@ -434,9 +434,9 @@ Extension types are also used to define the type of commutative triangles:
   : U
   :=
     ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁)
-  → A [ t₂ ≡ 0₂ ↦ f t₁ ,
-        t₁ ≡ 1₂ ↦ g t₂ ,
-        t₂ ≡ t₁ ↦ h t₂]
+  → A [ t₂ ≡ 0₂ ↦ f t₁
+      , t₁ ≡ 1₂ ↦ g t₂
+      , t₂ ≡ t₁ ↦ h t₂]
 ```
 
 ## Arrow types
@@ -872,16 +872,16 @@ The inner horn for the tiny-interval 2-simplex `(t₁ , t₂) : 𝕀 × 𝕀 | t
     ( horn-filler-II A x y z f g)
   :=
     ( \ hh ts → (second hh) ts
-    , ( ( \ k → ( \ t → k (t , t) , \ ts → k ts)
+    , ( ( \ k → (\ t → k (t , t) , \ ts → k ts)
         , \ hh → refl)
-      , ( \ k → ( \ t → k (t , t) , \ ts → k ts)
+      , ( \ k → (\ t → k (t , t) , \ ts → k ts)
         , \ hh → refl)))
 
 #def equiv-horn-restriction-II
   ( A : U)
   : Equiv
     ( ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁) → A)
-    ( Σ ( k : ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
+    ( Σ ( k : ((t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
       , ( Σ ( h : hom-II A (k (0₂ , 0₂)) (k (1₂ , 1₂)))
           , ( hom2-II A
               ( k (0₂ , 0₂)) (k (1₂ , 0₂)) (k (1₂ , 1₂))
@@ -903,7 +903,7 @@ The inner horn for the tiny-interval 2-simplex `(t₁ , t₂) : 𝕀 × 𝕀 | t
   :=
     equiv-comp
       ( ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁) → A)
-      ( Σ ( k : ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
+      ( Σ ( k : ((t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
         , ( Σ ( h : hom-II A (k (0₂ , 0₂)) (k (1₂ , 1₂)))
             , ( hom2-II A
                 ( k (0₂ , 0₂)) (k (1₂ , 0₂)) (k (1₂ , 1₂))
@@ -954,7 +954,7 @@ The inner horn for the tiny-interval 2-simplex `(t₁ , t₂) : 𝕀 × 𝕀 | t
             ( h)))
       ( second
         ( equiv-comp
-          ( Σ ( k : ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
+          ( Σ ( k : ((t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
             , Σ ( h : hom-II A (k (0₂ , 0₂)) (k (1₂ , 1₂)))
               , ( hom2-II A
                   ( k (0₂ , 0₂)) (k (1₂ , 0₂)) (k (1₂ , 1₂))
@@ -964,7 +964,7 @@ The inner horn for the tiny-interval 2-simplex `(t₁ , t₂) : 𝕀 × 𝕀 | t
           ( ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
           ( inv-equiv
             ( ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁) → A)
-            ( Σ ( k : ( ( t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
+            ( Σ ( k : ((t₁ , t₂) : 𝕀 × 𝕀 | t₂ ≤ t₁ ∧ Λ-II (t₁ , t₂)) → A)
               , Σ ( h : hom-II A (k (0₂ , 0₂)) (k (1₂ , 1₂)))
                 , ( hom2-II A
                     ( k (0₂ , 0₂)) (k (1₂ , 0₂)) (k (1₂ , 1₂))
@@ -977,7 +977,7 @@ The inner horn for the tiny-interval 2-simplex `(t₁ , t₂) : 𝕀 × 𝕀 | t
 #def is-segal-II-iff-is-local-horn-inclusion-II
   ( A : U)
   : iff (is-segal-II A) (is-local-horn-inclusion-II A)
-  := ( is-local-horn-inclusion-is-segal-II A
+  := (is-local-horn-inclusion-is-segal-II A
      , is-segal-is-local-horn-inclusion-II A)
 ```
 

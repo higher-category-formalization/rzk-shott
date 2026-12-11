@@ -203,7 +203,7 @@ thus an equivalence) on total spaces.
   ( B : A → U)
   ( C C' : (a : A) → B a → U)
   ( f : (a : A) → (b : B a) → C a b → C' a b)
-  : ( Σ (a : A) , Σ (b : B a) , C a b) → (Σ (a : A) , Σ (b : B a) , C' a b)
+  : ( Σ ( a : A) , Σ (b : B a) , C a b) → (Σ (a : A) , Σ (b : B a) , C' a b)
   := \ (a , (b , c)) → (a , (b , f a b c))
 
 #def is-equiv-total-is-equiv-fiberwise2
@@ -213,8 +213,8 @@ thus an equivalence) on total spaces.
   ( f : (a : A) → (b : B a) → C a b → C' a b)
   ( familyequiv : (a : A) → (b : B a) → is-equiv (C a b) (C' a b) (f a b))
   : is-equiv
-      ( Σ (a : A) , Σ (b : B a) , C a b)
-      ( Σ (a : A) , Σ (b : B a) , C' a b)
+      ( Σ ( a : A) , Σ (b : B a) , C a b)
+      ( Σ ( a : A) , Σ (b : B a) , C' a b)
       ( total-map2 A B C C' f)
   :=
     is-equiv-total-is-equiv-fiberwise A
@@ -231,8 +231,8 @@ thus an equivalence) on total spaces.
   ( C : (a : A) → B a → U)
   ( D D' : (a : A) → (b : B a) → C a b → U)
   ( f : (a : A) → (b : B a) → (c : C a b) → D a b c → D' a b c)
-  : ( Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
-    → ( Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D' a b c)
+  : ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
+    → ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D' a b c)
   := \ (a , (b , (c , d))) → (a , (b , (c , f a b c d)))
 
 #def is-equiv-total-is-equiv-fiberwise3
@@ -244,8 +244,8 @@ thus an equivalence) on total spaces.
   ( familyequiv
     : ( a : A) → (b : B a) → (c : C a b) → is-equiv (D a b c) (D' a b c) (f a b c))
   : is-equiv
-      ( Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
-      ( Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D' a b c)
+      ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
+      ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D' a b c)
       ( total-map3 A B C D D' f)
   :=
     is-equiv-total-is-equiv-fiberwise A
@@ -286,8 +286,8 @@ thus an equivalence) on total spaces.
   ( D D' : (a : A) → (b : B a) → C a b → U)
   ( familyeq : (a : A) → (b : B a) → (c : C a b) → Equiv (D a b c) (D' a b c))
   : Equiv
-      ( Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
-      ( Σ (a : A) , Σ (b : B a) , Σ (c : C a b) , D' a b c)
+      ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D a b c)
+      ( Σ ( a : A) , Σ (b : B a) , Σ (c : C a b) , D' a b c)
   :=
     ( total-map3 A B C D D' (\ a b c → first (familyeq a b c))
     , is-equiv-total-is-equiv-fiberwise3 A B C D D'
@@ -301,7 +301,7 @@ Total equivalences for dependent sums indexed by crisp variables.
 #def total-b-equiv-family
   ( A :♭ U)
   ( P Q : ♭ A → U)
-  ( e : (a :_b A) → Equiv (P (mod ♭ a)) (Q (mod ♭ a)))
+  ( e : (a :♭ A) → Equiv (P (mod ♭ a)) (Q (mod ♭ a)))
   : Equiv (Σ (x : ♭ A) , P x) (Σ (x : ♭ A) , Q x)
   :=
     total-equiv-family-of-equiv
@@ -312,70 +312,70 @@ Total equivalences for dependent sums indexed by crisp variables.
           b-elim A
             ( \ x' → Equiv (P x') (Q x'))
             x
-            ( \ (a :_b A) → \ _ → e a))
+            ( \ (a :♭ A) → \ _ → e a))
 
 #def total-b-equiv-family2
   ( A :♭ U)
   ( B :♭ A → U)
-  ( C C' : (a :_b A) → (b :_b B a) → U)
-  ( e : (a :_b A) → (b :_b B a) → Equiv (C a b) (C' a b))
+  ( C C' : (a :♭ A) → (b :♭ B a) → U)
+  ( e : (a :♭ A) → (b :♭ B a) → Equiv (C a b) (C' a b))
   : Equiv
-      ( Σ (a : ♭ A)
+      ( Σ ( a : ♭ A)
       , ( let mod ♭ a0 := a in
-          Σ (b : ♭ (B a0))
+          Σ ( b : ♭ (B a0))
           , ( let mod ♭ b0 := b in C a0 b0)))
-      ( Σ (a : ♭ A)
+      ( Σ ( a : ♭ A)
       , ( let mod ♭ a0 := a in
-          Σ (b : ♭ (B a0))
+          Σ ( b : ♭ (B a0))
           , ( let mod ♭ b0 := b in C' a0 b0)))
   :=
     total-b-equiv-family A
       ( \ a →
           let mod ♭ a0 := a in
-          Σ (b : ♭ (B a0))
+          Σ ( b : ♭ (B a0))
           , ( let mod ♭ b0 := b in C a0 b0))
       ( \ a →
           let mod ♭ a0 := a in
-          Σ (b : ♭ (B a0))
+          Σ ( b : ♭ (B a0))
           , ( let mod ♭ b0 := b in C' a0 b0))
-      ( \ (a0 :_b A) →
+      ( \ (a0 :♭ A) →
           total-b-equiv-family (B a0)
             ( \ b → let mod ♭ b0 := b in C a0 b0)
             ( \ b → let mod ♭ b0 := b in C' a0 b0)
-            ( \ (b0 :_b B a0) → e a0 b0))
+            ( \ (b0 :♭ B a0) → e a0 b0))
 
 #def total-b-equiv-family3
   ( A :♭ U)
   ( B :♭ A → U)
   ( C :♭ (a : A) → B a → U)
-  ( D D' : (a :_b A) → (b :_b B a) → (c :_b C a b) → U)
-  ( e : (a :_b A) → (b :_b B a) → (c :_b C a b) → Equiv (D a b c) (D' a b c))
+  ( D D' : (a :♭ A) → (b :♭ B a) → (c :♭ C a b) → U)
+  ( e : (a :♭ A) → (b :♭ B a) → (c :♭ C a b) → Equiv (D a b c) (D' a b c))
   : Equiv
-      ( Σ (a : ♭ A)
+      ( Σ ( a : ♭ A)
       , ( let mod ♭ a0 := a in
-          Σ (b : ♭ (B a0))
+          Σ ( b : ♭ (B a0))
           , ( let mod ♭ b0 := b in
-              Σ (c : ♭ (C a0 b0))
+              Σ ( c : ♭ (C a0 b0))
               , ( let mod ♭ c0 := c in D a0 b0 c0))))
-      ( Σ (a : ♭ A)
+      ( Σ ( a : ♭ A)
       , ( let mod ♭ a0 := a in
-          Σ (b : ♭ (B a0))
+          Σ ( b : ♭ (B a0))
           , ( let mod ♭ b0 := b in
-              Σ (c : ♭ (C a0 b0))
+              Σ ( c : ♭ (C a0 b0))
               , ( let mod ♭ c0 := c in D' a0 b0 c0))))
   :=
     total-b-equiv-family2 A B
-      ( \ (a0 :_b A) → \ (b0 :_b B a0) →
-          Σ (c : ♭ (C a0 b0))
+      ( \ (a0 :♭ A) → \ (b0 :♭ B a0) →
+          Σ ( c : ♭ (C a0 b0))
           , ( let mod ♭ c0 := c in D a0 b0 c0))
-      ( \ (a0 :_b A) → \ (b0 :_b B a0) →
-          Σ (c : ♭ (C a0 b0))
+      ( \ (a0 :♭ A) → \ (b0 :♭ B a0) →
+          Σ ( c : ♭ (C a0 b0))
           , ( let mod ♭ c0 := c in D' a0 b0 c0))
-      ( \ (a0 :_b A) → \ (b0 :_b B a0) →
+      ( \ (a0 :♭ A) → \ (b0 :♭ B a0) →
           total-b-equiv-family (C a0 b0)
             ( \ c → let mod ♭ c0 := c in D a0 b0 c0)
             ( \ c → let mod ♭ c0 := c in D' a0 b0 c0)
-            ( \ (c0 :_b C a0 b0) → e a0 b0 c0))
+            ( \ (c0 :♭ C a0 b0) → e a0 b0 c0))
 ```
 
 For the converse, we make use of our calculation on fibers. The first
@@ -387,7 +387,7 @@ implication could be proven similarly.
   ( B C : A → U)
   ( f : (a : A) → (B a) → (C a))
   ( totalcontrmap
- : is-contr-map (total-type A B) (total-type A C) (total-map A B C f))
+    : is-contr-map (total-type A B) (total-type A C) (total-map A B C f))
   ( a : A)
   : is-contr-map (B a) (C a) (f a)
   :=
@@ -403,7 +403,7 @@ implication could be proven similarly.
   ( B C : A → U)
   ( f : (a : A) → (B a) → (C a))
   ( totalequiv
- : is-equiv (total-type A B) (total-type A C) (total-map A B C f))
+    : is-equiv (total-type A B) (total-type A C) (total-map A B C f))
   ( a : A)
   : is-equiv (B a) (C a) (f a)
   :=
@@ -419,7 +419,7 @@ implication could be proven similarly.
   ( B C : A → U)
   ( f : (a : A) → (B a) → (C a))
   ( totalequiv
- : is-equiv (total-type A B) (total-type A C) (total-map A B C f))
+    : is-equiv (total-type A B) (total-type A C) (total-map A B C f))
   ( a : A)
   : Equiv (B a) (C a)
   := (f a , is-equiv-fiberwise-is-equiv-total A B C f totalequiv a)
@@ -1054,7 +1054,7 @@ types over a product type.
 
 #def pullback-is-equiv-base-is-equiv-total-is-equiv
   ( is-equiv-total
- : is-equiv
+    : is-equiv
       ( Σ ( a : A) , (Σ (b : B) , C a b))
       ( Σ ( a' : A') , (Σ (b' : B') , C' a' b'))
       ( total-map-fibered-map-over-product))
@@ -1079,7 +1079,7 @@ types over a product type.
 
 #def pullback-is-equiv-bases-are-equiv-total-is-equiv
   ( is-equiv-total
- : is-equiv
+    : is-equiv
       ( Σ ( a : A) , (Σ (b : B) , C a b))
       ( Σ ( a' : A') , (Σ (b' : B') , C' a' b'))
       ( total-map-fibered-map-over-product))
@@ -1110,7 +1110,7 @@ types over a product type.
 
 #def fibered-map-is-equiv-bases-are-equiv-total-map-is-equiv
   ( is-equiv-total
- : is-equiv
+    : is-equiv
       ( Σ ( a : A) , (Σ (b : B) , C a b))
       ( Σ ( a' : A') , (Σ (b' : B') , C' a' b'))
       ( total-map-fibered-map-over-product))

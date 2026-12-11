@@ -19,8 +19,11 @@ This is a literate `rzk` file:
 - `05-segal-types.rzk.md` - We use the notion of hom types.
 - `hott/04-modalities.rzk.md` — `op-path-commute-fwd`, `op-sigma-commute-bwd`.
 - `hott/06-sigma.rzk.md` — `total-type`.
-- `hott/07-contractible.rzk.md` — `is-contr`, `is-contr-based-paths`, `is-contr-endpoint-based-paths`, `is-contr-equiv-is-contr`.
-- `hott/09-families-of-maps.rzk.md` — `total-map`, `total-equiv-family-of-equiv`, `is-equiv-fiberwise-is-equiv-total`, `is-equiv-are-contr`.
+- `hott/07-contractible.rzk.md` — `is-contr`, `is-contr-based-paths`,
+  `is-contr-endpoint-based-paths`, `is-contr-equiv-is-contr`.
+- `hott/09-families-of-maps.rzk.md` — `total-map`,
+  `total-equiv-family-of-equiv`, `is-equiv-fiberwise-is-equiv-total`,
+  `is-equiv-are-contr`.
 
 Some of the definitions in this file rely on function extensionality and
 extension extensionality:
@@ -371,16 +374,16 @@ Function types and extension types into discrete families are already discrete:
   : is-discrete (Σ (a : A) , B a)
   :=
     is-discrete-is-Δ¹-local
-      ( Σ (a : A) , B a)
+      ( Σ ( a : A) , B a)
       ( second
         ( equiv-comp
-          ( Σ (a : A) , B a)
-          ( Σ (φ : Δ¹ → A) , ((t : Δ¹) → B (φ t)))
+          ( Σ ( a : A) , B a)
+          ( Σ ( φ : Δ¹ → A) , ((t : Δ¹) → B (φ t)))
           ( Δ¹ → (Σ (a : A) , B a))
           ( equiv-comp
-            ( Σ (a : A) , B a)
-            ( Σ (a : A) , (Δ¹ → B a))
-            ( Σ (φ : Δ¹ → A) , ((t : Δ¹) → B (φ t)))
+            ( Σ ( a : A) , B a)
+            ( Σ ( a : A) , (Δ¹ → B a))
+            ( Σ ( φ : Δ¹ → A) , ((t : Δ¹) → B (φ t)))
             ( total-equiv-family-of-equiv
               ( A) (B) (\ a → Δ¹ → B a)
               ( \ a → (\ b _ → b , is-Δ¹-local-is-discrete (B a) (is-discrete-B a))))
@@ -403,11 +406,11 @@ Function types and extension types into discrete families are already discrete:
     in
     let e : Equiv (x = y) (Δ¹ → (x = y))
       := equiv-comp (x = y)
-           ( (\ (_ : Δ¹) → x) = (\ (_ : Δ¹) → y))
+           ( ( \ (_ : Δ¹) → x) = (\ (_ : Δ¹) → y))
            ( Δ¹ → (x = y))
            ( equiv-ap-is-equiv A (Δ¹ → A) (\ a _ → a) la x y)
            ( equiv-ExtExt extext 2 Δ¹ (\ _ → BOT) (\ _ → A) (\ _ → recBOT)
-               (\ _ → x) (\ _ → y))
+               ( \ _ → x) (\ _ → y))
     in
     is-discrete-is-Δ¹-local (x = y)
       ( is-equiv-homotopy (x = y) (Δ¹ → (x = y))
@@ -417,7 +420,7 @@ Function types and extension types into discrete families are already discrete:
               ( \ y' p' →
                   ( \ (_ : Δ¹) → p')
                   = ext-htpy-eq 2 Δ¹ (\ _ → BOT) (\ _ → A) (\ _ → recBOT)
-                      (\ _ → x) (\ _ → y')
+                      ( \ _ → x) (\ _ → y')
                       ( ap A (Δ¹ → A) x y' (\ a _ → a) p'))
               ( refl)
               ( y) (p))
@@ -454,10 +457,10 @@ Function types and extension types into discrete families are already discrete:
             ( total-type (ᵒᵖ A) (\ Y' → hom (ᵒᵖ A) X Y'))
             ( is-contr-based-paths (ᵒᵖ A) X)
             ( is-contr-equiv-is-contr'
-                ( Σ (Y' : ᵒᵖ A) , hom (ᵒᵖ A) X Y')
+                ( Σ ( Y' : ᵒᵖ A) , hom (ᵒᵖ A) X Y')
                 ( let mod ᵒᵖ x := X in ᵒᵖ (Σ (y : A) , hom A y x))
                 ( equiv-has-inverse
-                    ( Σ (Y' : ᵒᵖ A) , hom (ᵒᵖ A) X Y')
+                    ( Σ ( Y' : ᵒᵖ A) , hom (ᵒᵖ A) X Y')
                     ( let mod ᵒᵖ x := X in ᵒᵖ (Σ (y : A) , hom A y x))
                     ( \ (Y' , h) →
                         let mod ᵒᵖ x := X in
@@ -472,12 +475,12 @@ Function types and extension types into discrete families are already discrete:
                     ( \ _ → refl))
                 ( let mod ᵒᵖ x := X in
                     is-contr-of-op
-                      ( Σ (y : A) , hom A y x)
+                      ( Σ ( y : A) , hom A y x)
                       ( let mod ᵒᵖ disc := is-discrete-A in
                           mod ᵒᵖ
                             ( is-contr-equiv-is-contr
-                                ( Σ (y : A) , y = x)
-                                ( Σ (y : A) , hom A y x)
+                                ( Σ ( y : A) , y = x)
+                                ( Σ ( y : A) , hom A y x)
                                 ( total-equiv-family-of-equiv A
                                     ( \ y → y = x)
                                     ( \ y → hom A y x)
@@ -1315,6 +1318,7 @@ Finally, we conclude:
 ## I-detects-discreteness
 
 GWB24, axiom 6
+
 ```rzk
 #postulate I-detects-discreteness
   ( A :♭ U)

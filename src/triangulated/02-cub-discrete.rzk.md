@@ -14,11 +14,18 @@ This is a literate `rzk` file: it mirrors the `Δ¹`-based discreteness theory o
 
 ## Prerequisites
 
-- `hott/03-equivalences.rzk.md` — `is-equiv`, `Equiv`, `equiv-comp`, `equiv-triple-comp`, `is-equiv-homotopy`, `Equiv-of-maps`, `is-equiv-Equiv-is-equiv`, `is-equiv-Equiv-is-equiv'`.
+- `hott/03-equivalences.rzk.md` — `is-equiv`, `Equiv`, `equiv-comp`,
+  `equiv-triple-comp`, `is-equiv-homotopy`, `Equiv-of-maps`,
+  `is-equiv-Equiv-is-equiv`, `is-equiv-Equiv-is-equiv'`.
 - `hott/07-contractible.rzk.md` — `is-contr-based-paths`, `is-equiv-are-contr`.
-- `hott/09-families-of-maps.rzk.md` — `total-map`, `is-equiv-fiberwise-is-equiv-total`, `is-equiv-total-is-equiv-fiberwise`, `total-equiv-family-of-equiv`, `free-paths`, `constant-free-path`, `is-equiv-constant-free-path`.
+- `hott/09-families-of-maps.rzk.md` — `total-map`,
+  `is-equiv-fiberwise-is-equiv-total`, `is-equiv-total-is-equiv-fiberwise`,
+  `total-equiv-family-of-equiv`, `free-paths`, `constant-free-path`,
+  `is-equiv-constant-free-path`.
 - `hott/11-trivial-fibrations.rzk.md` — `equiv-total-pullback-is-equiv`.
-- `simplicial-hott/03-extension-types.rzk.md` — `ExtExt`, `equiv-ExtExt`, `ext-htpy-eq`, `equiv-extensions-equiv`, `fubini`, `inv-equiv-axiom-choice`, `equiv-ap-is-equiv`.
+- `simplicial-hott/03-extension-types.rzk.md` — `ExtExt`, `equiv-ExtExt`,
+  `ext-htpy-eq`, `equiv-extensions-equiv`, `fubini`, `inv-equiv-axiom-choice`,
+  `equiv-ap-is-equiv`.
 - `simplicial-hott/05-segal-types.rzk.md` — `hom-II`, `dhom-from-II`.
 
 ## Hom-equality and discreteness over `𝕀`
@@ -41,7 +48,7 @@ This is a literate `rzk` file: it mirrors the `Δ¹`-based discreteness theory o
 #def fibered-arr-II'
   ( A : U)
   : U
-  := Σ ( ( a , b) : product A A) , hom-II A a b
+  := Σ ((a , b) : product A A) , hom-II A a b
 
 #def fibered-arr-free-arr-II'
   ( A : U)
@@ -119,11 +126,11 @@ This is a literate `rzk` file: it mirrors the `Δ¹`-based discreteness theory o
   : is-discrete-II ((x : X) → A x)
   :=
     is-discrete-is-𝕀-local-II
-      ( (x : X) → A x)
+      ( ( x : X) → A x)
       ( is-equiv-comp
-          ( (x : X) → A x)
-          ( (x : X) → 𝕀 → A x)
-          ( 𝕀 → (x : X) → A x)
+          ( ( x : X) → A x)
+          ( ( x : X) → 𝕀 → A x)
+          ( 𝕀 → ( x : X) → A x)
           ( \ f x _ → f x)
           ( is-equiv-function-is-equiv-family
               funext
@@ -231,16 +238,16 @@ This is a literate `rzk` file: it mirrors the `Δ¹`-based discreteness theory o
   : is-discrete-II (Σ (a : A) , B a)
   :=
     is-discrete-is-𝕀-local-II
-      ( Σ (a : A) , B a)
+      ( Σ ( a : A) , B a)
       ( second
         ( equiv-comp
-          ( Σ (a : A) , B a)
-          ( Σ (φ : 𝕀 → A) , ((t : 𝕀) → B (φ t)))
-          ( 𝕀 → (Σ (a : A) , B a))
+          ( Σ ( a : A) , B a)
+          ( Σ ( φ : 𝕀 → A) , ((t : 𝕀) → B (φ t)))
+          ( 𝕀 → ( Σ ( a : A) , B a))
           ( equiv-comp
-            ( Σ (a : A) , B a)
-            ( Σ (a : A) , (𝕀 → B a))
-            ( Σ (φ : 𝕀 → A) , ((t : 𝕀) → B (φ t)))
+            ( Σ ( a : A) , B a)
+            ( Σ ( a : A) , (𝕀 → B a))
+            ( Σ ( φ : 𝕀 → A) , ((t : 𝕀) → B (φ t)))
             ( total-equiv-family-of-equiv
               ( A) (B) (\ a → 𝕀 → B a)
               ( \ a → (\ b _ → b , is-𝕀-local-is-discrete-II (B a) (is-discrete-B a))))
@@ -267,11 +274,11 @@ This is a literate `rzk` file: it mirrors the `Δ¹`-based discreteness theory o
     in
     let e : Equiv (x = y) (𝕀 → (x = y))
       := equiv-comp (x = y)
-           ( (\ (_ : 𝕀) → x) = (\ (_ : 𝕀) → y))
-           ( 𝕀 → (x = y))
+           ( ( \ (_ : 𝕀) → x) = (\ (_ : 𝕀) → y))
+           ( 𝕀 → ( x = y))
            ( equiv-ap-is-equiv A (𝕀 → A) (\ a _ → a) la x y)
            ( equiv-ExtExt extext 𝕀 (\ _ → TOP) (\ _ → BOT) (\ _ → A) (\ _ → recBOT)
-               (\ _ → x) (\ _ → y))
+               ( \ _ → x) (\ _ → y))
     in
     is-discrete-is-𝕀-local-II (x = y)
       ( is-equiv-homotopy (x = y) (𝕀 → (x = y))
@@ -281,7 +288,7 @@ This is a literate `rzk` file: it mirrors the `Δ¹`-based discreteness theory o
               ( \ y' p' →
                   ( \ (_ : 𝕀 | ⊤) → p')
                   = ext-htpy-eq 𝕀 (\ _ → TOP) (\ _ → BOT) (\ _ → A) (\ _ → recBOT)
-                      (\ _ → x) (\ _ → y')
+                      ( \ _ → x) (\ _ → y')
                       ( ap A (𝕀 → A) x y' (\ a _ → a) p'))
               ( refl)
               ( y) (p))
