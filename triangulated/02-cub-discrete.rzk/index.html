@@ -1222,11 +1222,18 @@
 </span></code></pre></div>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>hott/03-equivalences.rzk.md</code> — <code>is-equiv</code>, <code>Equiv</code>, <code>equiv-comp</code>, <code>equiv-triple-comp</code>, <code>is-equiv-homotopy</code>, <code>Equiv-of-maps</code>, <code>is-equiv-Equiv-is-equiv</code>, <code>is-equiv-Equiv-is-equiv'</code>.</li>
+<li><code>hott/03-equivalences.rzk.md</code> — <code>is-equiv</code>, <code>Equiv</code>, <code>equiv-comp</code>,
+  <code>equiv-triple-comp</code>, <code>is-equiv-homotopy</code>, <code>Equiv-of-maps</code>,
+  <code>is-equiv-Equiv-is-equiv</code>, <code>is-equiv-Equiv-is-equiv'</code>.</li>
 <li><code>hott/07-contractible.rzk.md</code> — <code>is-contr-based-paths</code>, <code>is-equiv-are-contr</code>.</li>
-<li><code>hott/09-families-of-maps.rzk.md</code> — <code>total-map</code>, <code>is-equiv-fiberwise-is-equiv-total</code>, <code>is-equiv-total-is-equiv-fiberwise</code>, <code>total-equiv-family-of-equiv</code>, <code>free-paths</code>, <code>constant-free-path</code>, <code>is-equiv-constant-free-path</code>.</li>
+<li><code>hott/09-families-of-maps.rzk.md</code> — <code>total-map</code>,
+  <code>is-equiv-fiberwise-is-equiv-total</code>, <code>is-equiv-total-is-equiv-fiberwise</code>,
+  <code>total-equiv-family-of-equiv</code>, <code>free-paths</code>, <code>constant-free-path</code>,
+  <code>is-equiv-constant-free-path</code>.</li>
 <li><code>hott/11-trivial-fibrations.rzk.md</code> — <code>equiv-total-pullback-is-equiv</code>.</li>
-<li><code>simplicial-hott/03-extension-types.rzk.md</code> — <code>ExtExt</code>, <code>equiv-ExtExt</code>, <code>ext-htpy-eq</code>, <code>equiv-extensions-equiv</code>, <code>fubini</code>, <code>inv-equiv-axiom-choice</code>, <code>equiv-ap-is-equiv</code>.</li>
+<li><code>simplicial-hott/03-extension-types.rzk.md</code> — <code>ExtExt</code>, <code>equiv-ExtExt</code>,
+  <code>ext-htpy-eq</code>, <code>equiv-extensions-equiv</code>, <code>fubini</code>, <code>inv-equiv-axiom-choice</code>,
+  <code>equiv-ap-is-equiv</code>.</li>
 <li><code>simplicial-hott/05-segal-types.rzk.md</code> — <code>hom-II</code>, <code>dhom-from-II</code>.</li>
 </ul>
 <h2 id="hom-equality-and-discreteness-over-i">Hom-equality and discreteness over <code>𝕀</code><a class="headerlink" href="#hom-equality-and-discreteness-over-i" title="Permanent link">&para;</a></h2>
@@ -1244,7 +1251,7 @@
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:fibered-arr-II&#39;" id="define:fibered-arr-II&#39;" style="visibility: visible; position: relative; color: inherit">fibered-arr-II&#39;</a></span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  : <span class="kt">U</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  := <span class="kt">Σ</span> ( ( a , b) : product A A) , hom-II A a b
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  := <span class="kt">Σ</span> ((a , b) : product A A) , hom-II A a b
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:fibered-arr-free-arr-II&#39;" id="define:fibered-arr-free-arr-II&#39;" style="visibility: visible; position: relative; color: inherit">fibered-arr-free-arr-II&#39;</a></span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
@@ -1316,11 +1323,11 @@
 </span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  : is-discrete-II <span class="p">(</span>(x <span class="p">:</span> X) → A x)
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  :=
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    is-discrete-is-𝕀-local-II
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>      <span class="p">( </span>(x <span class="p">:</span> X) → A x)
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>      <span class="p">( </span>( x <span class="p">:</span> X) → A x)
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>      <span class="p">( </span>is-equiv-comp
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>          ( (x <span class="p">:</span> X) → A x)
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>          <span class="p">( </span>(x <span class="p">:</span> X) → 𝕀 → A x)
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>          <span class="p">( </span>𝕀 → (x <span class="p">:</span> X) → A x)
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>          ( ( x <span class="p">:</span> X) → A x)
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>          <span class="p">( </span>( x <span class="p">:</span> X) → 𝕀 → A x)
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>          <span class="p">( </span>𝕀 → ( x <span class="p">:</span> X) → A x)
 </span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>          ( <span class="p">\ </span>f x _ → f x)
 </span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>          ( is-equiv-function-is-equiv-family
 </span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>              funext
@@ -1419,16 +1426,16 @@
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  : is-discrete-II <span class="p">(</span>Σ (a <span class="p">:</span> A) , B a)
 </span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  :=
 </span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    is-discrete-is-𝕀-local-II
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>      <span class="p">( </span>Σ (a <span class="p">:</span> A) , B a)
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>      <span class="p">( </span>Σ ( a <span class="p">:</span> A) , B a)
 </span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>      <span class="p">( </span>second
 </span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>        ( equiv-comp
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>          ( Σ (a <span class="p">:</span> A) , B a)
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>          <span class="p">( </span>Σ (φ <span class="p">:</span> 𝕀 → A) , <span class="p">(</span>(t <span class="p">:</span> 𝕀) → B (φ t)))
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>          <span class="p">( </span>𝕀 → (Σ (a <span class="p">:</span> A) , B a))
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>          ( Σ ( a <span class="p">:</span> A) , B a)
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>          <span class="p">( </span>Σ ( φ <span class="p">:</span> 𝕀 → A) , <span class="p">(</span>(t <span class="p">:</span> 𝕀) → B (φ t)))
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>          <span class="p">( </span>𝕀 → ( Σ ( a <span class="p">:</span> A) , B a))
 </span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>          <span class="p">( </span>equiv-comp
-</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>            ( Σ (a <span class="p">:</span> A) , B a)
-</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>            <span class="p">( </span>Σ (a <span class="p">:</span> A) , (𝕀 → B a))
-</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>            <span class="p">( </span>Σ (φ <span class="p">:</span> 𝕀 → A) , <span class="p">(</span>(t <span class="p">:</span> 𝕀) → B (φ t)))
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>            ( Σ ( a <span class="p">:</span> A) , B a)
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>            <span class="p">( </span>Σ ( a <span class="p">:</span> A) , (𝕀 → B a))
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>            <span class="p">( </span>Σ ( φ <span class="p">:</span> 𝕀 → A) , <span class="p">(</span>(t <span class="p">:</span> 𝕀) → B (φ t)))
 </span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>            ( total-equiv-family-of-equiv
 </span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>              ( A) (B) (<span class="p">\ </span>a → 𝕀 → B a)
 </span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>              ( <span class="p">\ </span>a → (<span class="p">\ </span>b _ → b , is-𝕀-local-is-discrete-II (B a) (is-discrete-B a))))
@@ -1452,11 +1459,11 @@
 </span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="k">in</span>
 </span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="k">let</span> e : Equiv (x = y) (𝕀 → (x = y))
 </span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>      := equiv-comp (x = y)
-</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>           <span class="p">( </span>(\ (_ <span class="p">:</span> 𝕀) → x) = <span class="p">(</span>\ (_ <span class="p">:</span> 𝕀) → y))
-</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>           ( 𝕀 → (x = y))
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>           <span class="p">( </span>( \ (_ <span class="p">:</span> 𝕀) → x) = <span class="p">(</span>\ (_ <span class="p">:</span> 𝕀) → y))
+</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>           ( 𝕀 → ( x = y))
 </span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>           ( equiv-ap-is-equiv A (𝕀 → A) (<span class="p">\ </span>a _ → a) la x y)
 </span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>           ( equiv-ExtExt extext 𝕀 (<span class="p">\ </span>_ → <span class="m">TOP</span>) (<span class="p">\ </span>_ → <span class="m">BOT</span>) (<span class="p">\ </span>_ → A) (<span class="p">\ </span>_ → <span class="s">recBOT</span>)
-</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>               (<span class="p">\ </span>_ → x) (<span class="p">\ </span>_ → y))
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>               ( <span class="p">\ </span>_ → x) (<span class="p">\ </span>_ → y))
 </span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>    <span class="k">in</span>
 </span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>    is-discrete-is-𝕀-local-II (x = y)
 </span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>      ( is-equiv-homotopy (x = y) (𝕀 → (x = y))
@@ -1466,7 +1473,7 @@
 </span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>              ( \ y&#39; p&#39; →
 </span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>                  ( \ (_ <span class="p">:</span> 𝕀 | <span class="m">⊤</span>) → p&#39;)
 </span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>                  = ext-htpy-eq 𝕀 (<span class="p">\ </span>_ → <span class="m">TOP</span>) (<span class="p">\ </span>_ → <span class="m">BOT</span>) (<span class="p">\ </span>_ → A) (<span class="p">\ </span>_ → <span class="s">recBOT</span>)
-</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>                      (<span class="p">\ </span>_ → x) (<span class="p">\ </span>_ → y&#39;)
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>                      ( <span class="p">\ </span>_ → x) (<span class="p">\ </span>_ → y&#39;)
 </span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>                      ( ap A (𝕀 → A) x y&#39; (<span class="p">\ </span>a _ → a) p&#39;))
 </span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>              ( <span class="s">refl</span>)
 </span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>              ( y) (p))

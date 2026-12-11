@@ -1217,11 +1217,15 @@
 </span></code></pre></div>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
-<li><code>hott/**</code> — <code>ap</code>, <code>rev</code>, <code>concat</code>, <code>transport</code>, <code>Equiv</code>, <code>is-equiv</code>, <code>eq-pair</code>, <code>total-map</code>, etc.</li>
+<li><code>hott/**</code> — <code>ap</code>, <code>rev</code>, <code>concat</code>, <code>transport</code>, <code>Equiv</code>, <code>is-equiv</code>,
+  <code>eq-pair</code>, <code>total-map</code>, etc.</li>
 <li><code>simplicial-hott/**</code> — extension types, right-orthogonality, discreteness.</li>
 <li><code>hott/04-modalities.rzk.md</code> — modalities, <code>Prop-b</code>, <code>univ-family-Prop-b</code>.</li>
 <li><code>triangulated/01</code>–<code>02</code> — tiny interval, internal universe.</li>
-<li><code>triangulated/04-amazing-covariant.rzk.md</code> — <code>is-covariant-arrow-II</code>, <code>is-covariant-arrow-II-Prop</code>, <code>amazing-covariant-uniqueness-line-II</code>, <code>is-a-cov</code>, <code>is-a-cov-sigma-closed</code>, <code>is-a-cov-fib</code>, <code>is-a-cov-ext</code>, <code>is-a-cov-i===0</code>, <code>is-prop-is-a-cov</code>.</li>
+<li><code>triangulated/04-amazing-covariant.rzk.md</code> — <code>is-covariant-arrow-II</code>,
+  <code>is-covariant-arrow-II-Prop</code>, <code>amazing-covariant-uniqueness-line-II</code>,
+  <code>is-a-cov</code>, <code>is-a-cov-sigma-closed</code>, <code>is-a-cov-fib</code>, <code>is-a-cov-ext</code>,
+  <code>is-a-cov-i===0</code>, <code>is-prop-is-a-cov</code>.</li>
 </ul>
 <h2 id="s-and-its-morphisms">S and its morphisms<a class="headerlink" href="#s-and-its-morphisms" title="Permanent link">&para;</a></h2>
 <p><code>S</code> is the type of amazingly-covariant types; a map <code>𝕀 → S</code> is a morphism.</p>
@@ -3257,11 +3261,11 @@ maps.</p>
 </span><span id="__span-8-46"><a id="__codelineno-8-46" name="__codelineno-8-46" href="#__codelineno-8-46"></a>        ( hom-II-<span class="k">in</span>-S x y f)
 </span><span id="__span-8-47"><a id="__codelineno-8-47" name="__codelineno-8-47" href="#__codelineno-8-47"></a>  :=
 </span><span id="__span-8-48"><a id="__codelineno-8-48" name="__codelineno-8-48" href="#__codelineno-8-48"></a>    <span class="c">-- Check the boundary equations before instantiating the Segal witness.</span>
-</span><span id="__span-8-49"><a id="__codelineno-8-49" name="__codelineno-8-49" href="#__codelineno-8-49"></a>    <span class="k">let</span> comp-law : <span class="p">(</span>segal <span class="p">:</span> is-segal-II S) →
-</span><span id="__span-8-50"><a id="__codelineno-8-50" name="__codelineno-8-50" href="#__codelineno-8-50"></a>        hom-II-<span class="k">in</span>-S x z (comp-is-segal-II S segal x y z f g)
+</span><span id="__span-8-49"><a id="__codelineno-8-49" name="__codelineno-8-49" href="#__codelineno-8-49"></a>    <span class="k">let</span> comp-law : <span class="p">(</span>segal <span class="p">:</span> is-segal-II S)
+</span><span id="__span-8-50"><a id="__codelineno-8-50" name="__codelineno-8-50" href="#__codelineno-8-50"></a>      → hom-II-<span class="k">in</span>-S x z (comp-is-segal-II S segal x y z f g)
 </span><span id="__span-8-51"><a id="__codelineno-8-51" name="__codelineno-8-51" href="#__codelineno-8-51"></a>        = comp (<span class="s">first</span> x) (<span class="s">first</span> y) (<span class="s">first</span> z) (hom-II-<span class="k">in</span>-S y z g) (hom-II-<span class="k">in</span>-S x y f)
 </span><span id="__span-8-52"><a id="__codelineno-8-52" name="__codelineno-8-52" href="#__codelineno-8-52"></a>      := <span class="p">\ </span>segal → hom-II-<span class="k">in</span>-S-diagonal
-</span><span id="__span-8-53"><a id="__codelineno-8-53" name="__codelineno-8-53" href="#__codelineno-8-53"></a>          (\ (t , s) → <span class="s">second</span> (<span class="s">first</span> (segal x y z f g)) (t , s)) <span class="k">in</span>
+</span><span id="__span-8-53"><a id="__codelineno-8-53" name="__codelineno-8-53" href="#__codelineno-8-53"></a>          ( \ (t , s) → <span class="s">second</span> (<span class="s">first</span> (segal x y z f g)) (t , s)) <span class="k">in</span>
 </span><span id="__span-8-54"><a id="__codelineno-8-54" name="__codelineno-8-54" href="#__codelineno-8-54"></a>    comp-law S-is-segal-II
 </span><span id="__span-8-55"><a id="__codelineno-8-55" name="__codelineno-8-55" href="#__codelineno-8-55"></a>
 </span><span id="__span-8-56"><a id="__codelineno-8-56" name="__codelineno-8-56" href="#__codelineno-8-56"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:S-is-iso-arrow-is-equiv" id="define:S-is-iso-arrow-is-equiv" style="visibility: visible; position: relative; color: inherit">S-is-iso-arrow-is-equiv</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext weakfunext extext<span class="p">)</span>

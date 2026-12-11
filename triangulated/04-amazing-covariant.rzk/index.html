@@ -1204,8 +1204,9 @@
 
 <h1 id="4-amazing-covariance">4. Amazing covariance<a class="headerlink" href="#4-amazing-covariance" title="Permanent link">&para;</a></h1>
 <p>This is a literate <code>rzk</code> file: <code>is-covariant-arrow-II</code>, amazing covariance
-<code>is-a-cov</code>, and the extension theorem <code>is-a-cov-ext</code>. Directed univalence lives in
-<code>05-diruniv.rzk.md</code>; the ordinary (non-amazing) covariance draft in <code>03-cub-covariant.rzk.md</code>.</p>
+<code>is-a-cov</code>, and the extension theorem <code>is-a-cov-ext</code>. Directed univalence lives
+in <code>05-diruniv.rzk.md</code>; the ordinary (non-amazing) covariance draft in
+<code>03-cub-covariant.rzk.md</code>.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nd">#lang</span><span class="p"> </span><span class="s">rzk-1</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kr">#assume</span><span class="p"> </span>funext : FunExt
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kr">#assume</span><span class="p"> </span>weakfunext : WeakFunExt
@@ -1214,24 +1215,43 @@
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>hott/01-paths.rzk.md</code> — <code>ap</code>, <code>rev</code>, <code>concat</code>, <code>transport</code>.</li>
-<li><code>hott/03-equivalences.rzk.md</code> — <code>Equiv</code>, <code>is-equiv</code>, <code>FunExt</code>, <code>eq-htpy</code>, <code>htpy-eq</code>, <code>equiv-comp</code>, <code>inv-ap-is-emb</code>.</li>
-<li><code>hott/04-modalities.rzk.md</code> — <code>b-map</code>, <code>b-equiv</code>, <code>b-elim</code>, <code>b-path-commute-fwd</code>.</li>
+<li><code>hott/03-equivalences.rzk.md</code> — <code>Equiv</code>, <code>is-equiv</code>, <code>FunExt</code>, <code>eq-htpy</code>,
+  <code>htpy-eq</code>, <code>equiv-comp</code>, <code>inv-ap-is-emb</code>.</li>
+<li><code>hott/04-modalities.rzk.md</code> — <code>b-map</code>, <code>b-equiv</code>, <code>b-elim</code>,
+  <code>b-path-commute-fwd</code>.</li>
 <li><code>hott/05-half-adjoint-equivalences.rzk.md</code> — <code>is-emb-is-equiv</code>.</li>
 <li><code>hott/06-sigma.rzk.md</code> — <code>eq-pair</code>, <code>total-type</code>.</li>
-<li><code>hott/07-contractible.rzk.md</code> — <code>is-contr</code>, <code>WeakFunExt</code>, <code>equiv-total-type-is-contr-fiber</code>, <code>transport-section-eq-at</code>, <code>transport-section-eq-at-cancel</code>.</li>
+<li><code>hott/07-contractible.rzk.md</code> — <code>is-contr</code>, <code>WeakFunExt</code>,
+  <code>equiv-total-type-is-contr-fiber</code>, <code>transport-section-eq-at</code>,
+  <code>transport-section-eq-at-cancel</code>.</li>
 <li><code>hott/08-fibers.rzk.md</code> — <code>fib</code>.</li>
-<li><code>hott/09-families-of-maps.rzk.md</code> — <code>total-equiv-family-of-equiv</code>, <code>total-b-equiv-family2</code>.</li>
-<li><code>hott/10-propositions.rzk.md</code> — <code>is-prop-Unit</code>, <code>is-prop-is-prop</code>, <code>is-prop-flat</code>.</li>
+<li><code>hott/09-families-of-maps.rzk.md</code> — <code>total-equiv-family-of-equiv</code>,
+  <code>total-b-equiv-family2</code>.</li>
+<li><code>hott/10-propositions.rzk.md</code> — <code>is-prop-Unit</code>, <code>is-prop-is-prop</code>,
+  <code>is-prop-flat</code>.</li>
 <li><code>hott/11-trivial-fibrations.rzk.md</code> — <code>is-equiv-domain-sum-of-fibers</code>.</li>
-<li><code>simplicial-hott/03-extension-types.rzk.md</code> — <code>ExtExt</code>, <code>naiveextext-extext</code>, <code>ap-ext-eq-htpy-at</code>.</li>
-<li><code>simplicial-hott/04-right-orthogonal.rzk.md</code> — RS17 Thm 8.5 / pullback via right orthogonality.</li>
-<li><code>simplicial-hott/07-discrete.rzk.md</code> — <code>is-discrete</code>, <code>is-discrete-function-type</code>, <code>is-discrete-extension-type</code>, <code>is-discrete-Σ</code>, <code>is-discrete-Id</code>, <code>is-discrete-op</code>, <code>is-contr-of-op</code>.</li>
-<li><code>hott/06-sigma.rzk.md</code> — <code>equiv-dependent-curry</code>, <code>inv-equiv-dependent-curry</code>, <code>equiv-choice3</code>.</li>
+<li><code>simplicial-hott/03-extension-types.rzk.md</code> — <code>ExtExt</code>, <code>naiveextext-extext</code>,
+  <code>ap-ext-eq-htpy-at</code>.</li>
+<li><code>simplicial-hott/04-right-orthogonal.rzk.md</code> — RS17 Thm 8.5 / pullback via
+  right orthogonality.</li>
+<li><code>simplicial-hott/07-discrete.rzk.md</code> — <code>is-discrete</code>,
+  <code>is-discrete-function-type</code>, <code>is-discrete-extension-type</code>, <code>is-discrete-Σ</code>,
+  <code>is-discrete-Id</code>, <code>is-discrete-op</code>, <code>is-contr-of-op</code>.</li>
+<li><code>hott/06-sigma.rzk.md</code> — <code>equiv-dependent-curry</code>, <code>inv-equiv-dependent-curry</code>,
+  <code>equiv-choice3</code>.</li>
 <li><code>simplicial-hott/03-extension-types.rzk.md</code> — <code>equiv-ext-shape-fun</code>.</li>
 <li><code>hott/04-modalities.rzk.md</code> — Modality operations and type aliases.</li>
-<li><code>simplicial-hott/05-segal-types.rzk.md</code> — <code>hom</code>, <code>hom-II</code>, <code>dhom-II</code>, <code>dhom-from-II</code>.</li>
-<li><code>simplicial-hott/02-simplicial-type-theory.rzk.md</code> — <code>shape-at-1</code>, <code>equiv-shape-1-op-uninv</code>, <code>shape-at-1-of-eq-form-1</code>, <code>eq-form-1-of-shape-at-1</code>, <code>is-prop-shape-at-1</code>, <code>fun-monotonicity-at</code>, <code>fun-monotonicity</code>, <code>sec-shape-at-1-along-form</code>, <code>dhom-II-form-line-shape-at-1</code>, <code>is-prop-dhom-II-form-line-shape-at-1</code>, <code>is-prop-Σ-dhom-II-form-line-shape-at-1</code>.</li>
-<li><code>triangulated/03-cub-covariant.rzk.md</code> — <code>is-covariant-arrow-II</code>, <code>covariant-transport-line-II</code>, <code>covariant-transport-line-inv-II</code>, <code>equiv-is-cov-i-coslice</code>, <code>is-covariant-arrow-II-coslice</code>, <code>is-covariant-ext</code>.</li>
+<li><code>simplicial-hott/05-segal-types.rzk.md</code> — <code>hom</code>, <code>hom-II</code>, <code>dhom-II</code>,
+  <code>dhom-from-II</code>.</li>
+<li><code>simplicial-hott/02-simplicial-type-theory.rzk.md</code> — <code>shape-at-1</code>,
+  <code>equiv-shape-1-op-uninv</code>, <code>shape-at-1-of-eq-form-1</code>,
+  <code>eq-form-1-of-shape-at-1</code>, <code>is-prop-shape-at-1</code>, <code>fun-monotonicity-at</code>,
+  <code>fun-monotonicity</code>, <code>sec-shape-at-1-along-form</code>,
+  <code>dhom-II-form-line-shape-at-1</code>, <code>is-prop-dhom-II-form-line-shape-at-1</code>,
+  <code>is-prop-Σ-dhom-II-form-line-shape-at-1</code>.</li>
+<li><code>triangulated/03-cub-covariant.rzk.md</code> — <code>is-covariant-arrow-II</code>,
+  <code>covariant-transport-line-II</code>, <code>covariant-transport-line-inv-II</code>,
+  <code>equiv-is-cov-i-coslice</code>, <code>is-covariant-arrow-II-coslice</code>, <code>is-covariant-ext</code>.</li>
 </ul>
 <h2 id="covariant-families">Covariant families<a class="headerlink" href="#covariant-families" title="Permanent link">&para;</a></h2>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-prop-is-covariant-arrow-II" id="define:is-prop-is-covariant-arrow-II" style="visibility: visible; position: relative; color: inherit">is-prop-is-covariant-arrow-II</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>weakfunext funext<span class="p">)</span>
@@ -1263,7 +1283,7 @@
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  := is-prop-amazing-predicate funext is-covariant-arrow-II-Prop A
 </span></code></pre></div>
 <h2 id="amazing-covariance-machinery">Amazing covariance machinery<a class="headerlink" href="#amazing-covariance-machinery" title="Permanent link">&para;</a></h2>
-<p>Lemma 5.11
+<p>Lemma 5.11</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-a-cov-transpose" id="define:is-a-cov-transpose" style="visibility: visible; position: relative; color: inherit">is-a-cov-transpose</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext weakfunext<span class="p">)</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  ( A :♭ <span class="kt">U</span>)
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  ( h :♭ A → <span class="kt">U</span>)
@@ -1435,7 +1455,7 @@
 </span><span id="__span-3-169"><a id="__codelineno-3-169" name="__codelineno-3-169" href="#__codelineno-3-169"></a>          <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">ᵒᵖ</span> (equiv-ext-shape-family-fwd 𝕀 □¹ A)
 </span><span id="__span-3-170"><a id="__codelineno-3-170" name="__codelineno-3-170" href="#__codelineno-3-170"></a>    <span class="k">in</span>
 </span><span id="__span-3-171"><a id="__codelineno-3-171" name="__codelineno-3-171" href="#__codelineno-3-171"></a>      covariant-transport-line-inv-II packed-A-shape cov-A l
-</span></code></pre></div></p>
+</span></code></pre></div>
 <h2 id="amazing-covariance-closure-properties">Amazing covariance closure properties<a class="headerlink" href="#amazing-covariance-closure-properties" title="Permanent link">&para;</a></h2>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-a-cov-const-cov" id="define:is-a-cov-const-cov" style="visibility: visible; position: relative; color: inherit">is-a-cov-const-cov</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext weakfunext<span class="p">)</span> <span class="p">(</span>A <span class="p">:</span> <span class="kt">U</span>) <span class="p">(</span>is-a-cov-A <span class="p">:</span> is-a-cov A)
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  : is-covariant-arrow-II <span class="p">(</span>\ (_ <span class="p">:</span> 𝕀 | <span class="m">TOP</span>) → A)
@@ -1480,7 +1500,7 @@
 </span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>  : is-covariant-II X F
 </span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>  := <span class="p">\ </span>x y f u →
 </span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    is-covariant-arrow-is-a-cov (<span class="p">\ </span>t → F (f t)) (<span class="p">\ </span>t → cov-F (f t))
-</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>      (pt-⌈𝕀⌉ <span class="m">0₂</span>) (pt-⌈𝕀⌉ <span class="m">1₂</span>) (<span class="p">\ </span>t → pt-⌈𝕀⌉ t) u
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>      ( pt-⌈𝕀⌉ <span class="m">0₂</span>) (pt-⌈𝕀⌉ <span class="m">1₂</span>) (<span class="p">\ </span>t → pt-⌈𝕀⌉ t) u
 </span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>
 </span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="c">-- GWB, Lemma 5.17</span>
 </span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-a-cov-sigma-closed" id="define:is-a-cov-sigma-closed" style="visibility: visible; position: relative; color: inherit">is-a-cov-sigma-closed</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext weakfunext<span class="p">)</span>
@@ -1509,10 +1529,10 @@
 </span><span id="__span-5-46"><a id="__codelineno-5-46" name="__codelineno-5-46" href="#__codelineno-5-46"></a>            <span class="k">let</span> cov-B&#39; : <span class="p">(</span>s <span class="p">:</span> ⌈𝕀⌉) → <span class="p">(</span>a <span class="p">:</span> C s) → is-a-cov (realize-dependent-family A&#39; B&#39; s a)
 </span><span id="__span-5-47"><a id="__codelineno-5-47" name="__codelineno-5-47" href="#__codelineno-5-47"></a>              := <span class="p">\ </span>s → match s (point i ⇒ <span class="s">second</span> (<span class="s">second</span> (<span class="s">second</span> (g i)))) <span class="k">in</span>
 </span><span id="__span-5-48"><a id="__codelineno-5-48" name="__codelineno-5-48" href="#__codelineno-5-48"></a>            is-covariant-arrow-II-Σ funext A&#39; B&#39;
-</span><span id="__span-5-49"><a id="__codelineno-5-49" name="__codelineno-5-49" href="#__codelineno-5-49"></a>              (is-covariant-arrow-is-a-cov A&#39; (<span class="p">\ </span>i → <span class="s">first</span> (<span class="s">second</span> (g i))))
-</span><span id="__span-5-50"><a id="__codelineno-5-50" name="__codelineno-5-50" href="#__codelineno-5-50"></a>              <span class="p">(</span>is-covariant-II-is-a-cov (Σ (s <span class="p">:</span> ⌈𝕀⌉) , C s)
-</span><span id="__span-5-51"><a id="__codelineno-5-51" name="__codelineno-5-51" href="#__codelineno-5-51"></a>                (\ (s , a) → realize-dependent-family A&#39; B&#39; s a)
-</span><span id="__span-5-52"><a id="__codelineno-5-52" name="__codelineno-5-52" href="#__codelineno-5-52"></a>                (\ (s , a) → cov-B&#39; s a))))
+</span><span id="__span-5-49"><a id="__codelineno-5-49" name="__codelineno-5-49" href="#__codelineno-5-49"></a>              ( is-covariant-arrow-is-a-cov A&#39; (<span class="p">\ </span>i → <span class="s">first</span> (<span class="s">second</span> (g i))))
+</span><span id="__span-5-50"><a id="__codelineno-5-50" name="__codelineno-5-50" href="#__codelineno-5-50"></a>              <span class="p">( </span>is-covariant-II-is-a-cov (Σ (s <span class="p">:</span> ⌈𝕀⌉) , C s)
+</span><span id="__span-5-51"><a id="__codelineno-5-51" name="__codelineno-5-51" href="#__codelineno-5-51"></a>                ( \ (s , a) → realize-dependent-family A&#39; B&#39; s a)
+</span><span id="__span-5-52"><a id="__codelineno-5-52" name="__codelineno-5-52" href="#__codelineno-5-52"></a>                ( \ (s , a) → cov-B&#39; s a))))
 </span><span id="__span-5-53"><a id="__codelineno-5-53" name="__codelineno-5-53" href="#__codelineno-5-53"></a>      ( A , (is-a-cov-A , (B , is-a-cov-B)))
 </span><span id="__span-5-54"><a id="__codelineno-5-54" name="__codelineno-5-54" href="#__codelineno-5-54"></a>
 </span><span id="__span-5-55"><a id="__codelineno-5-55" name="__codelineno-5-55" href="#__codelineno-5-55"></a>
@@ -1628,8 +1648,8 @@
 </span><span id="__span-5-165"><a id="__codelineno-5-165" name="__codelineno-5-165" href="#__codelineno-5-165"></a>      ( i)
 </span></code></pre></div>
 <h2 id="amazing-covariance-of-function-types">Amazing covariance of function types<a class="headerlink" href="#amazing-covariance-of-function-types" title="Permanent link">&para;</a></h2>
-<p>We first work with a type in the opposite modality. The parameter
-package contains only types and terms; it does not quantify over topes.</p>
+<p>We first work with a type in the opposite modality. The parameter package
+contains only types and terms; it does not quantify over topes.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-a-cov-equiv" id="define:is-a-cov-equiv" style="visibility: visible; position: relative; color: inherit">is-a-cov-equiv</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext weakfunext<span class="p">)</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  <span class="p">( </span>A B <span class="p">:</span> <span class="kt">U</span>)
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  <span class="p">( </span>e <span class="p">:</span> Equiv A B)
@@ -1697,8 +1717,8 @@ package contains only types and terms; it does not quantify over topes.</p>
 </span><span id="__span-6-65"><a id="__codelineno-6-65" name="__codelineno-6-65" href="#__codelineno-6-65"></a>      ( P , (cov-P , (A , cov-A)))
 </span></code></pre></div>
 <h2 id="extensions-over-a-tope">Extensions over a tope<a class="headerlink" href="#extensions-over-a-tope" title="Permanent link">&para;</a></h2>
-<p>Lemma 5.18 follows by replacing the extension with functions out of the
-opposite shape realisation. The tope remains a schematic parameter.</p>
+<p>Lemma 5.18 follows by replacing the extension with functions out of the opposite
+shape realisation. The tope remains a schematic parameter.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-ext-op-shape-function" id="define:equiv-ext-op-shape-function" style="visibility: visible; position: relative; color: inherit">equiv-ext-op-shape-function</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext<span class="p">)</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  <span class="p">( </span>phi <span class="p">:</span> <span class="nd">ᵒᵖ</span> <span class="kt">TOPE</span>)
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
@@ -1733,8 +1753,8 @@ opposite shape realisation. The tope remains a schematic parameter.</p>
 </span><span id="__span-7-32"><a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>        shape-is-a-cov A is-a-cov-A)
 </span></code></pre></div>
 <h2 id="extensions-over-an-arbitrary-shape">Extensions over an arbitrary shape<a class="headerlink" href="#extensions-over-an-arbitrary-shape" title="Permanent link">&para;</a></h2>
-<p>The domain need not be a proposition. We require its opposite realisation
-to be amazingly covariant, and the codomain to be amazingly covariant.</p>
+<p>The domain need not be a proposition. We require its opposite realisation to be
+amazingly covariant, and the codomain to be amazingly covariant.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-double-op" id="define:equiv-double-op" style="visibility: visible; position: relative; color: inherit">equiv-double-op</a></span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>  : Equiv (<span class="nd">ᵒᵖ</span> (<span class="nd">ᵒᵖ</span> A)) A

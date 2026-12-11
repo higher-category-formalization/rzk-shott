@@ -3748,7 +3748,7 @@ preservation of local types by equivalences.</p>
 </span><span id="__span-68-12"><a id="__codelineno-68-12" name="__codelineno-68-12" href="#__codelineno-68-12"></a>    <span class="p">\ </span>u →
 </span><span id="__span-68-13"><a id="__codelineno-68-13" name="__codelineno-68-13" href="#__codelineno-68-13"></a>      covariant-transport
 </span><span id="__span-68-14"><a id="__codelineno-68-14" name="__codelineno-68-14" href="#__codelineno-68-14"></a>        ( ⌈𝕀⌉)
-</span><span id="__span-68-15"><a id="__codelineno-68-15" name="__codelineno-68-15" href="#__codelineno-68-15"></a>        ( l <span class="m">0₂</span>) ( l <span class="m">1₂</span>)
+</span><span id="__span-68-15"><a id="__codelineno-68-15" name="__codelineno-68-15" href="#__codelineno-68-15"></a>        ( l <span class="m">0₂</span>) (l <span class="m">1₂</span>)
 </span><span id="__span-68-16"><a id="__codelineno-68-16" name="__codelineno-68-16" href="#__codelineno-68-16"></a>        <span class="p">( </span>\ (t <span class="p">:</span> Δ¹) → l t)
 </span><span id="__span-68-17"><a id="__codelineno-68-17" name="__codelineno-68-17" href="#__codelineno-68-17"></a>        C cov-C u
 </span><span id="__span-68-18"><a id="__codelineno-68-18" name="__codelineno-68-18" href="#__codelineno-68-18"></a>
@@ -3781,7 +3781,8 @@ preservation of local types by equivalences.</p>
 </span><span id="__span-69-19"><a id="__codelineno-69-19" name="__codelineno-69-19" href="#__codelineno-69-19"></a>            ( l)
 </span><span id="__span-69-20"><a id="__codelineno-69-20" name="__codelineno-69-20" href="#__codelineno-69-20"></a>            ( x0))
 </span></code></pre></div>
-<p>Covariance is a proposition and is closed under dependent sums and identity types.</p>
+<p>Covariance is a proposition and is closed under dependent sums and identity
+types.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="c">-- covariance is a proposition: a Π into `is-contr`, which is itself a prop</span>
 </span><span id="__span-70-2"><a id="__codelineno-70-2" name="__codelineno-70-2" href="#__codelineno-70-2"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-prop-is-covariant" id="define:is-prop-is-covariant" style="visibility: visible; position: relative; color: inherit">is-prop-is-covariant</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>weakfunext funext<span class="p">)</span>
 </span><span id="__span-70-3"><a id="__codelineno-70-3" name="__codelineno-70-3" href="#__codelineno-70-3"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
@@ -3799,7 +3800,7 @@ preservation of local types by equivalences.</p>
 </span><span id="__span-70-15"><a id="__codelineno-70-15" name="__codelineno-70-15" href="#__codelineno-70-15"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
 </span><span id="__span-70-16"><a id="__codelineno-70-16" name="__codelineno-70-16" href="#__codelineno-70-16"></a>  <span class="p">( </span>C <span class="p">:</span> A → <span class="kt">U</span>)
 </span><span id="__span-70-17"><a id="__codelineno-70-17" name="__codelineno-70-17" href="#__codelineno-70-17"></a>  : Prop
-</span><span id="__span-70-18"><a id="__codelineno-70-18" name="__codelineno-70-18" href="#__codelineno-70-18"></a>  := ( is-covariant A C , is-prop-is-covariant A C)
+</span><span id="__span-70-18"><a id="__codelineno-70-18" name="__codelineno-70-18" href="#__codelineno-70-18"></a>  := (is-covariant A C , is-prop-is-covariant A C)
 </span><span id="__span-70-19"><a id="__codelineno-70-19" name="__codelineno-70-19" href="#__codelineno-70-19"></a>
 </span><span id="__span-70-20"><a id="__codelineno-70-20" name="__codelineno-70-20" href="#__codelineno-70-20"></a><span class="c">-- Σ-closure: covariant base with fiberwise-covariant total space</span>
 </span><span id="__span-70-21"><a id="__codelineno-70-21" name="__codelineno-70-21" href="#__codelineno-70-21"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-covariant-Σ" id="define:is-covariant-Σ" style="visibility: visible; position: relative; color: inherit">is-covariant-Σ</a></span>
@@ -3816,14 +3817,14 @@ preservation of local types by equivalences.</p>
 </span><span id="__span-70-32"><a id="__codelineno-70-32" name="__codelineno-70-32" href="#__codelineno-70-32"></a>    <span class="k">let</span> T := dhom-from A x y f <span class="p">(</span>\ a → Σ (c <span class="p">:</span> C a) , D (a , c)) (c , d) <span class="k">in</span>
 </span><span id="__span-70-33"><a id="__codelineno-70-33" name="__codelineno-70-33" href="#__codelineno-70-33"></a>    <span class="k">let</span> split : Equiv T <span class="p">(</span>Σ (l <span class="p">:</span> L) , M l) :=
 </span><span id="__span-70-34"><a id="__codelineno-70-34" name="__codelineno-70-34" href="#__codelineno-70-34"></a>      equiv-has-inverse T <span class="p">(</span>Σ (l <span class="p">:</span> L) , M l)
-</span><span id="__span-70-35"><a id="__codelineno-70-35" name="__codelineno-70-35" href="#__codelineno-70-35"></a>        (\ ((c&#39; , d&#39;) , h) → ((c&#39; , <span class="p">\ </span>t → <span class="s">first</span> (h t)) , (d&#39; , <span class="p">\ </span>t → <span class="s">second</span> (h t))))
-</span><span id="__span-70-36"><a id="__codelineno-70-36" name="__codelineno-70-36" href="#__codelineno-70-36"></a>        (\ ((c&#39; , h) , (d&#39; , k)) → ((c&#39; , d&#39;) , <span class="p">\ </span>t → (h t , k t)))
-</span><span id="__span-70-37"><a id="__codelineno-70-37" name="__codelineno-70-37" href="#__codelineno-70-37"></a>        (<span class="p">\ </span>_ → <span class="s">refl</span>) (<span class="p">\ </span>_ → <span class="s">refl</span>) <span class="k">in</span>
+</span><span id="__span-70-35"><a id="__codelineno-70-35" name="__codelineno-70-35" href="#__codelineno-70-35"></a>        ( \ ((c&#39; , d&#39;) , h) → ((c&#39; , <span class="p">\ </span>t → <span class="s">first</span> (h t)) , (d&#39; , <span class="p">\ </span>t → <span class="s">second</span> (h t))))
+</span><span id="__span-70-36"><a id="__codelineno-70-36" name="__codelineno-70-36" href="#__codelineno-70-36"></a>        ( \ ((c&#39; , h) , (d&#39; , k)) → ((c&#39; , d&#39;) , <span class="p">\ </span>t → (h t , k t)))
+</span><span id="__span-70-37"><a id="__codelineno-70-37" name="__codelineno-70-37" href="#__codelineno-70-37"></a>        ( <span class="p">\ </span>_ → <span class="s">refl</span>) (<span class="p">\ </span>_ → <span class="s">refl</span>) <span class="k">in</span>
 </span><span id="__span-70-38"><a id="__codelineno-70-38" name="__codelineno-70-38" href="#__codelineno-70-38"></a>    is-contr-equiv-is-contr&#39; T <span class="p">(</span>Σ (l <span class="p">:</span> L) , M l) split
-</span><span id="__span-70-39"><a id="__codelineno-70-39" name="__codelineno-70-39" href="#__codelineno-70-39"></a>      <span class="p">(</span>is-contr-equiv-is-contr&#39; (Σ (l <span class="p">:</span> L) , M l) L
-</span><span id="__span-70-40"><a id="__codelineno-70-40" name="__codelineno-70-40" href="#__codelineno-70-40"></a>        (equiv-total-type-is-contr-fiber L M
-</span><span id="__span-70-41"><a id="__codelineno-70-41" name="__codelineno-70-41" href="#__codelineno-70-41"></a>          (\ (c&#39; , h) → cov-D (x , c) (y , c&#39;) (<span class="p">\ </span>t → (f t , h t)) d))
-</span><span id="__span-70-42"><a id="__codelineno-70-42" name="__codelineno-70-42" href="#__codelineno-70-42"></a>        (cov-C x y f c))
+</span><span id="__span-70-39"><a id="__codelineno-70-39" name="__codelineno-70-39" href="#__codelineno-70-39"></a>      <span class="p">( </span>is-contr-equiv-is-contr&#39; (Σ (l <span class="p">:</span> L) , M l) L
+</span><span id="__span-70-40"><a id="__codelineno-70-40" name="__codelineno-70-40" href="#__codelineno-70-40"></a>        ( equiv-total-type-is-contr-fiber L M
+</span><span id="__span-70-41"><a id="__codelineno-70-41" name="__codelineno-70-41" href="#__codelineno-70-41"></a>          ( \ (c&#39; , h) → cov-D (x , c) (y , c&#39;) (<span class="p">\ </span>t → (f t , h t)) d))
+</span><span id="__span-70-42"><a id="__codelineno-70-42" name="__codelineno-70-42" href="#__codelineno-70-42"></a>        ( cov-C x y f c))
 </span><span id="__span-70-43"><a id="__codelineno-70-43" name="__codelineno-70-43" href="#__codelineno-70-43"></a>
 </span><span id="__span-70-44"><a id="__codelineno-70-44" name="__codelineno-70-44" href="#__codelineno-70-44"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:restriction-Id-is-equiv" id="define:restriction-Id-is-equiv" style="visibility: visible; position: relative; color: inherit">restriction-Id-is-equiv</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>extext<span class="p">)</span>
 </span><span id="__span-70-45"><a id="__codelineno-70-45" name="__codelineno-70-45" href="#__codelineno-70-45"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
@@ -3833,9 +3834,9 @@ preservation of local types by equivalences.</p>
 </span><span id="__span-70-49"><a id="__codelineno-70-49" name="__codelineno-70-49" href="#__codelineno-70-49"></a>  <span class="p">( </span>r-equiv <span class="p">:</span> is-equiv <span class="p">(</span>(t <span class="p">:</span> ψ) → C t) <span class="p">(</span>(t <span class="p">:</span> ϕ) → C t) (<span class="p">\ </span>s t → s t))
 </span><span id="__span-70-50"><a id="__codelineno-70-50" name="__codelineno-70-50" href="#__codelineno-70-50"></a>  <span class="p">( </span>u v <span class="p">:</span> <span class="p">(</span>t <span class="p">:</span> ψ) → C t)
 </span><span id="__span-70-51"><a id="__codelineno-70-51" name="__codelineno-70-51" href="#__codelineno-70-51"></a>  : is-equiv
-</span><span id="__span-70-52"><a id="__codelineno-70-52" name="__codelineno-70-52" href="#__codelineno-70-52"></a>      <span class="p">(</span>(t <span class="p">:</span> ψ) → u t = v t)
-</span><span id="__span-70-53"><a id="__codelineno-70-53" name="__codelineno-70-53" href="#__codelineno-70-53"></a>      <span class="p">(</span>(t <span class="p">:</span> ϕ) → u t = v t)
-</span><span id="__span-70-54"><a id="__codelineno-70-54" name="__codelineno-70-54" href="#__codelineno-70-54"></a>      (<span class="p">\ </span>p t → p t)
+</span><span id="__span-70-52"><a id="__codelineno-70-52" name="__codelineno-70-52" href="#__codelineno-70-52"></a>      <span class="p">( </span>( t <span class="p">:</span> ψ) → u t = v t)
+</span><span id="__span-70-53"><a id="__codelineno-70-53" name="__codelineno-70-53" href="#__codelineno-70-53"></a>      <span class="p">( </span>( t <span class="p">:</span> ϕ) → u t = v t)
+</span><span id="__span-70-54"><a id="__codelineno-70-54" name="__codelineno-70-54" href="#__codelineno-70-54"></a>      ( <span class="p">\ </span>p t → p t)
 </span><span id="__span-70-55"><a id="__codelineno-70-55" name="__codelineno-70-55" href="#__codelineno-70-55"></a>  :=
 </span><span id="__span-70-56"><a id="__codelineno-70-56" name="__codelineno-70-56" href="#__codelineno-70-56"></a>    <span class="k">let</span> E : <span class="kt">U</span> := <span class="p">(</span>t <span class="p">:</span> ψ) → C t <span class="k">in</span>
 </span><span id="__span-70-57"><a id="__codelineno-70-57" name="__codelineno-70-57" href="#__codelineno-70-57"></a>    <span class="k">let</span> E0 : <span class="kt">U</span> := <span class="p">(</span>t <span class="p">:</span> ϕ) → C t <span class="k">in</span>
@@ -3843,19 +3844,19 @@ preservation of local types by equivalences.</p>
 </span><span id="__span-70-59"><a id="__codelineno-70-59" name="__codelineno-70-59" href="#__codelineno-70-59"></a>    <span class="k">let</span> P : <span class="kt">U</span> := <span class="p">(</span>t <span class="p">:</span> ψ) → u t = v t <span class="k">in</span>
 </span><span id="__span-70-60"><a id="__codelineno-70-60" name="__codelineno-70-60" href="#__codelineno-70-60"></a>    <span class="k">let</span> P0 : <span class="kt">U</span> := <span class="p">(</span>t <span class="p">:</span> ϕ) → u t = v t <span class="k">in</span>
 </span><span id="__span-70-61"><a id="__codelineno-70-61" name="__codelineno-70-61" href="#__codelineno-70-61"></a>    is-equiv-Equiv-is-equiv&#39;
-</span><span id="__span-70-62"><a id="__codelineno-70-62" name="__codelineno-70-62" href="#__codelineno-70-62"></a>      (u = v) (r u = r v) (ap E E0 u v r)
+</span><span id="__span-70-62"><a id="__codelineno-70-62" name="__codelineno-70-62" href="#__codelineno-70-62"></a>      ( u = v) (r u = r v) (ap E E0 u v r)
 </span><span id="__span-70-63"><a id="__codelineno-70-63" name="__codelineno-70-63" href="#__codelineno-70-63"></a>      P P0 (<span class="p">\ </span>p t → p t)
 </span><span id="__span-70-64"><a id="__codelineno-70-64" name="__codelineno-70-64" href="#__codelineno-70-64"></a>      ( ( ( ext-htpy-eq I ψ (<span class="p">\ </span>_ → <span class="m">BOT</span>) C (<span class="p">\ </span>_ → <span class="s">recBOT</span>) u v
 </span><span id="__span-70-65"><a id="__codelineno-70-65" name="__codelineno-70-65" href="#__codelineno-70-65"></a>          , ext-htpy-eq I (<span class="p">\ </span>t → ϕ t) (<span class="p">\ </span>_ → <span class="m">BOT</span>) (<span class="p">\ </span>t → C t) (<span class="p">\ </span>_ → <span class="s">recBOT</span>) (r u) (r v))
 </span><span id="__span-70-66"><a id="__codelineno-70-66" name="__codelineno-70-66" href="#__codelineno-70-66"></a>        , <span class="p">\ </span>p → ind-path E u
-</span><span id="__span-70-67"><a id="__codelineno-70-67" name="__codelineno-70-67" href="#__codelineno-70-67"></a>            <span class="p">(</span>\ v&#39; p&#39; →
-</span><span id="__span-70-68"><a id="__codelineno-70-68" name="__codelineno-70-68" href="#__codelineno-70-68"></a>              (\ (t <span class="p">:</span> ϕ) → ext-htpy-eq I ψ (<span class="p">\ </span>_ → <span class="m">BOT</span>) C (<span class="p">\ </span>_ → <span class="s">recBOT</span>) u v&#39; p&#39; t)
+</span><span id="__span-70-67"><a id="__codelineno-70-67" name="__codelineno-70-67" href="#__codelineno-70-67"></a>            <span class="p">( </span>\ v&#39; p&#39; →
+</span><span id="__span-70-68"><a id="__codelineno-70-68" name="__codelineno-70-68" href="#__codelineno-70-68"></a>              ( \ (t <span class="p">:</span> ϕ) → ext-htpy-eq I ψ (<span class="p">\ </span>_ → <span class="m">BOT</span>) C (<span class="p">\ </span>_ → <span class="s">recBOT</span>) u v&#39; p&#39; t)
 </span><span id="__span-70-69"><a id="__codelineno-70-69" name="__codelineno-70-69" href="#__codelineno-70-69"></a>              = ext-htpy-eq I (<span class="p">\ </span>t → ϕ t) (<span class="p">\ </span>_ → <span class="m">BOT</span>) (<span class="p">\ </span>t → C t) (<span class="p">\ </span>_ → <span class="s">recBOT</span>)
-</span><span id="__span-70-70"><a id="__codelineno-70-70" name="__codelineno-70-70" href="#__codelineno-70-70"></a>                  (r u) (r v&#39;) (ap E E0 u v&#39; r p&#39;))
+</span><span id="__span-70-70"><a id="__codelineno-70-70" name="__codelineno-70-70" href="#__codelineno-70-70"></a>                  ( r u) (r v&#39;) (ap E E0 u v&#39; r p&#39;))
 </span><span id="__span-70-71"><a id="__codelineno-70-71" name="__codelineno-70-71" href="#__codelineno-70-71"></a>            <span class="s">refl</span> v p)
 </span><span id="__span-70-72"><a id="__codelineno-70-72" name="__codelineno-70-72" href="#__codelineno-70-72"></a>      , ( extext I ψ (<span class="p">\ </span>_ → <span class="m">BOT</span>) C (<span class="p">\ </span>_ → <span class="s">recBOT</span>) u v
 </span><span id="__span-70-73"><a id="__codelineno-70-73" name="__codelineno-70-73" href="#__codelineno-70-73"></a>        , extext I (<span class="p">\ </span>t → ϕ t) (<span class="p">\ </span>_ → <span class="m">BOT</span>) (<span class="p">\ </span>t → C t) (<span class="p">\ </span>_ → <span class="s">recBOT</span>) (r u) (r v)))
-</span><span id="__span-70-74"><a id="__codelineno-70-74" name="__codelineno-70-74" href="#__codelineno-70-74"></a>      (<span class="s">second</span> (equiv-ap-is-equiv E E0 r r-equiv u v))
+</span><span id="__span-70-74"><a id="__codelineno-70-74" name="__codelineno-70-74" href="#__codelineno-70-74"></a>      ( <span class="s">second</span> (equiv-ap-is-equiv E E0 r r-equiv u v))
 </span><span id="__span-70-75"><a id="__codelineno-70-75" name="__codelineno-70-75" href="#__codelineno-70-75"></a>
 </span><span id="__span-70-76"><a id="__codelineno-70-76" name="__codelineno-70-76" href="#__codelineno-70-76"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-contr-extensions-Id" id="define:is-contr-extensions-Id" style="visibility: visible; position: relative; color: inherit">is-contr-extensions-Id</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>extext<span class="p">)</span>
 </span><span id="__span-70-77"><a id="__codelineno-70-77" name="__codelineno-70-77" href="#__codelineno-70-77"></a>  <span class="p">( </span>I <span class="p">:</span> <span class="kt">CUBE</span>)
@@ -3871,14 +3872,14 @@ preservation of local types by equivalences.</p>
 </span><span id="__span-70-87"><a id="__codelineno-70-87" name="__codelineno-70-87" href="#__codelineno-70-87"></a>    <span class="k">let</span> E0 := <span class="p">(</span>t <span class="p">:</span> ϕ) → C t <span class="k">in</span>
 </span><span id="__span-70-88"><a id="__codelineno-70-88" name="__codelineno-70-88" href="#__codelineno-70-88"></a>    <span class="k">let</span> r : E → E0 := <span class="p">\ </span>s t → s t <span class="k">in</span>
 </span><span id="__span-70-89"><a id="__codelineno-70-89" name="__codelineno-70-89" href="#__codelineno-70-89"></a>    <span class="k">let</span> r-equiv := is-equiv-is-contr-map E E0 r
-</span><span id="__span-70-90"><a id="__codelineno-70-90" name="__codelineno-70-90" href="#__codelineno-70-90"></a>      (<span class="p">\ </span>s → is-contr-equiv-is-contr (extension-type I ψ ϕ C s) (fib E E0 r s)
-</span><span id="__span-70-91"><a id="__codelineno-70-91" name="__codelineno-70-91" href="#__codelineno-70-91"></a>        (extension-type-weakening I ψ ϕ C s) (extend s)) <span class="k">in</span>
+</span><span id="__span-70-90"><a id="__codelineno-70-90" name="__codelineno-70-90" href="#__codelineno-70-90"></a>      ( <span class="p">\ </span>s → is-contr-equiv-is-contr (extension-type I ψ ϕ C s) (fib E E0 r s)
+</span><span id="__span-70-91"><a id="__codelineno-70-91" name="__codelineno-70-91" href="#__codelineno-70-91"></a>        ( extension-type-weakening I ψ ϕ C s) (extend s)) <span class="k">in</span>
 </span><span id="__span-70-92"><a id="__codelineno-70-92" name="__codelineno-70-92" href="#__codelineno-70-92"></a>    <span class="k">let</span> P := <span class="p">(</span>t <span class="p">:</span> ψ) → u t = v t <span class="k">in</span>
 </span><span id="__span-70-93"><a id="__codelineno-70-93" name="__codelineno-70-93" href="#__codelineno-70-93"></a>    <span class="k">let</span> P0 := <span class="p">(</span>t <span class="p">:</span> ϕ) → u t = v t <span class="k">in</span>
 </span><span id="__span-70-94"><a id="__codelineno-70-94" name="__codelineno-70-94" href="#__codelineno-70-94"></a>    <span class="k">let</span> rP : P → P0 := <span class="p">\ </span>s t → s t <span class="k">in</span>
 </span><span id="__span-70-95"><a id="__codelineno-70-95" name="__codelineno-70-95" href="#__codelineno-70-95"></a>    is-contr-equiv-is-contr&#39; (extension-type I ψ ϕ (<span class="p">\ </span>t → u t = v t) p)
-</span><span id="__span-70-96"><a id="__codelineno-70-96" name="__codelineno-70-96" href="#__codelineno-70-96"></a>      (fib P P0 rP p) (extension-type-weakening I ψ ϕ (<span class="p">\ </span>t → u t = v t) p)
-</span><span id="__span-70-97"><a id="__codelineno-70-97" name="__codelineno-70-97" href="#__codelineno-70-97"></a>      (is-contr-map-is-equiv P P0 rP (restriction-Id-is-equiv I ψ ϕ C r-equiv u v) p)
+</span><span id="__span-70-96"><a id="__codelineno-70-96" name="__codelineno-70-96" href="#__codelineno-70-96"></a>      ( fib P P0 rP p) (extension-type-weakening I ψ ϕ (<span class="p">\ </span>t → u t = v t) p)
+</span><span id="__span-70-97"><a id="__codelineno-70-97" name="__codelineno-70-97" href="#__codelineno-70-97"></a>      ( is-contr-map-is-equiv P P0 rP (restriction-Id-is-equiv I ψ ϕ C r-equiv u v) p)
 </span><span id="__span-70-98"><a id="__codelineno-70-98" name="__codelineno-70-98" href="#__codelineno-70-98"></a>
 </span><span id="__span-70-99"><a id="__codelineno-70-99" name="__codelineno-70-99" href="#__codelineno-70-99"></a><span class="c">-- Id-closure: paths between sections of a covariant family are covariant</span>
 </span><span id="__span-70-100"><a id="__codelineno-70-100" name="__codelineno-70-100" href="#__codelineno-70-100"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-covariant-Id" id="define:is-covariant-Id" style="visibility: visible; position: relative; color: inherit">is-covariant-Id</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>extext<span class="p">)</span>
@@ -3888,9 +3889,9 @@ preservation of local types by equivalences.</p>
 </span><span id="__span-70-104"><a id="__codelineno-70-104" name="__codelineno-70-104" href="#__codelineno-70-104"></a>  <span class="p">( </span>u v <span class="p">:</span> <span class="p">(</span>a <span class="p">:</span> A) → C a)
 </span><span id="__span-70-105"><a id="__codelineno-70-105" name="__codelineno-70-105" href="#__codelineno-70-105"></a>  : is-covariant A (<span class="p">\ </span>a → u a = v a)
 </span><span id="__span-70-106"><a id="__codelineno-70-106" name="__codelineno-70-106" href="#__codelineno-70-106"></a>  := is-covariant-has-unique-fixed-domain-lifts A (<span class="p">\ </span>a → u a = v a)
-</span><span id="__span-70-107"><a id="__codelineno-70-107" name="__codelineno-70-107" href="#__codelineno-70-107"></a>      (<span class="p">\ </span>x y f p → is-contr-extensions-Id <span class="kt">2</span> Δ¹ (<span class="p">\ </span>t → t <span class="sx">≡</span> <span class="m">0₂</span>) (<span class="p">\ </span>t → C (f t))
-</span><span id="__span-70-108"><a id="__codelineno-70-108" name="__codelineno-70-108" href="#__codelineno-70-108"></a>        (<span class="p">\ </span>s → has-unique-fixed-domain-lifts-is-covariant A C cov-C x y f (s <span class="m">0₂</span>))
-</span><span id="__span-70-109"><a id="__codelineno-70-109" name="__codelineno-70-109" href="#__codelineno-70-109"></a>        (<span class="p">\ </span>t → u (f t)) (<span class="p">\ </span>t → v (f t)) (<span class="p">\ </span>_ → p))
+</span><span id="__span-70-107"><a id="__codelineno-70-107" name="__codelineno-70-107" href="#__codelineno-70-107"></a>      ( <span class="p">\ </span>x y f p → is-contr-extensions-Id <span class="kt">2</span> Δ¹ (<span class="p">\ </span>t → t <span class="sx">≡</span> <span class="m">0₂</span>) (<span class="p">\ </span>t → C (f t))
+</span><span id="__span-70-108"><a id="__codelineno-70-108" name="__codelineno-70-108" href="#__codelineno-70-108"></a>        ( <span class="p">\ </span>s → has-unique-fixed-domain-lifts-is-covariant A C cov-C x y f (s <span class="m">0₂</span>))
+</span><span id="__span-70-109"><a id="__codelineno-70-109" name="__codelineno-70-109" href="#__codelineno-70-109"></a>        ( <span class="p">\ </span>t → u (f t)) (<span class="p">\ </span>t → v (f t)) (<span class="p">\ </span>_ → p))
 </span></code></pre></div>
 
 

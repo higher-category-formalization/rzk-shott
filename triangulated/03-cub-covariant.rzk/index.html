@@ -1288,8 +1288,8 @@
 </span><span id="__span-3-53"><a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a>  := <span class="p">\ </span>x y f u → cov (g x) (g y) (<span class="p">\ </span>t → g (f t)) u
 </span></code></pre></div>
 <h2 id="evaluation-of-covariant-sections">Evaluation of covariant sections<a class="headerlink" href="#evaluation-of-covariant-sections" title="Permanent link">&para;</a></h2>
-<p>A pointed directed contraction extends a value at its initial point to a
-section by covariant transport. Uniqueness of lifts gives the inverse laws.</p>
+<p>A pointed directed contraction extends a value at its initial point to a section
+by covariant transport. Uniqueness of lifts gives the inverse laws.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:sections-over-map" id="define:sections-over-map" style="visibility: visible; position: relative; color: inherit">sections-over-map</a></span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  <span class="p">( </span>Q X <span class="p">:</span> <span class="kt">U</span>)
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  <span class="p">( </span>F <span class="p">:</span> X → <span class="kt">U</span>)
@@ -1755,14 +1755,14 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.</p>
 </span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>    <span class="k">let</span> T := dhom-from-II A x y f <span class="p">(</span>\ a → Σ (c <span class="p">:</span> C a) , D (a , c)) (c , d) <span class="k">in</span>
 </span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>    <span class="k">let</span> split : Equiv T <span class="p">(</span>Σ (l <span class="p">:</span> L) , M l) :=
 </span><span id="__span-9-34"><a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a>      equiv-has-inverse T <span class="p">(</span>Σ (l <span class="p">:</span> L) , M l)
-</span><span id="__span-9-35"><a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a>        (\ ((c&#39; , d&#39;) , h) → ((c&#39; , <span class="p">\ </span>t → <span class="s">first</span> (h t)) , (d&#39; , <span class="p">\ </span>t → <span class="s">second</span> (h t))))
-</span><span id="__span-9-36"><a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a>        (\ ((c&#39; , h) , (d&#39; , k)) → ((c&#39; , d&#39;) , <span class="p">\ </span>t → (h t , k t)))
-</span><span id="__span-9-37"><a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a>        (<span class="p">\ </span>_ → <span class="s">refl</span>) (<span class="p">\ </span>_ → <span class="s">refl</span>) <span class="k">in</span>
+</span><span id="__span-9-35"><a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a>        ( \ ((c&#39; , d&#39;) , h) → ((c&#39; , <span class="p">\ </span>t → <span class="s">first</span> (h t)) , (d&#39; , <span class="p">\ </span>t → <span class="s">second</span> (h t))))
+</span><span id="__span-9-36"><a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a>        ( \ ((c&#39; , h) , (d&#39; , k)) → ((c&#39; , d&#39;) , <span class="p">\ </span>t → (h t , k t)))
+</span><span id="__span-9-37"><a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a>        ( <span class="p">\ </span>_ → <span class="s">refl</span>) (<span class="p">\ </span>_ → <span class="s">refl</span>) <span class="k">in</span>
 </span><span id="__span-9-38"><a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a>    is-contr-equiv-is-contr&#39; T <span class="p">(</span>Σ (l <span class="p">:</span> L) , M l) split
-</span><span id="__span-9-39"><a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a>      <span class="p">(</span>is-contr-equiv-is-contr&#39; (Σ (l <span class="p">:</span> L) , M l) L
-</span><span id="__span-9-40"><a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a>        (equiv-total-type-is-contr-fiber L M
-</span><span id="__span-9-41"><a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a>          (\ (c&#39; , h) → cov-D (x , c) (y , c&#39;) (<span class="p">\ </span>t → (f t , h t)) d))
-</span><span id="__span-9-42"><a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a>        (cov-C x y f c))
+</span><span id="__span-9-39"><a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a>      <span class="p">( </span>is-contr-equiv-is-contr&#39; (Σ (l <span class="p">:</span> L) , M l) L
+</span><span id="__span-9-40"><a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a>        ( equiv-total-type-is-contr-fiber L M
+</span><span id="__span-9-41"><a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a>          ( \ (c&#39; , h) → cov-D (x , c) (y , c&#39;) (<span class="p">\ </span>t → (f t , h t)) d))
+</span><span id="__span-9-42"><a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a>        ( cov-C x y f c))
 </span><span id="__span-9-43"><a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a>
 </span><span id="__span-9-44"><a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:equiv-lifts-with-fixed-domain-II" id="define:equiv-lifts-with-fixed-domain-II" style="visibility: visible; position: relative; color: inherit">equiv-lifts-with-fixed-domain-II</a></span>
 </span><span id="__span-9-45"><a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
@@ -1771,8 +1771,8 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.</p>
 </span><span id="__span-9-48"><a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a>  <span class="p">( </span>f <span class="p">:</span> hom-II A x y)
 </span><span id="__span-9-49"><a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a>  <span class="p">( </span>u <span class="p">:</span> C x)
 </span><span id="__span-9-50"><a id="__codelineno-9-50" name="__codelineno-9-50" href="#__codelineno-9-50"></a>  : Equiv
-</span><span id="__span-9-51"><a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a>      <span class="p">(</span>(t <span class="p">:</span> 𝕀) → C (f t) [t <span class="sx">≡</span> <span class="m">0₂</span> ↦ u])
-</span><span id="__span-9-52"><a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a>      (dhom-from-II A x y f C u)
+</span><span id="__span-9-51"><a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a>      <span class="p">( </span>( t <span class="p">:</span> 𝕀) → C (f t) [t <span class="sx">≡</span> <span class="m">0₂</span> ↦ u])
+</span><span id="__span-9-52"><a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a>      ( dhom-from-II A x y f C u)
 </span><span id="__span-9-53"><a id="__codelineno-9-53" name="__codelineno-9-53" href="#__codelineno-9-53"></a>  :=
 </span><span id="__span-9-54"><a id="__codelineno-9-54" name="__codelineno-9-54" href="#__codelineno-9-54"></a>    ( <span class="p">\ </span>h → (h <span class="m">1₂</span> , <span class="p">\ </span>t → h t)
 </span><span id="__span-9-55"><a id="__codelineno-9-55" name="__codelineno-9-55" href="#__codelineno-9-55"></a>    , ( ( <span class="p">\ </span>fg t → <span class="s">second</span> fg t , <span class="p">\ </span>_ → <span class="s">refl</span>)
@@ -1787,18 +1787,18 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.</p>
 </span><span id="__span-9-64"><a id="__codelineno-9-64" name="__codelineno-9-64" href="#__codelineno-9-64"></a>  := <span class="p">\ </span>x y f p →
 </span><span id="__span-9-65"><a id="__codelineno-9-65" name="__codelineno-9-65" href="#__codelineno-9-65"></a>    <span class="k">let</span> D : A → <span class="kt">U</span> := <span class="p">\ </span>a → u a = v a <span class="k">in</span>
 </span><span id="__span-9-66"><a id="__codelineno-9-66" name="__codelineno-9-66" href="#__codelineno-9-66"></a>    is-contr-equiv-is-contr
-</span><span id="__span-9-67"><a id="__codelineno-9-67" name="__codelineno-9-67" href="#__codelineno-9-67"></a>      <span class="p">(</span>(t <span class="p">:</span> 𝕀) → D (f t) [t <span class="sx">≡</span> <span class="m">0₂</span> ↦ p]) (dhom-from-II A x y f D p)
-</span><span id="__span-9-68"><a id="__codelineno-9-68" name="__codelineno-9-68" href="#__codelineno-9-68"></a>      (equiv-lifts-with-fixed-domain-II A D x y f p)
-</span><span id="__span-9-69"><a id="__codelineno-9-69" name="__codelineno-9-69" href="#__codelineno-9-69"></a>      (is-contr-extensions-Id extext 𝕀 □¹ (<span class="p">\ </span>t → t <span class="sx">≡</span> <span class="m">0₂</span>) (<span class="p">\ </span>t → C (f t))
-</span><span id="__span-9-70"><a id="__codelineno-9-70" name="__codelineno-9-70" href="#__codelineno-9-70"></a>        <span class="p">(</span>\ s → is-contr-equiv-is-contr&#39;
-</span><span id="__span-9-71"><a id="__codelineno-9-71" name="__codelineno-9-71" href="#__codelineno-9-71"></a>          ((t <span class="p">:</span> 𝕀) → C (f t) [t <span class="sx">≡</span> <span class="m">0₂</span> ↦ s <span class="m">0₂</span>]) (dhom-from-II A x y f C (s <span class="m">0₂</span>))
-</span><span id="__span-9-72"><a id="__codelineno-9-72" name="__codelineno-9-72" href="#__codelineno-9-72"></a>          (equiv-lifts-with-fixed-domain-II A C x y f (s <span class="m">0₂</span>)) (cov-C x y f (s <span class="m">0₂</span>)))
-</span><span id="__span-9-73"><a id="__codelineno-9-73" name="__codelineno-9-73" href="#__codelineno-9-73"></a>        (<span class="p">\ </span>t → u (f t)) (<span class="p">\ </span>t → v (f t)) (<span class="p">\ </span>_ → p))
+</span><span id="__span-9-67"><a id="__codelineno-9-67" name="__codelineno-9-67" href="#__codelineno-9-67"></a>      <span class="p">( </span>( t <span class="p">:</span> 𝕀) → D (f t) [t <span class="sx">≡</span> <span class="m">0₂</span> ↦ p]) (dhom-from-II A x y f D p)
+</span><span id="__span-9-68"><a id="__codelineno-9-68" name="__codelineno-9-68" href="#__codelineno-9-68"></a>      ( equiv-lifts-with-fixed-domain-II A D x y f p)
+</span><span id="__span-9-69"><a id="__codelineno-9-69" name="__codelineno-9-69" href="#__codelineno-9-69"></a>      ( is-contr-extensions-Id extext 𝕀 □¹ (<span class="p">\ </span>t → t <span class="sx">≡</span> <span class="m">0₂</span>) (<span class="p">\ </span>t → C (f t))
+</span><span id="__span-9-70"><a id="__codelineno-9-70" name="__codelineno-9-70" href="#__codelineno-9-70"></a>        <span class="p">( </span>\ s → is-contr-equiv-is-contr&#39;
+</span><span id="__span-9-71"><a id="__codelineno-9-71" name="__codelineno-9-71" href="#__codelineno-9-71"></a>          ( ( t <span class="p">:</span> 𝕀) → C (f t) [t <span class="sx">≡</span> <span class="m">0₂</span> ↦ s <span class="m">0₂</span>]) (dhom-from-II A x y f C (s <span class="m">0₂</span>))
+</span><span id="__span-9-72"><a id="__codelineno-9-72" name="__codelineno-9-72" href="#__codelineno-9-72"></a>          ( equiv-lifts-with-fixed-domain-II A C x y f (s <span class="m">0₂</span>)) (cov-C x y f (s <span class="m">0₂</span>)))
+</span><span id="__span-9-73"><a id="__codelineno-9-73" name="__codelineno-9-73" href="#__codelineno-9-73"></a>        ( <span class="p">\ </span>t → u (f t)) (<span class="p">\ </span>t → v (f t)) (<span class="p">\ </span>_ → p))
 </span><span id="__span-9-74"><a id="__codelineno-9-74" name="__codelineno-9-74" href="#__codelineno-9-74"></a>
 </span><span id="__span-9-75"><a id="__codelineno-9-75" name="__codelineno-9-75" href="#__codelineno-9-75"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:realize-dependent-family" id="define:realize-dependent-family" style="visibility: visible; position: relative; color: inherit">realize-dependent-family</a></span>
 </span><span id="__span-9-76"><a id="__codelineno-9-76" name="__codelineno-9-76" href="#__codelineno-9-76"></a>  <span class="p">( </span>A <span class="p">:</span> 𝕀 → <span class="kt">U</span>)
 </span><span id="__span-9-77"><a id="__codelineno-9-77" name="__codelineno-9-77" href="#__codelineno-9-77"></a>  <span class="p">( </span>B <span class="p">:</span> <span class="p">(</span>i <span class="p">:</span> 𝕀) → A i → <span class="kt">U</span>)
-</span><span id="__span-9-78"><a id="__codelineno-9-78" name="__codelineno-9-78" href="#__codelineno-9-78"></a>  : <span class="p">(</span>s <span class="p">:</span> ⌈𝕀⌉) → equiv-ext-shape-family-fwd 𝕀 □¹ A s → <span class="kt">U</span>
+</span><span id="__span-9-78"><a id="__codelineno-9-78" name="__codelineno-9-78" href="#__codelineno-9-78"></a>  : <span class="p">( </span>s <span class="p">:</span> ⌈𝕀⌉) → equiv-ext-shape-family-fwd 𝕀 □¹ A s → <span class="kt">U</span>
 </span><span id="__span-9-79"><a id="__codelineno-9-79" name="__codelineno-9-79" href="#__codelineno-9-79"></a>  := <span class="p">\ </span>s → match s (point i ⇒ B i)
 </span><span id="__span-9-80"><a id="__codelineno-9-80" name="__codelineno-9-80" href="#__codelineno-9-80"></a>
 </span><span id="__span-9-81"><a id="__codelineno-9-81" name="__codelineno-9-81" href="#__codelineno-9-81"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-covariant-arrow-II-Σ" id="define:is-covariant-arrow-II-Σ" style="visibility: visible; position: relative; color: inherit">is-covariant-arrow-II-Σ</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext<span class="p">)</span>
@@ -1806,8 +1806,8 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.</p>
 </span><span id="__span-9-83"><a id="__codelineno-9-83" name="__codelineno-9-83" href="#__codelineno-9-83"></a>  <span class="p">( </span>B <span class="p">:</span> <span class="p">(</span>i <span class="p">:</span> 𝕀) → A i → <span class="kt">U</span>)
 </span><span id="__span-9-84"><a id="__codelineno-9-84" name="__codelineno-9-84" href="#__codelineno-9-84"></a>  <span class="p">( </span>cov-a <span class="p">:</span> is-covariant-arrow-II A)
 </span><span id="__span-9-85"><a id="__codelineno-9-85" name="__codelineno-9-85" href="#__codelineno-9-85"></a>  <span class="p">( </span>cov-B <span class="p">:</span> is-covariant-II
-</span><span id="__span-9-86"><a id="__codelineno-9-86" name="__codelineno-9-86" href="#__codelineno-9-86"></a>      <span class="p">(</span>Σ (s <span class="p">:</span> ⌈𝕀⌉) , equiv-ext-shape-family-fwd 𝕀 □¹ A s)
-</span><span id="__span-9-87"><a id="__codelineno-9-87" name="__codelineno-9-87" href="#__codelineno-9-87"></a>      (\ (s , a) → realize-dependent-family A B s a))
+</span><span id="__span-9-86"><a id="__codelineno-9-86" name="__codelineno-9-86" href="#__codelineno-9-86"></a>      <span class="p">( </span>Σ ( s <span class="p">:</span> ⌈𝕀⌉) , equiv-ext-shape-family-fwd 𝕀 □¹ A s)
+</span><span id="__span-9-87"><a id="__codelineno-9-87" name="__codelineno-9-87" href="#__codelineno-9-87"></a>      ( \ (s , a) → realize-dependent-family A B s a))
 </span><span id="__span-9-88"><a id="__codelineno-9-88" name="__codelineno-9-88" href="#__codelineno-9-88"></a>  : is-covariant-arrow-II <span class="p">(</span>\ i → Σ (a <span class="p">:</span> A i) , B i a)
 </span><span id="__span-9-89"><a id="__codelineno-9-89" name="__codelineno-9-89" href="#__codelineno-9-89"></a>  :=
 </span><span id="__span-9-90"><a id="__codelineno-9-90" name="__codelineno-9-90" href="#__codelineno-9-90"></a>    <span class="k">let</span> C : ⌈𝕀⌉ → <span class="kt">U</span> := equiv-ext-shape-family-fwd 𝕀 □¹ A <span class="k">in</span>
@@ -1815,10 +1815,10 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.</p>
 </span><span id="__span-9-92"><a id="__codelineno-9-92" name="__codelineno-9-92" href="#__codelineno-9-92"></a>      := \ (s , a) → realize-dependent-family A B s a
 </span><span id="__span-9-93"><a id="__codelineno-9-93" name="__codelineno-9-93" href="#__codelineno-9-93"></a>    <span class="k">in</span>
 </span><span id="__span-9-94"><a id="__codelineno-9-94" name="__codelineno-9-94" href="#__codelineno-9-94"></a>    equiv-is-covariant-II ⌈𝕀⌉
-</span><span id="__span-9-95"><a id="__codelineno-9-95" name="__codelineno-9-95" href="#__codelineno-9-95"></a>      <span class="p">(</span>equiv-ext-shape-family-fwd 𝕀 □¹ (\ i → Σ (a <span class="p">:</span> A i) , B i a))
-</span><span id="__span-9-96"><a id="__codelineno-9-96" name="__codelineno-9-96" href="#__codelineno-9-96"></a>      <span class="p">(</span>\ s → Σ (a <span class="p">:</span> C s) , D (s , a))
-</span><span id="__span-9-97"><a id="__codelineno-9-97" name="__codelineno-9-97" href="#__codelineno-9-97"></a>      <span class="p">(</span>\ s → match s (point i ⇒ equiv-identity (Σ (a <span class="p">:</span> A i) , B i a)))
-</span><span id="__span-9-98"><a id="__codelineno-9-98" name="__codelineno-9-98" href="#__codelineno-9-98"></a>      (is-covariant-II-Σ ⌈𝕀⌉ C D cov-a cov-B)
+</span><span id="__span-9-95"><a id="__codelineno-9-95" name="__codelineno-9-95" href="#__codelineno-9-95"></a>      <span class="p">( </span>equiv-ext-shape-family-fwd 𝕀 □¹ (\ i → Σ (a <span class="p">:</span> A i) , B i a))
+</span><span id="__span-9-96"><a id="__codelineno-9-96" name="__codelineno-9-96" href="#__codelineno-9-96"></a>      <span class="p">( </span>\ s → Σ (a <span class="p">:</span> C s) , D (s , a))
+</span><span id="__span-9-97"><a id="__codelineno-9-97" name="__codelineno-9-97" href="#__codelineno-9-97"></a>      <span class="p">( </span>\ s → match s (point i ⇒ equiv-identity (Σ (a <span class="p">:</span> A i) , B i a)))
+</span><span id="__span-9-98"><a id="__codelineno-9-98" name="__codelineno-9-98" href="#__codelineno-9-98"></a>      ( is-covariant-II-Σ ⌈𝕀⌉ C D cov-a cov-B)
 </span><span id="__span-9-99"><a id="__codelineno-9-99" name="__codelineno-9-99" href="#__codelineno-9-99"></a>
 </span><span id="__span-9-100"><a id="__codelineno-9-100" name="__codelineno-9-100" href="#__codelineno-9-100"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-covariant-arrow-II-Id" id="define:is-covariant-arrow-II-Id" style="visibility: visible; position: relative; color: inherit">is-covariant-arrow-II-Id</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext extext<span class="p">)</span>
 </span><span id="__span-9-101"><a id="__codelineno-9-101" name="__codelineno-9-101" href="#__codelineno-9-101"></a>  <span class="p">( </span>A <span class="p">:</span> 𝕀 → <span class="kt">U</span>)
@@ -1830,10 +1830,10 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.</p>
 </span><span id="__span-9-107"><a id="__codelineno-9-107" name="__codelineno-9-107" href="#__codelineno-9-107"></a>    <span class="k">let</span> u&#39; : <span class="p">(</span>s <span class="p">:</span> ⌈𝕀⌉) → C s := <span class="p">\ </span>s → match s (point i ⇒ u i) <span class="k">in</span>
 </span><span id="__span-9-108"><a id="__codelineno-9-108" name="__codelineno-9-108" href="#__codelineno-9-108"></a>    <span class="k">let</span> v&#39; : <span class="p">(</span>s <span class="p">:</span> ⌈𝕀⌉) → C s := <span class="p">\ </span>s → match s (point i ⇒ v i) <span class="k">in</span>
 </span><span id="__span-9-109"><a id="__codelineno-9-109" name="__codelineno-9-109" href="#__codelineno-9-109"></a>    equiv-is-covariant-II ⌈𝕀⌉
-</span><span id="__span-9-110"><a id="__codelineno-9-110" name="__codelineno-9-110" href="#__codelineno-9-110"></a>      (equiv-ext-shape-family-fwd 𝕀 □¹ (<span class="p">\ </span>i → u i = v i))
-</span><span id="__span-9-111"><a id="__codelineno-9-111" name="__codelineno-9-111" href="#__codelineno-9-111"></a>      (<span class="p">\ </span>s → u&#39; s = v&#39; s)
-</span><span id="__span-9-112"><a id="__codelineno-9-112" name="__codelineno-9-112" href="#__codelineno-9-112"></a>      (<span class="p">\ </span>s → match s (point i ⇒ equiv-identity (u i = v i)))
-</span><span id="__span-9-113"><a id="__codelineno-9-113" name="__codelineno-9-113" href="#__codelineno-9-113"></a>      (is-covariant-II-Id ⌈𝕀⌉ C is-cov-A u&#39; v&#39;)
+</span><span id="__span-9-110"><a id="__codelineno-9-110" name="__codelineno-9-110" href="#__codelineno-9-110"></a>      ( equiv-ext-shape-family-fwd 𝕀 □¹ (<span class="p">\ </span>i → u i = v i))
+</span><span id="__span-9-111"><a id="__codelineno-9-111" name="__codelineno-9-111" href="#__codelineno-9-111"></a>      ( <span class="p">\ </span>s → u&#39; s = v&#39; s)
+</span><span id="__span-9-112"><a id="__codelineno-9-112" name="__codelineno-9-112" href="#__codelineno-9-112"></a>      ( <span class="p">\ </span>s → match s (point i ⇒ equiv-identity (u i = v i)))
+</span><span id="__span-9-113"><a id="__codelineno-9-113" name="__codelineno-9-113" href="#__codelineno-9-113"></a>      ( is-covariant-II-Id ⌈𝕀⌉ C is-cov-A u&#39; v&#39;)
 </span><span id="__span-9-114"><a id="__codelineno-9-114" name="__codelineno-9-114" href="#__codelineno-9-114"></a>
 </span><span id="__span-9-115"><a id="__codelineno-9-115" name="__codelineno-9-115" href="#__codelineno-9-115"></a>
 </span><span id="__span-9-116"><a id="__codelineno-9-116" name="__codelineno-9-116" href="#__codelineno-9-116"></a><span class="c">-- Transport on a constant opposite line is the identity.</span>

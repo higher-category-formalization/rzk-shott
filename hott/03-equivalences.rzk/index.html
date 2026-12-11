@@ -2166,7 +2166,7 @@ biimplication between them.</p>
 </span><span id="__span-37-30"><a id="__codelineno-37-30" name="__codelineno-37-30" href="#__codelineno-37-30"></a>  <span class="p">( </span>A B <span class="p">:</span> <span class="kt">U</span>)
 </span><span id="__span-37-31"><a id="__codelineno-37-31" name="__codelineno-37-31" href="#__codelineno-37-31"></a>  <span class="p">( </span>s <span class="p">:</span> A → B)
 </span><span id="__span-37-32"><a id="__codelineno-37-32" name="__codelineno-37-32" href="#__codelineno-37-32"></a>  ( ( ( A&#39; , r) , ((rec-rs , η-rs) , _))
-</span><span id="__span-37-33"><a id="__codelineno-37-33" name="__codelineno-37-33" href="#__codelineno-37-33"></a> : has-external-retraction A B s)
+</span><span id="__span-37-33"><a id="__codelineno-37-33" name="__codelineno-37-33" href="#__codelineno-37-33"></a>    : has-external-retraction A B s)
 </span><span id="__span-37-34"><a id="__codelineno-37-34" name="__codelineno-37-34" href="#__codelineno-37-34"></a>  : has-retraction A B s
 </span><span id="__span-37-35"><a id="__codelineno-37-35" name="__codelineno-37-35" href="#__codelineno-37-35"></a>  := (comp B A&#39; A rec-rs r , η-rs)
 </span><span id="__span-37-36"><a id="__codelineno-37-36" name="__codelineno-37-36" href="#__codelineno-37-36"></a>
@@ -2174,7 +2174,7 @@ biimplication between them.</p>
 </span><span id="__span-37-38"><a id="__codelineno-37-38" name="__codelineno-37-38" href="#__codelineno-37-38"></a>  <span class="p">( </span>B A&#39; <span class="p">:</span> <span class="kt">U</span>)
 </span><span id="__span-37-39"><a id="__codelineno-37-39" name="__codelineno-37-39" href="#__codelineno-37-39"></a>  <span class="p">( </span>r <span class="p">:</span> B → A&#39;)
 </span><span id="__span-37-40"><a id="__codelineno-37-40" name="__codelineno-37-40" href="#__codelineno-37-40"></a>  ( ( ( A , s) , (_ , (sec-rs , ε-rs)))
-</span><span id="__span-37-41"><a id="__codelineno-37-41" name="__codelineno-37-41" href="#__codelineno-37-41"></a> : has-external-section B A&#39; r)
+</span><span id="__span-37-41"><a id="__codelineno-37-41" name="__codelineno-37-41" href="#__codelineno-37-41"></a>    : has-external-section B A&#39; r)
 </span><span id="__span-37-42"><a id="__codelineno-37-42" name="__codelineno-37-42" href="#__codelineno-37-42"></a>  : has-section B A&#39; r
 </span><span id="__span-37-43"><a id="__codelineno-37-43" name="__codelineno-37-43" href="#__codelineno-37-43"></a>  := (comp A&#39; A B s sec-rs , ε-rs)
 </span></code></pre></div>
@@ -2320,7 +2320,7 @@ identifications. This defines <code class="language-rzk highlight">eq-htpy</code
 </span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a>  <span class="p">( </span>h <span class="p">:</span> <span class="p">(</span>x <span class="p">:</span> X) → f x = g x)
 </span><span id="__span-46-6"><a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a>  <span class="p">( </span>x0 <span class="p">:</span> X)
 </span><span id="__span-46-7"><a id="__codelineno-46-7" name="__codelineno-46-7" href="#__codelineno-46-7"></a>  : ap
-</span><span id="__span-46-8"><a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a>      <span class="p">( </span>(x <span class="p">:</span> X) → A x)
+</span><span id="__span-46-8"><a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a>      <span class="p">( </span>( x <span class="p">:</span> X) → A x)
 </span><span id="__span-46-9"><a id="__codelineno-46-9" name="__codelineno-46-9" href="#__codelineno-46-9"></a>      ( A x0)
 </span><span id="__span-46-10"><a id="__codelineno-46-10" name="__codelineno-46-10" href="#__codelineno-46-10"></a>      f g
 </span><span id="__span-46-11"><a id="__codelineno-46-11" name="__codelineno-46-11" href="#__codelineno-46-11"></a>      ( <span class="p">\ </span>φ → φ x0)
@@ -2332,17 +2332,17 @@ identifications. This defines <code class="language-rzk highlight">eq-htpy</code
 </span><span id="__span-46-17"><a id="__codelineno-46-17" name="__codelineno-46-17" href="#__codelineno-46-17"></a>      := funext X A f g
 </span><span id="__span-46-18"><a id="__codelineno-46-18" name="__codelineno-46-18" href="#__codelineno-46-18"></a>    <span class="k">in</span>
 </span><span id="__span-46-19"><a id="__codelineno-46-19" name="__codelineno-46-19" href="#__codelineno-46-19"></a>    <span class="k">let</span> s
-</span><span id="__span-46-20"><a id="__codelineno-46-20" name="__codelineno-46-20" href="#__codelineno-46-20"></a>      : <span class="p">( </span>(x <span class="p">:</span> X) → f x = g x) → (f = g)
+</span><span id="__span-46-20"><a id="__codelineno-46-20" name="__codelineno-46-20" href="#__codelineno-46-20"></a>      : <span class="p">( </span>( x <span class="p">:</span> X) → f x = g x) → (f = g)
 </span><span id="__span-46-21"><a id="__codelineno-46-21" name="__codelineno-46-21" href="#__codelineno-46-21"></a>      := eq-htpy X A f g
 </span><span id="__span-46-22"><a id="__codelineno-46-22" name="__codelineno-46-22" href="#__codelineno-46-22"></a>    <span class="k">in</span>
 </span><span id="__span-46-23"><a id="__codelineno-46-23" name="__codelineno-46-23" href="#__codelineno-46-23"></a>    <span class="k">let</span> sec
-</span><span id="__span-46-24"><a id="__codelineno-46-24" name="__codelineno-46-24" href="#__codelineno-46-24"></a>      : <span class="p">( </span>(x <span class="p">:</span> X) → f x = g x) → (f = g)
+</span><span id="__span-46-24"><a id="__codelineno-46-24" name="__codelineno-46-24" href="#__codelineno-46-24"></a>      : <span class="p">( </span>( x <span class="p">:</span> X) → f x = g x) → (f = g)
 </span><span id="__span-46-25"><a id="__codelineno-46-25" name="__codelineno-46-25" href="#__codelineno-46-25"></a>      := section-is-equiv (f = g) <span class="p">(</span>(x <span class="p">:</span> X) → f x = g x) (htpy-eq X A f g) is-equiv-htpy-eq
 </span><span id="__span-46-26"><a id="__codelineno-46-26" name="__codelineno-46-26" href="#__codelineno-46-26"></a>    <span class="k">in</span>
 </span><span id="__span-46-27"><a id="__codelineno-46-27" name="__codelineno-46-27" href="#__codelineno-46-27"></a>    <span class="k">let</span> η
 </span><span id="__span-46-28"><a id="__codelineno-46-28" name="__codelineno-46-28" href="#__codelineno-46-28"></a>      : htpy-eq X A f g (s h) = h
 </span><span id="__span-46-29"><a id="__codelineno-46-29" name="__codelineno-46-29" href="#__codelineno-46-29"></a>      := concat
-</span><span id="__span-46-30"><a id="__codelineno-46-30" name="__codelineno-46-30" href="#__codelineno-46-30"></a>          <span class="p">( </span>(x <span class="p">:</span> X) → f x = g x)
+</span><span id="__span-46-30"><a id="__codelineno-46-30" name="__codelineno-46-30" href="#__codelineno-46-30"></a>          <span class="p">( </span>( x <span class="p">:</span> X) → f x = g x)
 </span><span id="__span-46-31"><a id="__codelineno-46-31" name="__codelineno-46-31" href="#__codelineno-46-31"></a>          ( htpy-eq X A f g (s h))
 </span><span id="__span-46-32"><a id="__codelineno-46-32" name="__codelineno-46-32" href="#__codelineno-46-32"></a>          ( htpy-eq X A f g (sec h))
 </span><span id="__span-46-33"><a id="__codelineno-46-33" name="__codelineno-46-33" href="#__codelineno-46-33"></a>          ( h)
@@ -2354,7 +2354,7 @@ identifications. This defines <code class="language-rzk highlight">eq-htpy</code
 </span><span id="__span-46-39"><a id="__codelineno-46-39" name="__codelineno-46-39" href="#__codelineno-46-39"></a>        = htpy-eq X A f g (s h) x0
 </span><span id="__span-46-40"><a id="__codelineno-46-40" name="__codelineno-46-40" href="#__codelineno-46-40"></a>      :=
 </span><span id="__span-46-41"><a id="__codelineno-46-41" name="__codelineno-46-41" href="#__codelineno-46-41"></a>        ind-path
-</span><span id="__span-46-42"><a id="__codelineno-46-42" name="__codelineno-46-42" href="#__codelineno-46-42"></a>          <span class="p">( </span>(x <span class="p">:</span> X) → A x)
+</span><span id="__span-46-42"><a id="__codelineno-46-42" name="__codelineno-46-42" href="#__codelineno-46-42"></a>          <span class="p">( </span>( x <span class="p">:</span> X) → A x)
 </span><span id="__span-46-43"><a id="__codelineno-46-43" name="__codelineno-46-43" href="#__codelineno-46-43"></a>          f
 </span><span id="__span-46-44"><a id="__codelineno-46-44" name="__codelineno-46-44" href="#__codelineno-46-44"></a>          <span class="p">( </span>\ g&#39; p&#39; →
 </span><span id="__span-46-45"><a id="__codelineno-46-45" name="__codelineno-46-45" href="#__codelineno-46-45"></a>              ap ((x <span class="p">:</span> X) → A x) (A x0) f g&#39; (<span class="p">\ </span>φ → φ x0) p&#39;
@@ -2370,7 +2370,7 @@ identifications. This defines <code class="language-rzk highlight">eq-htpy</code
 </span><span id="__span-46-55"><a id="__codelineno-46-55" name="__codelineno-46-55" href="#__codelineno-46-55"></a>        ( h x0)
 </span><span id="__span-46-56"><a id="__codelineno-46-56" name="__codelineno-46-56" href="#__codelineno-46-56"></a>        ap=htpy
 </span><span id="__span-46-57"><a id="__codelineno-46-57" name="__codelineno-46-57" href="#__codelineno-46-57"></a>        <span class="p">( </span>ap
-</span><span id="__span-46-58"><a id="__codelineno-46-58" name="__codelineno-46-58" href="#__codelineno-46-58"></a>            ( (x <span class="p">:</span> X) → f x = g x)
+</span><span id="__span-46-58"><a id="__codelineno-46-58" name="__codelineno-46-58" href="#__codelineno-46-58"></a>            ( ( x <span class="p">:</span> X) → f x = g x)
 </span><span id="__span-46-59"><a id="__codelineno-46-59" name="__codelineno-46-59" href="#__codelineno-46-59"></a>            ( f x0 = g x0)
 </span><span id="__span-46-60"><a id="__codelineno-46-60" name="__codelineno-46-60" href="#__codelineno-46-60"></a>            ( htpy-eq X A f g (s h))
 </span><span id="__span-46-61"><a id="__codelineno-46-61" name="__codelineno-46-61" href="#__codelineno-46-61"></a>            h
@@ -2608,7 +2608,7 @@ dependent function types.</p>
 </span><span id="__span-55-81"><a id="__codelineno-55-81" name="__codelineno-55-81" href="#__codelineno-55-81"></a>  := is-equiv-equiv-is-equiv&#39; A&#39; A α B&#39; B β S is-equiv-s&#39; is-equiv-s
 </span></code></pre></div>
 <h2 id="univalence">Univalence<a class="headerlink" href="#univalence" title="Permanent link">&para;</a></h2>
-<p>GWB24, axiom 4
+<p>GWB24, axiom 4</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-56-1"><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:UA" id="define:UA" style="visibility: visible; position: relative; color: inherit">UA</a></span>
 </span><span id="__span-56-2"><a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a>  : <span class="kt">U</span>
 </span><span id="__span-56-3"><a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a>  := <span class="p">(</span>A <span class="p">:</span> <span class="kt">U</span>) → <span class="p">(</span>B <span class="p">:</span> <span class="kt">U</span>) → Equiv (Equiv A B) (A = B)
@@ -2628,11 +2628,11 @@ dependent function types.</p>
 </span><span id="__span-56-17"><a id="__codelineno-56-17" name="__codelineno-56-17" href="#__codelineno-56-17"></a>  <span class="p">( </span>X Y <span class="p">:</span> <span class="kt">U</span>) <span class="p">(</span>e <span class="p">:</span> Equiv X Y) <span class="p">(</span>x <span class="p">:</span> X)
 </span><span id="__span-56-18"><a id="__codelineno-56-18" name="__codelineno-56-18" href="#__codelineno-56-18"></a>  : transport <span class="kt">U</span> (<span class="p">\ </span>Z → Z) X Y (<span class="s">first</span> (ua X Y) e) x = <span class="s">first</span> e x
 </span><span id="__span-56-19"><a id="__codelineno-56-19" name="__codelineno-56-19" href="#__codelineno-56-19"></a>  :=
-</span><span id="__span-56-20"><a id="__codelineno-56-20" name="__codelineno-56-20" href="#__codelineno-56-20"></a>    ap ( Equiv X Y) Y
+</span><span id="__span-56-20"><a id="__codelineno-56-20" name="__codelineno-56-20" href="#__codelineno-56-20"></a>    ap (Equiv X Y) Y
 </span><span id="__span-56-21"><a id="__codelineno-56-21" name="__codelineno-56-21" href="#__codelineno-56-21"></a>      ( idtoeqv X Y (<span class="s">first</span> (ua X Y) e)) e
 </span><span id="__span-56-22"><a id="__codelineno-56-22" name="__codelineno-56-22" href="#__codelineno-56-22"></a>      ( <span class="p">\ </span>ee → <span class="s">first</span> ee x)
 </span><span id="__span-56-23"><a id="__codelineno-56-23" name="__codelineno-56-23" href="#__codelineno-56-23"></a>      ( inv-equiv-cancel&#39; (X = Y) (Equiv X Y) (idtoeqv X Y , univalence X Y) e)
-</span></code></pre></div></p>
+</span></code></pre></div>
 
 
 

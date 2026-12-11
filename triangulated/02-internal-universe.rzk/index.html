@@ -1172,24 +1172,26 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kr">#assume</span><span class="p"> </span>funext : FunExt
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kr">#assume</span><span class="p"> </span>weakfunext : WeakFunExt
 </span></code></pre></div>
-<p>We formalize the internal universe construction following
-Licata, Orton, Pitts, and Spitters' "Internal Universes in Models of Homotopy
-Type Theory" (arXiv:1801.07664).</p>
+<p>We formalize the internal universe construction following Licata, Orton, Pitts,
+and Spitters' "Internal Universes in Models of Homotopy Type Theory"
+(arXiv:1801.07664).</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
 <ul>
 <li><code>hott/01-paths.rzk.md</code> — <code>ap</code>, <code>rev</code>, <code>concat</code>, <code>transport</code>.</li>
-<li><code>hott/03-equivalences.rzk.md</code> — <code>Equiv</code>, <code>is-equiv</code>, <code>UA</code>, <code>ua</code>, <code>transport-ua</code>.</li>
+<li><code>hott/03-equivalences.rzk.md</code> — <code>Equiv</code>, <code>is-equiv</code>, <code>UA</code>, <code>ua</code>,
+  <code>transport-ua</code>.</li>
 <li><code>hott/05-half-adjoint-equivalences.rzk.md</code> — <code>is-emb-is-equiv</code>.</li>
 <li><code>hott/06-sigma.rzk.md</code> — <code>eq-pair</code>.</li>
 <li><code>hott/08-fibers.rzk.md</code> — <code>fib</code>.</li>
-<li><code>hott/10-propositions.rzk.md</code> — <code>Prop</code>, <code>Unit-Prop</code>, <code>univ-family-Prop</code>, <code>ufp-first-eq-const-Unit</code>.</li>
-<li><code>hott/04-modalities.rzk.md</code> — Modality operations, <code>Prop-b</code>, <code>univ-family-Prop-b</code>.</li>
+<li><code>hott/10-propositions.rzk.md</code> — <code>Prop</code>, <code>Unit-Prop</code>, <code>univ-family-Prop</code>,
+  <code>ufp-first-eq-const-Unit</code>.</li>
+<li><code>hott/04-modalities.rzk.md</code> — Modality operations, <code>Prop-b</code>,
+  <code>univ-family-Prop-b</code>.</li>
 <li><code>triangulated/01-tiny.rzk.md</code> — Right adjoint, transpose adjunction.</li>
 </ul>
 <h2 id="amazing-predicate">Amazing predicate<a class="headerlink" href="#amazing-predicate" title="Permanent link">&para;</a></h2>
-<p>Given a propositional predicate <code>pred : (II → U) → Prop</code> on arrow types,
-the amazing predicate lifts it to a predicate on types
-via the right adjoint <code>rar</code>.</p>
+<p>Given a propositional predicate <code>pred : (II → U) → Prop</code> on arrow types, the
+amazing predicate lifts it to a predicate on types via the right adjoint <code>rar</code>.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:univ-family-proj-1_i" id="define:univ-family-proj-1_i" style="visibility: visible; position: relative; color: inherit">univ-family-proj-1_i</a></span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  : b-extract <span class="kt">U</span> (rar univ-family-Prop-b) → b-extract <span class="kt">U</span> (rar Prop-b)
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  :=
@@ -1352,21 +1354,20 @@ via the right adjoint <code>rar</code>.</p>
 </span><span id="__span-1-160"><a id="__codelineno-1-160" name="__codelineno-1-160" href="#__codelineno-1-160"></a>      ( ufp-const-Unit-eq-A-const-Unit pred A h f a)
 </span></code></pre></div>
 <h2 id="transposition">Transposition<a class="headerlink" href="#transposition" title="Permanent link">&para;</a></h2>
-<p><code>amazing-transpose</code> converts a <code>amazing-predicate</code> into an
-arrow predicate.</p>
+<p><code>amazing-transpose</code> converts a <code>amazing-predicate</code> into an arrow predicate.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:transpose-pred-precomp" id="define:transpose-pred-precomp" style="visibility: visible; position: relative; color: inherit">transpose-pred-precomp</a></span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  ( pred :♭ (𝕀 → <span class="kt">U</span>) → Prop)
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  ( A :♭ <span class="kt">U</span>)
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  ( h :♭ A → <span class="kt">U</span>)
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  : transpose-ar Prop A <span class="p">(</span>mod ♭ (\ (a <span class="p">:</span> A) → amazing-tr pred (h a)))
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  =_{<span class="nd">♭</span> ((ar A) → Prop)}
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  (<span class="k">let mod</span> <span class="nd">♭</span> sec := untranspose-ar Prop <span class="kt">U</span> (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> pred) <span class="k">in</span> transpose-ar Prop A <span class="p">(</span>mod ♭ (\ (x <span class="p">:</span> A) → sec (h x))))
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  ( <span class="k">let mod</span> <span class="nd">♭</span> sec := untranspose-ar Prop <span class="kt">U</span> (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> pred) <span class="k">in</span> transpose-ar Prop A <span class="p">(</span>mod ♭ (\ (x <span class="p">:</span> A) → sec (h x))))
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  := b-b-elim
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>       ( <span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b))
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>       <span class="p">( </span>\ (z <span class="p">:</span> <span class="nd">♭</span> (<span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b)))
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>         → transpose-ar Prop A <span class="p">(</span>mod ♭ (\ (a <span class="p">:</span> A) → amazing-tr pred (h a)))
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>           =_{<span class="nd">♭</span> ((ar A) → Prop)}
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>  (<span class="k">let mod</span> <span class="nd">♭</span> sec := z <span class="k">in</span> transpose-ar Prop A <span class="p">(</span>mod ♭ (\ (x <span class="p">:</span> A) → sec (h x)))))
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>  ( <span class="k">let mod</span> <span class="nd">♭</span> sec := z <span class="k">in</span> transpose-ar Prop A <span class="p">(</span>mod ♭ (\ (x <span class="p">:</span> A) → sec (h x)))))
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>       ( untranspose-ar Prop <span class="kt">U</span> (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> pred))
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>       ( \ (g :♭ <span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b))
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>           <span class="p">( </span>e <span class="p">:</span> <span class="nd">♭</span> (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> g =_{<span class="nd">♭</span> (<span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b))} untranspose-ar Prop <span class="kt">U</span> (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> pred)))
@@ -1494,8 +1495,8 @@ arrow predicate.</p>
 </span><span id="__span-2-138"><a id="__codelineno-2-138" name="__codelineno-2-138" href="#__codelineno-2-138"></a>            f))))
 </span><span id="__span-2-139"><a id="__codelineno-2-139" name="__codelineno-2-139" href="#__codelineno-2-139"></a>      <span class="s">unit</span>)
 </span></code></pre></div>
-<p><code>amazing-untranspose</code> is the converse: given that every arrow satisfies
-<code>pred</code>, each fiber carries an <code>amazing-predicate</code> witness.</p>
+<p><code>amazing-untranspose</code> is the converse: given that every arrow satisfies <code>pred</code>,
+each fiber carries an <code>amazing-predicate</code> witness.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:amazing-untranspose" id="define:amazing-untranspose" style="visibility: visible; position: relative; color: inherit">amazing-untranspose</a></span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  ( pred :♭ (𝕀 → <span class="kt">U</span>) → Prop)
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  ( A :♭ <span class="kt">U</span>)
@@ -1569,15 +1570,15 @@ arrow predicate.</p>
 </span><span id="__span-3-71"><a id="__codelineno-3-71" name="__codelineno-3-71" href="#__codelineno-3-71"></a>                  <span class="p">( </span>\ (z <span class="p">:</span> <span class="nd">♭</span> (<span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b)))
 </span><span id="__span-3-72"><a id="__codelineno-3-72" name="__codelineno-3-72" href="#__codelineno-3-72"></a>                  → b-extract (A → b-extract <span class="kt">U</span> (rar Prop-b)) (<span class="k">let mod</span> <span class="nd">♭</span> sec := z <span class="k">in</span> <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> <span class="p">(</span>\ (x <span class="p">:</span> A) → sec (h x))) a
 </span><span id="__span-3-73"><a id="__codelineno-3-73" name="__codelineno-3-73" href="#__codelineno-3-73"></a>                    =_{ b-extract <span class="kt">U</span> (rar Prop-b)}
-</span><span id="__span-3-74"><a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a>  (b-extract (<span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b)) z) (h a))
+</span><span id="__span-3-74"><a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a>  ( b-extract (<span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b)) z) (h a))
 </span><span id="__span-3-75"><a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a>                  ( untranspose-ar Prop <span class="kt">U</span> (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> pred))
 </span><span id="__span-3-76"><a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a>                  ( \ (sec0 :♭ <span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b)) → \ <span class="p">(</span>e <span class="p">:</span> <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> sec0 =_{<span class="nd">♭</span> (<span class="kt">U</span> → b-extract <span class="kt">U</span> (rar Prop-b))} untranspose-ar Prop <span class="kt">U</span> (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> pred)) → <span class="s">refl</span>))))
 </span><span id="__span-3-77"><a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a>    <span class="k">in</span>
 </span><span id="__span-3-78"><a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a>    <span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> (<span class="p">\ </span>a → (b-extract (A → b-extract <span class="kt">U</span> (rar univ-family-Prop-b)) (untranspose-ar univ-family-Prop A (<span class="nf"><a href="#define:mod" id="define:mod" style="visibility: visible; position: relative; color: inherit">mod</a></span> <span class="nd">♭</span> t)) a , eq-beta a))
 </span></code></pre></div>
 <h2 id="transposition-equivalence">Transposition equivalence<a class="headerlink" href="#transposition-equivalence" title="Permanent link">&para;</a></h2>
-<p>The transpose and untranspose form an equivalence, using
-that <code>amazing-predicate</code> is a proposition.</p>
+<p>The transpose and untranspose form an equivalence, using that
+<code>amazing-predicate</code> is a proposition.</p>
 <div class="language-rzk highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:is-prop-amazing-predicate" id="define:is-prop-amazing-predicate" style="visibility: visible; position: relative; color: inherit">is-prop-amazing-predicate</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>funext<span class="p">)</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  ( pred :♭ (𝕀 → <span class="kt">U</span>) → Prop)
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  <span class="p">( </span>X <span class="p">:</span> <span class="kt">U</span>)

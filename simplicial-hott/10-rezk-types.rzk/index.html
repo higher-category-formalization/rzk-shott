@@ -1401,7 +1401,7 @@ extensionality and weak function extensionality:</p>
   instance function extensionality.</li>
 <li><code>hott/11-trivial-fibrations.rzk.md</code> — We use
   <code class="language-rzk highlight">is-equiv-projection-contractible-fibers</code> in the "Discrete types are
-Rezk" section.</li>
+  Rezk" section.</li>
 <li><code>02-simplicial-type-theory.rzk.md</code> — We rely on definitions of simplices and
   their subshapes.</li>
 <li><code>03-extension-types.rzk.md</code> — We use extension extensionality.</li>
@@ -2422,7 +2422,7 @@ map from <code class="language-rzk highlight">x = y</code> to <code class="langu
 </span><span id="__span-13-55"><a id="__codelineno-13-55" name="__codelineno-13-55" href="#__codelineno-13-55"></a>  <span class="p">( </span>is-segal-II-A <span class="p">:</span> is-segal-II A)
 </span><span id="__span-13-56"><a id="__codelineno-13-56" name="__codelineno-13-56" href="#__codelineno-13-56"></a>  <span class="p">( </span>x y <span class="p">:</span> A)
 </span><span id="__span-13-57"><a id="__codelineno-13-57" name="__codelineno-13-57" href="#__codelineno-13-57"></a>  : <span class="kt">U</span>
-</span><span id="__span-13-58"><a id="__codelineno-13-58" name="__codelineno-13-58" href="#__codelineno-13-58"></a>  := <span class="kt">Σ</span> <span class="p">( </span>f <span class="p">:</span> hom-II A x y) , is-iso-arrow-II A is-segal-II-A x y f
+</span><span id="__span-13-58"><a id="__codelineno-13-58" name="__codelineno-13-58" href="#__codelineno-13-58"></a>  := <span class="kt">Σ</span> <span class="p">(</span>f <span class="p">:</span> hom-II A x y) , is-iso-arrow-II A is-segal-II-A x y f
 </span><span id="__span-13-59"><a id="__codelineno-13-59" name="__codelineno-13-59" href="#__codelineno-13-59"></a>
 </span><span id="__span-13-60"><a id="__codelineno-13-60" name="__codelineno-13-60" href="#__codelineno-13-60"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:comp-id-id-is-segal-II" id="define:comp-id-id-is-segal-II" style="visibility: visible; position: relative; color: inherit">comp-id-id-is-segal-II</a></span>
 </span><span id="__span-13-61"><a id="__codelineno-13-61" name="__codelineno-13-61" href="#__codelineno-13-61"></a>  <span class="p">( </span>A <span class="p">:</span> <span class="kt">U</span>)
@@ -2430,7 +2430,7 @@ map from <code class="language-rzk highlight">x = y</code> to <code class="langu
 </span><span id="__span-13-63"><a id="__codelineno-13-63" name="__codelineno-13-63" href="#__codelineno-13-63"></a>  <span class="p">( </span>x <span class="p">:</span> A)
 </span><span id="__span-13-64"><a id="__codelineno-13-64" name="__codelineno-13-64" href="#__codelineno-13-64"></a>  : comp-is-segal-II A is-segal-II-A x x x (id-hom-II A x) (id-hom-II A x) = id-hom-II A x
 </span><span id="__span-13-65"><a id="__codelineno-13-65" name="__codelineno-13-65" href="#__codelineno-13-65"></a>  :=
-</span><span id="__span-13-66"><a id="__codelineno-13-66" name="__codelineno-13-66" href="#__codelineno-13-66"></a>    ap <span class="p">( </span>Σ ( h <span class="p">:</span> hom-II A x x) , hom2-II A x x x (id-hom-II A x) (id-hom-II A x) h)
+</span><span id="__span-13-66"><a id="__codelineno-13-66" name="__codelineno-13-66" href="#__codelineno-13-66"></a>    ap <span class="p">(</span>Σ (h <span class="p">:</span> hom-II A x x) , hom2-II A x x x (id-hom-II A x) (id-hom-II A x) h)
 </span><span id="__span-13-67"><a id="__codelineno-13-67" name="__codelineno-13-67" href="#__codelineno-13-67"></a>       ( hom-II A x x)
 </span><span id="__span-13-68"><a id="__codelineno-13-68" name="__codelineno-13-68" href="#__codelineno-13-68"></a>       ( <span class="s">first</span> (is-segal-II-A x x x (id-hom-II A x) (id-hom-II A x)))
 </span><span id="__span-13-69"><a id="__codelineno-13-69" name="__codelineno-13-69" href="#__codelineno-13-69"></a>       ( id-hom-II A x , <span class="p">\ </span>_ → x)
@@ -2875,7 +2875,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>      arr-inv-map-representable-equiv
 </span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a>      arr-map-representable-equiv
 </span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a>  =_{ hom A a a}
-</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>    comp-is-segal A is-segal-A a a a
+</span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a>  comp-is-segal A is-segal-A a a a
 </span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a>      ( comp-is-segal A is-segal-A a a&#39; a
 </span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a>          arr-inv-map-representable-equiv
 </span><span id="__span-26-9"><a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a>          arr-map-representable-equiv)
@@ -2904,7 +2904,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-26-32"><a id="__codelineno-26-32" name="__codelineno-26-32" href="#__codelineno-26-32"></a>         arr-map-representable-equiv)
 </span><span id="__span-26-33"><a id="__codelineno-26-33" name="__codelineno-26-33" href="#__codelineno-26-33"></a>      ( id-hom A a)
 </span><span id="__span-26-34"><a id="__codelineno-26-34" name="__codelineno-26-34" href="#__codelineno-26-34"></a>  =_{ hom A a a}
-</span><span id="__span-26-35"><a id="__codelineno-26-35" name="__codelineno-26-35" href="#__codelineno-26-35"></a>    comp-is-segal A is-segal-A a a&#39; a
+</span><span id="__span-26-35"><a id="__codelineno-26-35" name="__codelineno-26-35" href="#__codelineno-26-35"></a>  comp-is-segal A is-segal-A a a&#39; a
 </span><span id="__span-26-36"><a id="__codelineno-26-36" name="__codelineno-26-36" href="#__codelineno-26-36"></a>      ( arr-inv-map-representable-equiv)
 </span><span id="__span-26-37"><a id="__codelineno-26-37" name="__codelineno-26-37" href="#__codelineno-26-37"></a>      ( comp-is-segal A is-segal-A a&#39; a a
 </span><span id="__span-26-38"><a id="__codelineno-26-38" name="__codelineno-26-38" href="#__codelineno-26-38"></a>        ( arr-map-representable-equiv)
@@ -2923,7 +2923,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-26-51"><a id="__codelineno-26-51" name="__codelineno-26-51" href="#__codelineno-26-51"></a>        ( arr-map-representable-equiv)
 </span><span id="__span-26-52"><a id="__codelineno-26-52" name="__codelineno-26-52" href="#__codelineno-26-52"></a>        ( id-hom A a))
 </span><span id="__span-26-53"><a id="__codelineno-26-53" name="__codelineno-26-53" href="#__codelineno-26-53"></a>  =_{ hom A a a}
-</span><span id="__span-26-54"><a id="__codelineno-26-54" name="__codelineno-26-54" href="#__codelineno-26-54"></a>    inv-map-representable-equiv a
+</span><span id="__span-26-54"><a id="__codelineno-26-54" name="__codelineno-26-54" href="#__codelineno-26-54"></a>  inv-map-representable-equiv a
 </span><span id="__span-26-55"><a id="__codelineno-26-55" name="__codelineno-26-55" href="#__codelineno-26-55"></a>    ( comp-is-segal A is-segal-A a&#39; a a
 </span><span id="__span-26-56"><a id="__codelineno-26-56" name="__codelineno-26-56" href="#__codelineno-26-56"></a>      ( arr-map-representable-equiv)
 </span><span id="__span-26-57"><a id="__codelineno-26-57" name="__codelineno-26-57" href="#__codelineno-26-57"></a>      ( id-hom A a))
@@ -2948,7 +2948,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-26-76"><a id="__codelineno-26-76" name="__codelineno-26-76" href="#__codelineno-26-76"></a>      ( arr-map-representable-equiv)
 </span><span id="__span-26-77"><a id="__codelineno-26-77" name="__codelineno-26-77" href="#__codelineno-26-77"></a>      ( id-hom A a))
 </span><span id="__span-26-78"><a id="__codelineno-26-78" name="__codelineno-26-78" href="#__codelineno-26-78"></a>  =_{ hom A a a}
-</span><span id="__span-26-79"><a id="__codelineno-26-79" name="__codelineno-26-79" href="#__codelineno-26-79"></a>    inv-map-representable-equiv a (map-representable-equiv a (id-hom A a))
+</span><span id="__span-26-79"><a id="__codelineno-26-79" name="__codelineno-26-79" href="#__codelineno-26-79"></a>  inv-map-representable-equiv a (map-representable-equiv a (id-hom A a))
 </span><span id="__span-26-80"><a id="__codelineno-26-80" name="__codelineno-26-80" href="#__codelineno-26-80"></a>  :=
 </span><span id="__span-26-81"><a id="__codelineno-26-81" name="__codelineno-26-81" href="#__codelineno-26-81"></a>  ap
 </span><span id="__span-26-82"><a id="__codelineno-26-82" name="__codelineno-26-82" href="#__codelineno-26-82"></a>  ( hom A a&#39; a)
@@ -2971,7 +2971,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-26-99"><a id="__codelineno-26-99" name="__codelineno-26-99" href="#__codelineno-26-99"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:compute-htpy-inv-map-fib-equiv-map-fib-equiv-id" id="define:compute-htpy-inv-map-fib-equiv-map-fib-equiv-id" style="visibility: visible; position: relative; color: inherit">compute-htpy-inv-map-fib-equiv-map-fib-equiv-id</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>ψ a&#39;<span class="p">)</span>
 </span><span id="__span-26-100"><a id="__codelineno-26-100" name="__codelineno-26-100" href="#__codelineno-26-100"></a>  : inv-map-representable-equiv a (map-representable-equiv a (id-hom A a))
 </span><span id="__span-26-101"><a id="__codelineno-26-101" name="__codelineno-26-101" href="#__codelineno-26-101"></a>  =_{ hom A a a}
-</span><span id="__span-26-102"><a id="__codelineno-26-102" name="__codelineno-26-102" href="#__codelineno-26-102"></a>    id-hom A a
+</span><span id="__span-26-102"><a id="__codelineno-26-102" name="__codelineno-26-102" href="#__codelineno-26-102"></a>  id-hom A a
 </span><span id="__span-26-103"><a id="__codelineno-26-103" name="__codelineno-26-103" href="#__codelineno-26-103"></a>  := htpy-inv-map-fib-equiv-map-fib-equiv-id a (id-hom A a)
 </span></code></pre></div>
 <p>Concatenate all the paths above.</p>
@@ -2981,7 +2981,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a>      arr-inv-map-representable-equiv
 </span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>      arr-map-representable-equiv
 </span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>  =_{ hom A a a}
-</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>    id-hom A a
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a>  id-hom A a
 </span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>  :=
 </span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a>  quintuple-concat
 </span><span id="__span-27-10"><a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a>  ( hom A a a)
@@ -3036,7 +3036,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-30-4"><a id="__codelineno-30-4" name="__codelineno-30-4" href="#__codelineno-30-4"></a>      arr-map-representable-equiv
 </span><span id="__span-30-5"><a id="__codelineno-30-5" name="__codelineno-30-5" href="#__codelineno-30-5"></a>      arr-inv-map-representable-equiv
 </span><span id="__span-30-6"><a id="__codelineno-30-6" name="__codelineno-30-6" href="#__codelineno-30-6"></a>  =_{ hom A a&#39; a&#39;}
-</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>    map-representable-equiv a&#39; arr-inv-map-representable-equiv
+</span><span id="__span-30-7"><a id="__codelineno-30-7" name="__codelineno-30-7" href="#__codelineno-30-7"></a>  map-representable-equiv a&#39; arr-inv-map-representable-equiv
 </span><span id="__span-30-8"><a id="__codelineno-30-8" name="__codelineno-30-8" href="#__codelineno-30-8"></a>  :=
 </span><span id="__span-30-9"><a id="__codelineno-30-9" name="__codelineno-30-9" href="#__codelineno-30-9"></a>  rev
 </span><span id="__span-30-10"><a id="__codelineno-30-10" name="__codelineno-30-10" href="#__codelineno-30-10"></a>  ( hom A a&#39; a&#39;)
@@ -3053,7 +3053,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-30-21"><a id="__codelineno-30-21" name="__codelineno-30-21" href="#__codelineno-30-21"></a><span class="p">  </span><span class="k">uses</span><span class="p"> (</span>A is-segal-A a a&#39; ψ<span class="p">)</span>
 </span><span id="__span-30-22"><a id="__codelineno-30-22" name="__codelineno-30-22" href="#__codelineno-30-22"></a>  : map-representable-equiv a&#39; arr-inv-map-representable-equiv
 </span><span id="__span-30-23"><a id="__codelineno-30-23" name="__codelineno-30-23" href="#__codelineno-30-23"></a>  =_{ hom A a&#39; a&#39;}
-</span><span id="__span-30-24"><a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a>    map-representable-equiv a&#39;
+</span><span id="__span-30-24"><a id="__codelineno-30-24" name="__codelineno-30-24" href="#__codelineno-30-24"></a>  map-representable-equiv a&#39;
 </span><span id="__span-30-25"><a id="__codelineno-30-25" name="__codelineno-30-25" href="#__codelineno-30-25"></a>    ( comp-is-segal A is-segal-A a a&#39; a&#39;
 </span><span id="__span-30-26"><a id="__codelineno-30-26" name="__codelineno-30-26" href="#__codelineno-30-26"></a>      ( arr-inv-map-representable-equiv)
 </span><span id="__span-30-27"><a id="__codelineno-30-27" name="__codelineno-30-27" href="#__codelineno-30-27"></a>      ( id-hom A a&#39;))
@@ -3080,7 +3080,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-30-48"><a id="__codelineno-30-48" name="__codelineno-30-48" href="#__codelineno-30-48"></a>      ( arr-inv-map-representable-equiv)
 </span><span id="__span-30-49"><a id="__codelineno-30-49" name="__codelineno-30-49" href="#__codelineno-30-49"></a>      ( id-hom A a&#39;))
 </span><span id="__span-30-50"><a id="__codelineno-30-50" name="__codelineno-30-50" href="#__codelineno-30-50"></a>  =_{ hom A a&#39; a&#39;}
-</span><span id="__span-30-51"><a id="__codelineno-30-51" name="__codelineno-30-51" href="#__codelineno-30-51"></a>    map-representable-equiv a&#39; (inv-map-representable-equiv a&#39; (id-hom A a&#39;))
+</span><span id="__span-30-51"><a id="__codelineno-30-51" name="__codelineno-30-51" href="#__codelineno-30-51"></a>  map-representable-equiv a&#39; (inv-map-representable-equiv a&#39; (id-hom A a&#39;))
 </span><span id="__span-30-52"><a id="__codelineno-30-52" name="__codelineno-30-52" href="#__codelineno-30-52"></a>  :=
 </span><span id="__span-30-53"><a id="__codelineno-30-53" name="__codelineno-30-53" href="#__codelineno-30-53"></a>  ap
 </span><span id="__span-30-54"><a id="__codelineno-30-54" name="__codelineno-30-54" href="#__codelineno-30-54"></a>  ( hom A a a&#39;)
@@ -3104,7 +3104,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-30-72"><a id="__codelineno-30-72" name="__codelineno-30-72" href="#__codelineno-30-72"></a><span class="kr">#def</span><span class="p"> </span><span class="nf"><a href="#define:compute-htpy-comp-map-fib-equiv-inv-map-fib-equiv" id="define:compute-htpy-comp-map-fib-equiv-inv-map-fib-equiv" style="visibility: visible; position: relative; color: inherit">compute-htpy-comp-map-fib-equiv-inv-map-fib-equiv</a></span><span class="p"> </span><span class="k">uses</span><span class="p"> (</span>A a a&#39; ψ<span class="p">)</span>
 </span><span id="__span-30-73"><a id="__codelineno-30-73" name="__codelineno-30-73" href="#__codelineno-30-73"></a>  : map-representable-equiv a&#39; (inv-map-representable-equiv a&#39; (id-hom A a&#39;))
 </span><span id="__span-30-74"><a id="__codelineno-30-74" name="__codelineno-30-74" href="#__codelineno-30-74"></a>  =_{ hom A a&#39; a&#39;}
-</span><span id="__span-30-75"><a id="__codelineno-30-75" name="__codelineno-30-75" href="#__codelineno-30-75"></a>    id-hom A a&#39;
+</span><span id="__span-30-75"><a id="__codelineno-30-75" name="__codelineno-30-75" href="#__codelineno-30-75"></a>  id-hom A a&#39;
 </span><span id="__span-30-76"><a id="__codelineno-30-76" name="__codelineno-30-76" href="#__codelineno-30-76"></a>  := htpy-comp-map-fib-equiv-inv-map-fib-equiv a&#39; (id-hom A a&#39;)
 </span></code></pre></div>
 <p>Concatenate all the paths above.</p>
@@ -3114,7 +3114,7 @@ equivalence with no extra data, and then define some helpers.</p>
 </span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>      arr-map-representable-equiv
 </span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a>      arr-inv-map-representable-equiv
 </span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a>  =_{ hom A a&#39; a&#39;}
-</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>    id-hom A a&#39;
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a>  id-hom A a&#39;
 </span><span id="__span-31-8"><a id="__codelineno-31-8" name="__codelineno-31-8" href="#__codelineno-31-8"></a>  :=
 </span><span id="__span-31-9"><a id="__codelineno-31-9" name="__codelineno-31-9" href="#__codelineno-31-9"></a>  quadruple-concat
 </span><span id="__span-31-10"><a id="__codelineno-31-10" name="__codelineno-31-10" href="#__codelineno-31-10"></a>  ( hom A a&#39; a&#39;)
