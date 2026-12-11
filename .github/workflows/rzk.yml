@@ -1,63 +1,26 @@
-name: Typecheck with Rzk (modal-let-rework branch)
+name: Typecheck with Rzk
 
-# Controls when the workflow will run
 on:
-  # Triggers the workflow on push events
   push:
-    branches:
-      - main
-      - diruniv
-  # and pull request events
+    branches: [main, diruniv]
   pull_request:
-    branches:
-      - main
-      - diruniv
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [main, diruniv]
   workflow_dispatch:
 
-env:
-  # rzk source: PR rzk-lang/rzk#334
-  RZK_REPO: rzk-lang/rzk
-  RZK_REF: lishy2-modal-let-rework
+permissions:
+  contents: read
 
 jobs:
   check:
     runs-on: ubuntu-latest
     name: Check formalisations
     steps:
-      - name: Checkout formalisations
-        uses: actions/checkout@v4
-
-      - name: Checkout rzk (${{ env.RZK_REF }})
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
-          repository: ${{ env.RZK_REPO }}
-          ref: ${{ env.RZK_REF }}
-          path: rzk-src
+          persist-credentials: false
 
-      - name: Set up Haskell/Stack
-        uses: haskell-actions/setup@v2
+      # Modal pattern matching (match ♭) needs rzk-lang/rzk#358.
+      - name: Typecheck all files in rzk.yaml
+        uses: rzk-lang/rzk-action@80e4b6bf43b5a8947347266956f8196cc314af2e # v1.2.0
         with:
-          enable-stack: true
-          stack-version: latest
-
-      - name: Cache Stack
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.stack
-            rzk-src/.stack-work
-          key: ${{ runner.os }}-stack-${{ hashFiles('rzk-src/stack.yaml.lock', 'rzk-src/stack.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-stack-
-
-      - name: Build and install rzk
-        working-directory: rzk-src
-        run: stack install rzk:exe:rzk --local-bin-path "$HOME/.local/bin"
-
-      - name: Typecheck Rzk files
-        run: |
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          "$HOME/.local/bin/rzk" version
-          "$HOME/.local/bin/rzk" typecheck --allow-holes
+          rzk-version: v0.11.4

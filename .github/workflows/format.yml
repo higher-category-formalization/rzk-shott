@@ -2,28 +2,27 @@ name: File formatting
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   format:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v5
-
-      - name: Prettier
-        uses: creyD/prettier_action@v4.3
+      - uses: actions/checkout@v5
         with:
-          dry: true
-          prettier_options: --write **/*.{md,json,yaml,yml}
+          persist-credentials: false
 
-      - name: Rzk formatter
-        uses: rzk-lang/rzk-action@v1.2.0
+      - name: Check Markdown, JSON and YAML
+        run: npx --yes prettier@3.9.8 --check '**/*.{md,json,yaml,yml}'
+
+      - name: Check Rzk formatting
+        uses: rzk-lang/rzk-action@80e4b6bf43b5a8947347266956f8196cc314af2e # v1.2.0
         with:
-          rzk-version: v0.7.2
+          rzk-version: v0.11.4
           typecheck: false
           check-formatting: true

@@ -20,7 +20,7 @@ extensionality and weak function extensionality:
   instance function extensionality.
 - `hott/11-trivial-fibrations.rzk.md` — We use
   `#!rzk is-equiv-projection-contractible-fibers` in the "Discrete types are
-Rezk" section.
+  Rezk" section.
 - `02-simplicial-type-theory.rzk.md` — We rely on definitions of simplices and
   their subshapes.
 - `03-extension-types.rzk.md` — We use extension extensionality.
@@ -1075,7 +1075,7 @@ map from `#!rzk x = y` to `#!rzk Iso A is-segal-A x y` is an equivalence.
   ( is-segal-II-A : is-segal-II A)
   ( x y : A)
   : U
-  := Σ ( f : hom-II A x y) , is-iso-arrow-II A is-segal-II-A x y f
+  := Σ (f : hom-II A x y) , is-iso-arrow-II A is-segal-II-A x y f
 
 #def comp-id-id-is-segal-II
   ( A : U)
@@ -1083,7 +1083,7 @@ map from `#!rzk x = y` to `#!rzk Iso A is-segal-A x y` is an equivalence.
   ( x : A)
   : comp-is-segal-II A is-segal-II-A x x x (id-hom-II A x) (id-hom-II A x) = id-hom-II A x
   :=
-    ap ( Σ ( h : hom-II A x x) , hom2-II A x x x (id-hom-II A x) (id-hom-II A x) h)
+    ap (Σ (h : hom-II A x x) , hom2-II A x x x (id-hom-II A x) (id-hom-II A x) h)
        ( hom-II A x x)
        ( first (is-segal-II-A x x x (id-hom-II A x) (id-hom-II A x)))
        ( id-hom-II A x , \ _ → x)
@@ -1571,7 +1571,7 @@ We compute the required paths for the section of
       arr-inv-map-representable-equiv
       arr-map-representable-equiv
   =_{ hom A a a}
-    comp-is-segal A is-segal-A a a a
+  comp-is-segal A is-segal-A a a a
       ( comp-is-segal A is-segal-A a a' a
           arr-inv-map-representable-equiv
           arr-map-representable-equiv)
@@ -1600,7 +1600,7 @@ We compute the required paths for the section of
          arr-map-representable-equiv)
       ( id-hom A a)
   =_{ hom A a a}
-    comp-is-segal A is-segal-A a a' a
+  comp-is-segal A is-segal-A a a' a
       ( arr-inv-map-representable-equiv)
       ( comp-is-segal A is-segal-A a' a a
         ( arr-map-representable-equiv)
@@ -1619,7 +1619,7 @@ We compute the required paths for the section of
         ( arr-map-representable-equiv)
         ( id-hom A a))
   =_{ hom A a a}
-    inv-map-representable-equiv a
+  inv-map-representable-equiv a
     ( comp-is-segal A is-segal-A a' a a
       ( arr-map-representable-equiv)
       ( id-hom A a))
@@ -1644,7 +1644,7 @@ We compute the required paths for the section of
       ( arr-map-representable-equiv)
       ( id-hom A a))
   =_{ hom A a a}
-    inv-map-representable-equiv a (map-representable-equiv a (id-hom A a))
+  inv-map-representable-equiv a (map-representable-equiv a (id-hom A a))
   :=
   ap
   ( hom A a' a)
@@ -1667,7 +1667,7 @@ We compute the required paths for the section of
 #def compute-htpy-inv-map-fib-equiv-map-fib-equiv-id uses (ψ a')
   : inv-map-representable-equiv a (map-representable-equiv a (id-hom A a))
   =_{ hom A a a}
-    id-hom A a
+  id-hom A a
   := htpy-inv-map-fib-equiv-map-fib-equiv-id a (id-hom A a)
 ```
 
@@ -1680,7 +1680,7 @@ Concatenate all the paths above.
       arr-inv-map-representable-equiv
       arr-map-representable-equiv
   =_{ hom A a a}
-    id-hom A a
+  id-hom A a
   :=
   quintuple-concat
   ( hom A a a)
@@ -1744,7 +1744,7 @@ We compute the required paths for the retraction of
       arr-map-representable-equiv
       arr-inv-map-representable-equiv
   =_{ hom A a' a'}
-    map-representable-equiv a' arr-inv-map-representable-equiv
+  map-representable-equiv a' arr-inv-map-representable-equiv
   :=
   rev
   ( hom A a' a')
@@ -1761,7 +1761,7 @@ We compute the required paths for the retraction of
   uses (A is-segal-A a a' ψ)
   : map-representable-equiv a' arr-inv-map-representable-equiv
   =_{ hom A a' a'}
-    map-representable-equiv a'
+  map-representable-equiv a'
     ( comp-is-segal A is-segal-A a a' a'
       ( arr-inv-map-representable-equiv)
       ( id-hom A a'))
@@ -1788,7 +1788,7 @@ We compute the required paths for the retraction of
       ( arr-inv-map-representable-equiv)
       ( id-hom A a'))
   =_{ hom A a' a'}
-    map-representable-equiv a' (inv-map-representable-equiv a' (id-hom A a'))
+  map-representable-equiv a' (inv-map-representable-equiv a' (id-hom A a'))
   :=
   ap
   ( hom A a a')
@@ -1812,7 +1812,7 @@ We compute the required paths for the retraction of
 #def compute-htpy-comp-map-fib-equiv-inv-map-fib-equiv uses (A a a' ψ)
   : map-representable-equiv a' (inv-map-representable-equiv a' (id-hom A a'))
   =_{ hom A a' a'}
-    id-hom A a'
+  id-hom A a'
   := htpy-comp-map-fib-equiv-inv-map-fib-equiv a' (id-hom A a')
 ```
 
@@ -1825,7 +1825,7 @@ Concatenate all the paths above.
       arr-map-representable-equiv
       arr-inv-map-representable-equiv
   =_{ hom A a' a'}
-    id-hom A a'
+  id-hom A a'
   :=
   quadruple-concat
   ( hom A a' a')

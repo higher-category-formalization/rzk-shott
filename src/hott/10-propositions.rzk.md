@@ -173,7 +173,7 @@ product `is-equiv A B f`.
   : is-equiv (C → A) (C → B) (\ h c → f (h c))
   :=
     is-equiv-function-is-equiv-family funext C (\ _ → A) (\ _ → B) (\ _ → f)
-      (\ _ → is-equiv-f)
+      ( \ _ → is-equiv-f)
 
 #def is-equiv-precomp-is-equiv uses (funext)
   ( A B C : U)
@@ -182,23 +182,23 @@ product `is-equiv A B f`.
   : is-equiv (B → C) (A → C) (\ h a → h (f a))
   :=
     is-equiv-has-inverse (B → C) (A → C)
-      (\ h a → h (f a))
-      ( (\ k b → k (first (has-inverse-is-equiv A B f is-equiv-f) b))
-      , ( (\ h →
+      ( \ h a → h (f a))
+      ( ( \ k b → k (first (has-inverse-is-equiv A B f is-equiv-f) b))
+      , ( ( \ h →
             eq-htpy funext B (\ _ → C)
-              (\ b → h (f (first (has-inverse-is-equiv A B f is-equiv-f) b)))
+              ( \ b → h (f (first (has-inverse-is-equiv A B f is-equiv-f) b)))
               h
-              (\ b →
+              ( \ b →
                 ap B C
                   ( f (first (has-inverse-is-equiv A B f is-equiv-f) b))
                   b
                   h
                   ( second (second (has-inverse-is-equiv A B f is-equiv-f)) b)))
-        , (\ k →
+        , ( \ k →
             eq-htpy funext A (\ _ → C)
-              (\ a → k (first (has-inverse-is-equiv A B f is-equiv-f) (f a)))
+              ( \ a → k (first (has-inverse-is-equiv A B f is-equiv-f) (f a)))
               k
-              (\ a →
+              ( \ a →
                 ap A C
                   ( first (has-inverse-is-equiv A B f is-equiv-f) (f a))
                   a
@@ -213,11 +213,11 @@ product `is-equiv A B f`.
       ( fib (B → A) (B → B) (\ s → comp B A B f s) (identity B))
   :=
     total-equiv-family-of-equiv (B → A)
-      (\ s → homotopy B B (comp B A B f s) (identity B))
-      (\ s → (comp B A B f s) = identity B)
-      (\ s →
+      ( \ s → homotopy B B (comp B A B f s) (identity B))
+      ( \ s → (comp B A B f s) = identity B)
+      ( \ s →
         inv-equiv
-          ( (comp B A B f s) = identity B)
+          ( ( comp B A B f s) = identity B)
           ( homotopy B B (comp B A B f s) (identity B))
           ( equiv-FunExt funext B (\ _ → B) (comp B A B f s) (identity B)))
 
@@ -229,11 +229,11 @@ product `is-equiv A B f`.
       ( fib (B → A) (A → A) (\ r → comp A B A r f) (identity A))
   :=
     total-equiv-family-of-equiv (B → A)
-      (\ r → homotopy A A (comp A B A r f) (identity A))
-      (\ r → (comp A B A r f) = identity A)
-      (\ r →
+      ( \ r → homotopy A A (comp A B A r f) (identity A))
+      ( \ r → (comp A B A r f) = identity A)
+      ( \ r →
         inv-equiv
-          ( (comp A B A r f) = identity A)
+          ( ( comp A B A r f) = identity A)
           ( homotopy A A (comp A B A r f) (identity A))
           ( equiv-FunExt funext A (\ _ → A) (comp A B A r f) (identity A)))
 
@@ -271,7 +271,7 @@ product `is-equiv A B f`.
   : is-prop (is-equiv A B f)
   :=
     is-prop-is-contr-is-inhabited (is-equiv A B f)
-      (\ is-equiv-f →
+      ( \ is-equiv-f →
         is-contr-product
           ( has-retraction A B f)
           ( has-section A B f)
@@ -414,7 +414,7 @@ dependent functions `#!rzk (x : A) → B x` is a proposition.
   ( D : (a : A) → (b : B a) → (c : C a b) → U)
   ( E : (a : A) → (b : B a) → (c : C a b) → (d : D a b c) → U)
   ( fiberwise-prop-E
- : ( a : A) → (b : B a) → (c : C a b) → (d : D a b c) → is-prop (E a b c d))
+    : ( a : A) → (b : B a) → (c : C a b) → (d : D a b c) → is-prop (E a b c d))
   : is-prop ((a : A) → (b : B a) → (c : C a b) → (d : D a b c) → E a b c d)
   :=
   is-prop-fiberwise-prop A
@@ -429,7 +429,7 @@ dependent functions `#!rzk (x : A) → B x` is a proposition.
   ( E : (a : A) → (b : B a) → (c : C a b) → (d : D a b c) → U)
   ( F : (a : A) → (b : B a) → (c : C a b) → (d : D a b c) → (e : E a b c d) → U)
   ( fiberwise-prop-F
- : ( a : A) → (b : B a) → (c : C a b) → (d : D a b c) → (e : E a b c d)
+    : ( a : A) → (b : B a) → (c : C a b) → (d : D a b c) → (e : E a b c d)
       → is-prop (F a b c d e))
   : is-prop
     ( ( a : A) → (b : B a) → (c : C a b) → (d : D a b c) → (e : E a b c d)
@@ -449,10 +449,10 @@ dependent functions `#!rzk (x : A) → B x` is a proposition.
   ( E : (a : A) → (b : B a) → (c : C a b) → (d : D a b c) → U)
   ( F : (a : A) → (b : B a) → (c : C a b) → (d : D a b c) → (e : E a b c d) → U)
   ( G
- : ( a : A) → (b : B a) → (c : C a b) → (d : D a b c) → (e : E a b c d)
+    : ( a : A) → (b : B a) → (c : C a b) → (d : D a b c) → (e : E a b c d)
       → ( f : F a b c d e) → U)
   ( fiberwise-prop-G
- : ( a : A) → (b : B a) → (c : C a b)
+    : ( a : A) → (b : B a) → (c : C a b)
       → ( d : D a b c) → (e : E a b c d) → (f : F a b c d e)
       → is-prop (G a b c d e f))
   : is-prop
@@ -659,11 +659,11 @@ propositions.
   : is-prop (♭ A)
   :=
     is-prop-all-elements-equal (♭ A)
-      (\ x y →
+      ( \ x y →
         b-elim A (\ z → z =_{♭ A} y) x
-          (\ (a :_b A) → \ _ →
+          ( \ (a :♭ A) → \ _ →
             b-elim A (\ z → mod ♭ a =_{♭ A} z) y
-              (\ (b :_b A) → \ _ →
+              ( \ (b :♭ A) → \ _ →
                 let mod ♭ p0 := p in
                 b-path-commute-fwd A a b
                   ( mod ♭ (all-elements-equal-is-prop A p0 a b)))))
@@ -788,8 +788,8 @@ The subtype projection embedding reflects identifications.
 
 ## Flat aliases
 
-These live here rather than in `04-modalities` because they depend on `Prop`
-and `univ-family-Prop`.
+These live here rather than in `04-modalities` because they depend on `Prop` and
+`univ-family-Prop`.
 
 ```rzk
 #def Prop-b
@@ -808,7 +808,7 @@ and `univ-family-Prop`.
   ( A B : U)
   ( f : A → B)
   : U
-  := Σ ( x : A) , (Σ ( y : A) , f x = f y)
+  := Σ (x : A) , (Σ (y : A) , f x = f y)
 
 #def emb-diagonal
   ( A B : U)
@@ -824,8 +824,8 @@ and `univ-family-Prop`.
   : is-contr (Σ (y : A) , f x = f y)
   :=
     is-contr-equiv-is-contr
-      ( Σ (y : A) , x = y)
-      ( Σ (y : A) , f x = f y)
+      ( Σ ( y : A) , x = y)
+      ( Σ ( y : A) , f x = f y)
       ( total-equiv-family-of-equiv A (\ y → x = y) (\ y → f x = f y)
           ( \ y → (ap A B x y f , emb-f x y)))
       ( is-contr-based-paths A x)
@@ -844,7 +844,7 @@ and `univ-family-Prop`.
             ( x , (x , refl)) (x , c)
             ( refl
             , all-elements-equal-is-contr
-                ( Σ (y : A) , f x = f y)
+                ( Σ ( y : A) , f x = f y)
                 ( is-contr-emb-fiber A B f emb-f x)
                 ( x , refl) c))))
 
@@ -866,7 +866,7 @@ and `univ-family-Prop`.
       are-equiv-from-paths-is-contr-total A x
         ( \ z → f x = f z) (\ z → ap A B x z f)
         ( is-contr-equiv-is-contr'
-            ( Σ (y' : A) , f x = f y')
+            ( Σ ( y' : A) , f x = f y')
             ( fib (emb-pullback A B f) A
                 ( projection-total-type A (\ x' → Σ (y' : A) , f x' = f y')) x)
             ( equiv-homotopy-fiber-strict-fiber A (\ x' → Σ (y' : A) , f x' = f y') x)
@@ -894,8 +894,8 @@ and `univ-family-Prop`.
                   ( \ g → (w : W) → f (g w) = h w)
                   ( \ g → (\ (w : W) → f (g w)) = h)
                   ( \ g → inv-equiv
-                      ( (\ (w : W) → f (g w)) = h)
-                      ( (w : W) → f (g w) = h w)
+                      ( ( \ (w : W) → f (g w)) = h)
+                      ( ( w : W) → f (g w) = h w)
                       ( htpy-eq W (\ _ → B) (\ (w : W) → f (g w)) h
                       , funext W (\ _ → B) (\ (w : W) → f (g w)) h))))
           ( is-prop-fiberwise-prop W (\ w → fib A B f (h w))
@@ -907,12 +907,12 @@ and `univ-family-Prop`.
   ( b :♭ B)
   : Equiv
       ( fib (♭ E) (♭ B) (b-map E B h) (mod ♭ b))
-      ( ♭ (fib E B h b))
+      ( ♭ ( fib E B h b))
   :=
     equiv-comp
       ( fib (♭ E) (♭ B) (b-map E B h) (mod ♭ b))
       ( Σ ( x : ♭ E) , (let mod ♭ a0 := x in ♭ (h a0 = b)))
-      ( ♭ (fib E B h b))
+      ( ♭ ( fib E B h b))
       ( total-equiv-family-of-equiv (♭ E)
           ( \ x → b-map E B h x = mod ♭ b)
           ( \ x → let mod ♭ a0 := x in ♭ (h a0 = b))
@@ -920,14 +920,14 @@ and `univ-family-Prop`.
             b-elim E
               ( \ z → Equiv (b-map E B h z = mod ♭ b) (let mod ♭ a0 := z in ♭ (h a0 = b)))
               ( x)
-              ( \ (a :_b E) → \ _ →
+              ( \ (a :♭ E) → \ _ →
                 inv-equiv
-                  ( ♭ (h a = b))
+                  ( ♭ ( h a = b))
                   ( mod ♭ (h a) = mod ♭ b)
                   ( b-path-commute-fwd B (h a) b
                   , b-path-commute-equiv B (h a) b))))
       ( inv-equiv
-          ( ♭ (fib E B h b))
+          ( ♭ ( fib E B h b))
           ( Σ ( x : ♭ E) , (let mod ♭ a0 := x in ♭ (h a0 = b)))
           ( b-sigma-commute-equiv E (\ a → h a = b)))
 
@@ -942,13 +942,13 @@ and `univ-family-Prop`.
         b-elim B
           ( \ z → is-prop (fib (♭ E) (♭ B) (b-map E B h) z))
           ( y)
-          ( \ (b :_b B) → \ _ →
+          ( \ (b :♭ B) → \ _ →
             is-prop-Equiv-is-prop'
-              ( ♭ (fib E B h b))
+              ( ♭ ( fib E B h b))
               ( fib (♭ E) (♭ B) (b-map E B h) (mod ♭ b))
               ( inv-equiv
                   ( fib (♭ E) (♭ B) (b-map E B h) (mod ♭ b))
-                  ( ♭ (fib E B h b))
+                  ( ♭ ( fib E B h b))
                   ( equiv-fib-b-map E B h b))
               ( is-prop-flat (fib E B h b)
                   ( mod ♭ (is-prop-fib-is-emb E B h emb-h b)))))
@@ -976,8 +976,8 @@ and `univ-family-Prop`.
               ( \ k → (w : W) → f (g w) = f (k w))
               ( \ k → (\ (w : W) → f (g w)) = (\ (w : W) → f (k w)))
               ( \ k → inv-equiv
-                  ( (\ (w : W) → f (g w)) = (\ (w : W) → f (k w)))
-                  ( (w : W) → f (g w) = f (k w))
+                  ( ( \ (w : W) → f (g w)) = (\ (w : W) → f (k w)))
+                  ( ( w : W) → f (g w) = f (k w))
                   ( htpy-eq W (\ _ → B) (\ (w : W) → f (g w)) (\ (w : W) → f (k w))
                   , funext W (\ _ → B) (\ (w : W) → f (g w)) (\ (w : W) → f (k w))))))
 
@@ -985,11 +985,11 @@ and `univ-family-Prop`.
   ( A B :♭ U)
   ( f :♭ A → B)
   : Equiv
-      ( ♭ (emb-pullback A B f))
+      ( ♭ ( emb-pullback A B f))
       ( emb-pullback (♭ A) (♭ B) (b-map A B f))
   :=
     equiv-comp
-      ( ♭ (emb-pullback A B f))
+      ( ♭ ( emb-pullback A B f))
       ( Σ ( X : ♭ A) , (let mod ♭ x0 := X in ♭ (Σ (y : A) , f x0 = f y)))
       ( emb-pullback (♭ A) (♭ B) (b-map A B f))
       ( b-sigma-commute-equiv A (\ x → Σ (y : A) , f x = f y))
@@ -1000,13 +1000,13 @@ and `univ-family-Prop`.
             b-elim A
               ( \ Z → Equiv
                   ( let mod ♭ x0 := Z in ♭ (Σ (y : A) , f x0 = f y))
-                  ( Σ (Y : ♭ A) , b-map A B f Z = b-map A B f Y))
+                  ( Σ ( Y : ♭ A) , b-map A B f Z = b-map A B f Y))
               ( X)
-              ( \ (x0 :_b A) → \ _ →
+              ( \ (x0 :♭ A) → \ _ →
                 equiv-comp
-                  ( ♭ (Σ (y : A) , f x0 = f y))
-                  ( Σ (Y : ♭ A) , (let mod ♭ y0 := Y in ♭ (f x0 = f y0)))
-                  ( Σ (Y : ♭ A) , mod ♭ (f x0) = b-map A B f Y)
+                  ( ♭ ( Σ ( y : A) , f x0 = f y))
+                  ( Σ ( Y : ♭ A) , (let mod ♭ y0 := Y in ♭ (f x0 = f y0)))
+                  ( Σ ( Y : ♭ A) , mod ♭ (f x0) = b-map A B f Y)
                   ( b-sigma-commute-equiv A (\ y → f x0 = f y))
                   ( total-equiv-family-of-equiv (♭ A)
                       ( \ Y → let mod ♭ y0 := Y in ♭ (f x0 = f y0))
@@ -1017,7 +1017,7 @@ and `univ-family-Prop`.
                               ( let mod ♭ y0 := Z' in ♭ (f x0 = f y0))
                               ( mod ♭ (f x0) = b-map A B f Z'))
                           ( Y)
-                          ( \ (y0 :_b A) → \ _ →
+                          ( \ (y0 :♭ A) → \ _ →
                             ( b-path-commute-fwd B (f x0) (f y0)
                             , b-path-commute-equiv B (f x0) (f y0))))))))
 
@@ -1036,7 +1036,7 @@ and `univ-family-Prop`.
   :=
     inv-ap-is-emb
       ( f = f)
-      ( (x : X) → f x = f x)
+      ( ( x : X) → f x = f x)
       ( htpy-eq X A f f)
       ( is-emb-is-equiv (f = f) ((x : X) → f x = f x) (htpy-eq X A f f) (funext X A f f))
       ( first (second (funext X A f f)) (\ x → refl))

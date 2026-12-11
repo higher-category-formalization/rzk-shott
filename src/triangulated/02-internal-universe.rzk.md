@@ -9,25 +9,28 @@ This is a literate `rzk` file:
 #assume weakfunext : WeakFunExt
 ```
 
-We formalize the internal universe construction following
-Licata, Orton, Pitts, and Spitters' "Internal Universes in Models of Homotopy
-Type Theory" (arXiv:1801.07664).
+We formalize the internal universe construction following Licata, Orton, Pitts,
+and Spitters' "Internal Universes in Models of Homotopy Type Theory"
+(arXiv:1801.07664).
+
 ## Prerequisites
 
 - `hott/01-paths.rzk.md` — `ap`, `rev`, `concat`, `transport`.
-- `hott/03-equivalences.rzk.md` — `Equiv`, `is-equiv`, `UA`, `ua`, `transport-ua`.
+- `hott/03-equivalences.rzk.md` — `Equiv`, `is-equiv`, `UA`, `ua`,
+  `transport-ua`.
 - `hott/05-half-adjoint-equivalences.rzk.md` — `is-emb-is-equiv`.
 - `hott/06-sigma.rzk.md` — `eq-pair`.
 - `hott/08-fibers.rzk.md` — `fib`.
-- `hott/10-propositions.rzk.md` — `Prop`, `Unit-Prop`, `univ-family-Prop`, `ufp-first-eq-const-Unit`.
-- `hott/04-modalities.rzk.md` — Modality operations, `Prop-b`, `univ-family-Prop-b`.
+- `hott/10-propositions.rzk.md` — `Prop`, `Unit-Prop`, `univ-family-Prop`,
+  `ufp-first-eq-const-Unit`.
+- `hott/04-modalities.rzk.md` — Modality operations, `Prop-b`,
+  `univ-family-Prop-b`.
 - `triangulated/01-tiny.rzk.md` — Right adjoint, transpose adjunction.
 
 ## Amazing predicate
 
-Given a propositional predicate `pred : (II → U) → Prop` on arrow types,
-the amazing predicate lifts it to a predicate on types
-via the right adjoint `rar`.
+Given a propositional predicate `pred : (II → U) → Prop` on arrow types, the
+amazing predicate lifts it to a predicate on types via the right adjoint `rar`.
 
 ```rzk
 
@@ -195,8 +198,7 @@ via the right adjoint `rar`.
 
 ## Transposition
 
-`amazing-transpose` converts a `amazing-predicate` into an
-arrow predicate.
+`amazing-transpose` converts a `amazing-predicate` into an arrow predicate.
 
 ```rzk
 
@@ -206,13 +208,13 @@ arrow predicate.
   ( h :♭ A → U)
   : transpose-ar Prop A (mod ♭ (\ (a : A) → amazing-tr pred (h a)))
   =_{♭ ((ar A) → Prop)}
-  (let mod ♭ sec := untranspose-ar Prop U (mod ♭ pred) in transpose-ar Prop A (mod ♭ (\ (x : A) → sec (h x))))
+  ( let mod ♭ sec := untranspose-ar Prop U (mod ♭ pred) in transpose-ar Prop A (mod ♭ (\ (x : A) → sec (h x))))
   := b-b-elim
        ( U → b-extract U (rar Prop-b))
        ( \ (z : ♭ (U → b-extract U (rar Prop-b)))
          → transpose-ar Prop A (mod ♭ (\ (a : A) → amazing-tr pred (h a)))
            =_{♭ ((ar A) → Prop)}
-  (let mod ♭ sec := z in transpose-ar Prop A (mod ♭ (\ (x : A) → sec (h x)))))
+  ( let mod ♭ sec := z in transpose-ar Prop A (mod ♭ (\ (x : A) → sec (h x)))))
        ( untranspose-ar Prop U (mod ♭ pred))
        ( \ (g :♭ U → b-extract U (rar Prop-b))
            ( e : ♭ (mod ♭ g =_{♭ (U → b-extract U (rar Prop-b))} untranspose-ar Prop U (mod ♭ pred)))
@@ -341,8 +343,8 @@ arrow predicate.
       unit)
 ```
 
-`amazing-untranspose` is the converse: given that every arrow satisfies
-`pred`, each fiber carries an `amazing-predicate` witness.
+`amazing-untranspose` is the converse: given that every arrow satisfies `pred`,
+each fiber carries an `amazing-predicate` witness.
 
 ```rzk
 
@@ -419,7 +421,7 @@ arrow predicate.
                   ( \ (z : ♭ (U → b-extract U (rar Prop-b)))
                   → b-extract (A → b-extract U (rar Prop-b)) (let mod ♭ sec := z in mod ♭ (\ (x : A) → sec (h x))) a
                     =_{ b-extract U (rar Prop-b)}
-  (b-extract (U → b-extract U (rar Prop-b)) z) (h a))
+  ( b-extract (U → b-extract U (rar Prop-b)) z) (h a))
                   ( untranspose-ar Prop U (mod ♭ pred))
                   ( \ (sec0 :♭ U → b-extract U (rar Prop-b)) → \ (e : mod ♭ sec0 =_{♭ (U → b-extract U (rar Prop-b))} untranspose-ar Prop U (mod ♭ pred)) → refl))))
     in
@@ -428,8 +430,8 @@ arrow predicate.
 
 ## Transposition equivalence
 
-The transpose and untranspose form an equivalence, using
-that `amazing-predicate` is a proposition.
+The transpose and untranspose form an equivalence, using that
+`amazing-predicate` is a proposition.
 
 ```rzk
 

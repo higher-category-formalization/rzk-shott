@@ -12,11 +12,15 @@ This is a literate `rzk` file:
 
 ## Prerequisites
 
-- `hott/**` — `ap`, `rev`, `concat`, `transport`, `Equiv`, `is-equiv`, `eq-pair`, `total-map`, etc.
+- `hott/**` — `ap`, `rev`, `concat`, `transport`, `Equiv`, `is-equiv`,
+  `eq-pair`, `total-map`, etc.
 - `simplicial-hott/**` — extension types, right-orthogonality, discreteness.
 - `hott/04-modalities.rzk.md` — modalities, `Prop-b`, `univ-family-Prop-b`.
 - `triangulated/01`–`02` — tiny interval, internal universe.
-- `triangulated/04-amazing-covariant.rzk.md` — `is-covariant-arrow-II`, `is-covariant-arrow-II-Prop`, `amazing-covariant-uniqueness-line-II`, `is-a-cov`, `is-a-cov-sigma-closed`, `is-a-cov-fib`, `is-a-cov-ext`, `is-a-cov-i===0`, `is-prop-is-a-cov`.
+- `triangulated/04-amazing-covariant.rzk.md` — `is-covariant-arrow-II`,
+  `is-covariant-arrow-II-Prop`, `amazing-covariant-uniqueness-line-II`,
+  `is-a-cov`, `is-a-cov-sigma-closed`, `is-a-cov-fib`, `is-a-cov-ext`,
+  `is-a-cov-i===0`, `is-prop-is-a-cov`.
 
 ## S and its morphisms
 
@@ -2089,11 +2093,11 @@ maps.
         ( hom-II-in-S x y f)
   :=
     -- Check the boundary equations before instantiating the Segal witness.
-    let comp-law : (segal : is-segal-II S) →
-        hom-II-in-S x z (comp-is-segal-II S segal x y z f g)
+    let comp-law : (segal : is-segal-II S)
+      → hom-II-in-S x z (comp-is-segal-II S segal x y z f g)
         = comp (first x) (first y) (first z) (hom-II-in-S y z g) (hom-II-in-S x y f)
       := \ segal → hom-II-in-S-diagonal
-          (\ (t , s) → second (first (segal x y z f g)) (t , s)) in
+          ( \ (t , s) → second (first (segal x y z f g)) (t , s)) in
     comp-law S-is-segal-II
 
 #def S-is-iso-arrow-is-equiv uses (funext weakfunext extext)

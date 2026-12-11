@@ -385,7 +385,7 @@ describe this isomorphism on representables.
   :=
   Σ ( ( f , F) : isomorphism-shape-inclusions I ψ ϕ J χ ζ)
   , ( Σ ( e
- : ( A' : U)
+      : ( A' : U)
         → ( A : U)
         → ( α : A' → A)
         → ( σ' : ζ → A')
@@ -492,7 +492,7 @@ We observe that we must have `ζ = χ ∧ ϕ`. Thus we have the following settin
   : U
   :=
   Σ ( s
- : ( A : U)
+      : ( A : U)
     → ( σ : (t : I | χ t ∧ ϕ t) → A)
     → ( t : ϕ)
     → A [ χ t ∧ ϕ t ↦ σ t])
@@ -507,13 +507,13 @@ We observe that we must have `ζ = χ ∧ ϕ`. Thus we have the following settin
   :=
   Σ ( ( s , S) : retract-shape-inclusion)
   , Σ ( h
- : ( A' : U)
+        : ( A' : U)
       → ( A : U)
       → ( α : A' → A)
       → ( σ' : (t : I | χ t ∧ ϕ t) → A')
       → ( ( \ (t : I | ϕ t) → α (s A' σ' t))
         =_{ (t : ϕ) → A [χ t ∧ ϕ t ↦ α (σ' t)]}
-          ( s A (\ t → α (σ' t)))))
+  ( s A (\ t → α (σ' t)))))
     , ( ( A' : U)
       → ( A : U)
       → ( α : A' → A)
@@ -527,7 +527,7 @@ We observe that we must have `ζ = χ ∧ ϕ`. Thus we have the following settin
             ( h A' A α σ')
             ( \ t → α (S A' σ' τ' t)))
         =_{ (t : ψ) → A [χ t ↦ α (τ' t) , ϕ t ↦ s A (\ t' → α (σ' t')) t]}
-          ( S A (\ t → α (σ' t)) (\ t → α (τ' t)))))
+  ( S A (\ t → α (σ' t)) (\ t → α (τ' t)))))
 
 #end retracts-shape-inclusions
 ```
@@ -571,20 +571,32 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
 ## Shape realizations
 
 ```rzk
-#data Shape ( I : CUBE) ( φ : I → TOPE) := point ( t : φ)
+#data Shape (I : CUBE) (φ : I → TOPE) := point (t : φ)
 
-#def ⌈1⌉ : U := Shape 1 ( \ _ → TOP)
+#def ⌈1⌉
+  : U
+  := Shape 1 (\ _ → TOP)
 
-#def ⌈𝕀⌉ : U := Shape 𝕀 □¹
+#def ⌈𝕀⌉
+  : U
+  := Shape 𝕀 □¹
 
-#def ⌈♭𝕀⌉ : U := Shape (♭ 𝕀) ( \ _ → TOP)
+#def ⌈♭𝕀⌉
+  : U
+  := Shape (♭ 𝕀) (\ _ → TOP)
 
-#def pt-⌈1⌉ : ⌈1⌉ := point 1 ( \ _ → TOP) *₁
+#def pt-⌈1⌉
+  : ⌈1⌉
+  := point 1 (\ _ → TOP) *₁
 
-#def pt-⌈𝕀⌉ ( i : 𝕀) : ⌈𝕀⌉ := point 𝕀 □¹ i
+#def pt-⌈𝕀⌉ (i : 𝕀)
+  : ⌈𝕀⌉
+  := point 𝕀 □¹ i
 
-#def pt-♭𝕀 ( i :♭ 𝕀) : ⌈♭𝕀⌉ :=
-  point (♭ 𝕀) ( \ _ → TOP) (mod ♭ i)
+#def pt-♭𝕀 (i :♭ 𝕀)
+  : ⌈♭𝕀⌉
+  :=
+  point (♭ 𝕀) (\ _ → TOP) (mod ♭ i)
 
 #def equiv-shape-I-bool
   : Equiv ⌈♭𝕀⌉ Bool
@@ -628,23 +640,23 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
   ( d : (x : I | ϕ x) → B (point I ϕ x))
   ( t : Shape I ϕ)
   : B t
-  := match t ( point x ⇒ d x)
+  := match t (point x ⇒ d x)
 
 #def b-total-shape-ind
   ( I :♭ CUBE)
   ( B : ♭ (Shape I (\ _ → TOP)) → U)
-  ( d : (x :_b I) → B (mod ♭ (point I (\ _ → TOP) x)))
+  ( d : (x :♭ I) → B (mod ♭ (point I (\ _ → TOP) x)))
   ( t : ♭ (Shape I (\ _ → TOP)))
   : B t
   := let mod ♭ q := t into B in
-    match ♭ q ( point x ⇒ d x)
+    match ♭ q (point x ⇒ d x)
 
 #def b-equiv-total-shape
   ( I :♭ CUBE)
   ( F G :♭ Shape I (\ _ → TOP) → U)
   ( f :♭ (s : Shape I (\ _ → TOP)) → F s → G s)
-  ( e :♭ (x :_b I) →
-      is-equiv
+  ( e :♭ (x :♭ I)
+    → is-equiv
         ( F (point I (\ _ → TOP) x))
         ( G (point I (\ _ → TOP) x))
         ( f (point I (\ _ → TOP) x)))
@@ -661,9 +673,9 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
         ( \ z →
             let mod ♭ s := z in
             is-equiv
-              ( ♭ (F s)) (♭ (G s))
+              ( ♭ ( F s)) (♭ (G s))
               ( b-map (F s) (G s) (f s)))
-        ( \ (x :_b I) →
+        ( \ (x :♭ I) →
             second (b-equiv
               ( F (point I (\ _ → TOP) x))
               ( G (point I (\ _ → TOP) x))
@@ -677,7 +689,7 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
   ( g : (t : Shape I ϕ) → B t)
   ( t : Shape I ϕ)
   : shape-ind I ϕ B (\ x → g (point I ϕ x)) t = g t
-  := match t ( point x ⇒ refl)
+  := match t (point x ⇒ refl)
 
 #def shape-convoy
   ( I : CUBE)
@@ -685,7 +697,7 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
   ( P : Shape I ϕ → U)
   ( Q : (t : Shape I ϕ) → P t → U)
   ( d : (x : I | ϕ x)
-      → (p : P (point I ϕ x))
+      → ( p : P (point I ϕ x))
       → Q (point I ϕ x) p)
   ( t : Shape I ϕ)
   ( p : P t)
@@ -698,7 +710,7 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
   ( P : Shape I ϕ → U)
   ( a : Shape I ϕ)
   ( d : (x : I | ϕ x)
-      → (p : P (point I ϕ x))
+      → ( p : P (point I ϕ x))
       → point I ϕ x = a)
   ( t : Shape I ϕ)
   ( p : P t)
@@ -741,22 +753,22 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
             ( Shape I ϕ)
             ( B)
             ( equiv-ext-shape-fun-fwd I ϕ B
-                (equiv-ext-shape-fun-bwd I ϕ B g))
+                ( equiv-ext-shape-fun-bwd I ϕ B g))
             ( g)
             ( shape-ind-η I ϕ B g))
 
 #def equiv-ext-shape-family-fwd
   ( I : CUBE)
   ( ϕ : I → TOPE)
-  : ( (x : I | ϕ x) → U)
+  : ( ( x : I | ϕ x) → U)
   → ( Shape I ϕ → U)
-  := \ C t → match t ( point x ⇒ C x)
+  := \ C t → match t (point x ⇒ C x)
 
 #def equiv-ext-shape-family-bwd
   ( I : CUBE)
   ( ϕ : I → TOPE)
   : ( Shape I ϕ → U)
-  → ( (x : I | ϕ x) → U)
+  → ( ( x : I | ϕ x) → U)
   := \ C x → C (point I ϕ x)
 
 #def equiv-ext-shape-family
@@ -764,11 +776,11 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
   ( I : CUBE)
   ( ϕ : I → TOPE)
   : Equiv
-      ( (x : I | ϕ x) → U)
+      ( ( x : I | ϕ x) → U)
       ( Shape I ϕ → U)
   :=
     equiv-has-inverse
-      ( (x : I | ϕ x) → U)
+      ( ( x : I | ϕ x) → U)
       ( Shape I ϕ → U)
       ( \ C → equiv-ext-shape-family-fwd I ϕ C)
       ( \ C → equiv-ext-shape-family-bwd I ϕ C)
@@ -778,9 +790,9 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
             ( Shape I ϕ)
             ( \ _ → U)
             ( equiv-ext-shape-family-fwd I ϕ
-                (equiv-ext-shape-family-bwd I ϕ C))
+                ( equiv-ext-shape-family-bwd I ϕ C))
             ( C)
-            ( \ t → match t ( point x ⇒ refl)))
+            ( \ t → match t (point x ⇒ refl)))
 
 ```
 
@@ -790,7 +802,7 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
 #def I^n (n : nat)
   : U
   := match n
-      (zero ⇒ ⌈1⌉
+      ( zero ⇒ ⌈1⌉
       | suc k ih ⇒ product ⌈𝕀⌉ ih)
 
 #def zero-vec-I^n
@@ -805,7 +817,7 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
 #def shape-at-1
   ( t : ⌈𝕀⌉)
   : U
-  := match t ( point i ⇒ Shape 1 ( \ _ → i ≡ 1₂))
+  := match t (point i ⇒ Shape 1 (\ _ → i ≡ 1₂))
 
 #def is-contr-op-shape-helper
   ( A :ᵒᵖ U)
@@ -821,26 +833,26 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
 #def equiv-shape-1-op-uninv
   ( psi : ᵒᵖ TOPE)
   : Equiv
-      ( let mod ᵒᵖ p := psi in ᵒᵖ (Shape 1 ( \ _ → p)))
-      ( Shape 1 ( \ _ → uninvᵒᵖ psi))
+      ( let mod ᵒᵖ p := psi in ᵒᵖ (Shape 1 (\ _ → p)))
+      ( Shape 1 (\ _ → uninvᵒᵖ psi))
   :=
     equiv-iff-is-prop-is-prop
-      ( let mod ᵒᵖ p := psi in ᵒᵖ (Shape 1 ( \ _ → p)))
-      ( Shape 1 ( \ _ → uninvᵒᵖ psi))
+      ( let mod ᵒᵖ p := psi in ᵒᵖ (Shape 1 (\ _ → p)))
+      ( Shape 1 (\ _ → uninvᵒᵖ psi))
       ( let mod ᵒᵖ p := psi in
           \ x y →
             let mod ᵒᵖ x0 := x in
             let mod ᵒᵖ y0 := y in
             is-contr-equiv-is-contr
               ( ᵒᵖ (x0 = y0))
-              ( (mod ᵒᵖ x0) = (mod ᵒᵖ y0))
+              ( ( mod ᵒᵖ x0) = (mod ᵒᵖ y0))
               ( op-path-commute-fwd (Shape 1 (\ _ → p)) x0 y0
               , op-path-commute-equiv (Shape 1 (\ _ → p)) x0 y0)
               ( is-contr-op-shape-helper
                   ( x0 = y0)
                   ( mod ᵒᵖ (
                       let is-prop-shape
-                        : is-prop (Shape 1 (\ _ → p))
+ : is-prop (Shape 1 (\ _ → p))
                         :=
                           \ a b →
                             match a
@@ -848,19 +860,19 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
                                   is-prop-is-contr
                                     ( Shape 1 (\ _ → p))
                                     ( point 1 (\ _ → p) *₁
-                                    , \ z → match z ( point v ⇒ refl))
+                                    , \ z → match z (point v ⇒ refl))
                                     ( point 1 (\ _ → p) u)
                                     ( b))
                       in
                         is-prop-shape x0 y0))))
       ( \ (x : Shape 1 (\ _ → uninvᵒᵖ psi))
-          (y : Shape 1 (\ _ → uninvᵒᵖ psi)) →
-          match x
+          ( y : Shape 1 (\ _ → uninvᵒᵖ psi))
+        → match x
             ( point u ⇒
                 is-prop-is-contr
                   ( Shape 1 (\ _ → uninvᵒᵖ psi))
                   ( point 1 (\ _ → uninvᵒᵖ psi) *₁
-                  , \ z → match z ( point v ⇒ refl))
+                  , \ z → match z (point v ⇒ refl))
                   ( point 1 (\ _ → uninvᵒᵖ psi) u)
                   ( y)))
       ( ( \ s →
@@ -889,7 +901,7 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
       ( pt-⌈𝕀⌉ 1₂)
       ( t)
       ( rev (⌈𝕀⌉) t (pt-⌈𝕀⌉ 1₂) e)
-      ( point 1 ( \ _ → 1₂ ≡ 1₂) *₁)
+      ( point 1 (\ _ → 1₂ ≡ 1₂) *₁)
 
 #def eq-form-1-of-shape-at-1
   ( t : ⌈𝕀⌉)
@@ -897,10 +909,10 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
   : t = pt-⌈𝕀⌉ 1₂
   :=
     shape-convoy-path
-      𝕀 (□¹)
+      𝕀 ( □¹)
       ( shape-at-1)
       ( pt-⌈𝕀⌉ 1₂)
-      ( \ i s' → match s' ( point u ⇒ refl))
+      ( \ i s' → match s' (point u ⇒ refl))
       ( t) (s)
 
 #def is-prop-shape-at-1
@@ -913,27 +925,28 @@ For completeness we verify that the intesection `Δ² ∧ {0}×Δ¹` is indeed `
             match a
               ( point u ⇒
                   is-prop-is-contr
-                    ( Shape 1 ( \ _ → i ≡ 1₂))
-                    ( point 1 ( \ _ → i ≡ 1₂) *₁
-                    , \ x → match x ( point v ⇒ refl))
-                    ( point 1 ( \ _ → i ≡ 1₂) u)
+                    ( Shape 1 (\ _ → i ≡ 1₂))
+                    ( point 1 (\ _ → i ≡ 1₂) *₁
+                    , \ x → match x (point v ⇒ refl))
+                    ( point 1 (\ _ → i ≡ 1₂) u)
                     ( b)))
 ```
 
 ## Monotonicity of maps out of 𝕀
 
 GWB24, axiom 10 weakened
+
 ```rzk
 #postulate fun-monotonicity-at
   ( f : 𝕀 → ⌈𝕀⌉)
   ( e : (f 0₂) = (pt-⌈𝕀⌉ 1₂))
   ( t : 𝕀)
-  : (f t) = pt-⌈𝕀⌉ (1₂)
+  : ( f t) = pt-⌈𝕀⌉ (1₂)
 
 #def fun-monotonicity
   ( f : 𝕀 → ⌈𝕀⌉)
   ( e : (f 0₂) = (pt-⌈𝕀⌉ 1₂))
-  : (f 1₂) = pt-⌈𝕀⌉ (1₂)
+  : ( f 1₂) = pt-⌈𝕀⌉ (1₂)
   := fun-monotonicity-at f e 1₂
 ```
 

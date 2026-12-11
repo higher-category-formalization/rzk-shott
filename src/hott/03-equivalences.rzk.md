@@ -710,7 +710,7 @@ biimplication between them.
   ( A B : U)
   ( s : A → B)
   ( ( ( A' , r) , ((rec-rs , η-rs) , _))
- : has-external-retraction A B s)
+    : has-external-retraction A B s)
   : has-retraction A B s
   := (comp B A' A rec-rs r , η-rs)
 
@@ -718,7 +718,7 @@ biimplication between them.
   ( B A' : U)
   ( r : B → A')
   ( ( ( A , s) , (_ , (sec-rs , ε-rs)))
- : has-external-section B A' r)
+    : has-external-section B A' r)
   : has-section B A' r
   := (comp A' A B s sec-rs , ε-rs)
 ```
@@ -895,7 +895,7 @@ Application of `eq-htpy` commutes with evaluation at a point.
   ( h : (x : X) → f x = g x)
   ( x0 : X)
   : ap
-      ( (x : X) → A x)
+      ( ( x : X) → A x)
       ( A x0)
       f g
       ( \ φ → φ x0)
@@ -907,17 +907,17 @@ Application of `eq-htpy` commutes with evaluation at a point.
       := funext X A f g
     in
     let s
-      : ( (x : X) → f x = g x) → (f = g)
+      : ( ( x : X) → f x = g x) → (f = g)
       := eq-htpy X A f g
     in
     let sec
-      : ( (x : X) → f x = g x) → (f = g)
+      : ( ( x : X) → f x = g x) → (f = g)
       := section-is-equiv (f = g) ((x : X) → f x = g x) (htpy-eq X A f g) is-equiv-htpy-eq
     in
     let η
       : htpy-eq X A f g (s h) = h
       := concat
-          ( (x : X) → f x = g x)
+          ( ( x : X) → f x = g x)
           ( htpy-eq X A f g (s h))
           ( htpy-eq X A f g (sec h))
           ( h)
@@ -929,7 +929,7 @@ Application of `eq-htpy` commutes with evaluation at a point.
         = htpy-eq X A f g (s h) x0
       :=
         ind-path
-          ( (x : X) → A x)
+          ( ( x : X) → A x)
           f
           ( \ g' p' →
               ap ((x : X) → A x) (A x0) f g' (\ φ → φ x0) p'
@@ -945,7 +945,7 @@ Application of `eq-htpy` commutes with evaluation at a point.
         ( h x0)
         ap=htpy
         ( ap
-            ( (x : X) → f x = g x)
+            ( ( x : X) → f x = g x)
             ( f x0 = g x0)
             ( htpy-eq X A f g (s h))
             h
@@ -1209,8 +1209,8 @@ dependent function types.
 
 ## Univalence
 
-
 GWB24, axiom 4
+
 ```rzk
 #def UA
   : U
@@ -1231,7 +1231,7 @@ GWB24, axiom 4
   ( X Y : U) (e : Equiv X Y) (x : X)
   : transport U (\ Z → Z) X Y (first (ua X Y) e) x = first e x
   :=
-    ap ( Equiv X Y) Y
+    ap (Equiv X Y) Y
       ( idtoeqv X Y (first (ua X Y) e)) e
       ( \ ee → first ee x)
       ( inv-equiv-cancel' (X = Y) (Equiv X Y) (idtoeqv X Y , univalence X Y) e)

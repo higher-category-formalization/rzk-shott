@@ -1,8 +1,9 @@
 # 4. Amazing covariance
 
 This is a literate `rzk` file: `is-covariant-arrow-II`, amazing covariance
-`is-a-cov`, and the extension theorem `is-a-cov-ext`. Directed univalence lives in
-`05-diruniv.rzk.md`; the ordinary (non-amazing) covariance draft in `03-cub-covariant.rzk.md`.
+`is-a-cov`, and the extension theorem `is-a-cov-ext`. Directed univalence lives
+in `05-diruniv.rzk.md`; the ordinary (non-amazing) covariance draft in
+`03-cub-covariant.rzk.md`.
 
 ```rzk
 #lang rzk-1
@@ -15,25 +16,43 @@ This is a literate `rzk` file: `is-covariant-arrow-II`, amazing covariance
 ## Prerequisites
 
 - `hott/01-paths.rzk.md` — `ap`, `rev`, `concat`, `transport`.
-- `hott/03-equivalences.rzk.md` — `Equiv`, `is-equiv`, `FunExt`, `eq-htpy`, `htpy-eq`, `equiv-comp`, `inv-ap-is-emb`.
-- `hott/04-modalities.rzk.md` — `b-map`, `b-equiv`, `b-elim`, `b-path-commute-fwd`.
+- `hott/03-equivalences.rzk.md` — `Equiv`, `is-equiv`, `FunExt`, `eq-htpy`,
+  `htpy-eq`, `equiv-comp`, `inv-ap-is-emb`.
+- `hott/04-modalities.rzk.md` — `b-map`, `b-equiv`, `b-elim`,
+  `b-path-commute-fwd`.
 - `hott/05-half-adjoint-equivalences.rzk.md` — `is-emb-is-equiv`.
 - `hott/06-sigma.rzk.md` — `eq-pair`, `total-type`.
-- `hott/07-contractible.rzk.md` — `is-contr`, `WeakFunExt`, `equiv-total-type-is-contr-fiber`, `transport-section-eq-at`, `transport-section-eq-at-cancel`.
+- `hott/07-contractible.rzk.md` — `is-contr`, `WeakFunExt`,
+  `equiv-total-type-is-contr-fiber`, `transport-section-eq-at`,
+  `transport-section-eq-at-cancel`.
 - `hott/08-fibers.rzk.md` — `fib`.
-- `hott/09-families-of-maps.rzk.md` — `total-equiv-family-of-equiv`, `total-b-equiv-family2`.
-- `hott/10-propositions.rzk.md` — `is-prop-Unit`, `is-prop-is-prop`, `is-prop-flat`.
+- `hott/09-families-of-maps.rzk.md` — `total-equiv-family-of-equiv`,
+  `total-b-equiv-family2`.
+- `hott/10-propositions.rzk.md` — `is-prop-Unit`, `is-prop-is-prop`,
+  `is-prop-flat`.
 - `hott/11-trivial-fibrations.rzk.md` — `is-equiv-domain-sum-of-fibers`.
-- `simplicial-hott/03-extension-types.rzk.md` — `ExtExt`, `naiveextext-extext`, `ap-ext-eq-htpy-at`.
-- `simplicial-hott/04-right-orthogonal.rzk.md` — RS17 Thm 8.5 / pullback via right orthogonality.
-- `simplicial-hott/07-discrete.rzk.md` — `is-discrete`, `is-discrete-function-type`, `is-discrete-extension-type`, `is-discrete-Σ`, `is-discrete-Id`, `is-discrete-op`, `is-contr-of-op`.
-- `hott/06-sigma.rzk.md` — `equiv-dependent-curry`, `inv-equiv-dependent-curry`, `equiv-choice3`.
+- `simplicial-hott/03-extension-types.rzk.md` — `ExtExt`, `naiveextext-extext`,
+  `ap-ext-eq-htpy-at`.
+- `simplicial-hott/04-right-orthogonal.rzk.md` — RS17 Thm 8.5 / pullback via
+  right orthogonality.
+- `simplicial-hott/07-discrete.rzk.md` — `is-discrete`,
+  `is-discrete-function-type`, `is-discrete-extension-type`, `is-discrete-Σ`,
+  `is-discrete-Id`, `is-discrete-op`, `is-contr-of-op`.
+- `hott/06-sigma.rzk.md` — `equiv-dependent-curry`, `inv-equiv-dependent-curry`,
+  `equiv-choice3`.
 - `simplicial-hott/03-extension-types.rzk.md` — `equiv-ext-shape-fun`.
 - `hott/04-modalities.rzk.md` — Modality operations and type aliases.
-- `simplicial-hott/05-segal-types.rzk.md` — `hom`, `hom-II`, `dhom-II`, `dhom-from-II`.
-- `simplicial-hott/02-simplicial-type-theory.rzk.md` — `shape-at-1`, `equiv-shape-1-op-uninv`, `shape-at-1-of-eq-form-1`, `eq-form-1-of-shape-at-1`, `is-prop-shape-at-1`, `fun-monotonicity-at`, `fun-monotonicity`, `sec-shape-at-1-along-form`, `dhom-II-form-line-shape-at-1`, `is-prop-dhom-II-form-line-shape-at-1`, `is-prop-Σ-dhom-II-form-line-shape-at-1`.
-- `triangulated/03-cub-covariant.rzk.md` — `is-covariant-arrow-II`, `covariant-transport-line-II`, `covariant-transport-line-inv-II`, `equiv-is-cov-i-coslice`, `is-covariant-arrow-II-coslice`, `is-covariant-ext`.
-
+- `simplicial-hott/05-segal-types.rzk.md` — `hom`, `hom-II`, `dhom-II`,
+  `dhom-from-II`.
+- `simplicial-hott/02-simplicial-type-theory.rzk.md` — `shape-at-1`,
+  `equiv-shape-1-op-uninv`, `shape-at-1-of-eq-form-1`,
+  `eq-form-1-of-shape-at-1`, `is-prop-shape-at-1`, `fun-monotonicity-at`,
+  `fun-monotonicity`, `sec-shape-at-1-along-form`,
+  `dhom-II-form-line-shape-at-1`, `is-prop-dhom-II-form-line-shape-at-1`,
+  `is-prop-Σ-dhom-II-form-line-shape-at-1`.
+- `triangulated/03-cub-covariant.rzk.md` — `is-covariant-arrow-II`,
+  `covariant-transport-line-II`, `covariant-transport-line-inv-II`,
+  `equiv-is-cov-i-coslice`, `is-covariant-arrow-II-coslice`, `is-covariant-ext`.
 
 ## Covariant families
 
@@ -77,6 +96,7 @@ Definition 5.10
 ## Amazing covariance machinery
 
 Lemma 5.11
+
 ```rzk
 #def is-a-cov-transpose uses (funext weakfunext)
   ( A :♭ U)
@@ -303,7 +323,7 @@ GWB, Lemma 5.14
   : is-covariant-II X F
   := \ x y f u →
     is-covariant-arrow-is-a-cov (\ t → F (f t)) (\ t → cov-F (f t))
-      (pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) u
+      ( pt-⌈𝕀⌉ 0₂) (pt-⌈𝕀⌉ 1₂) (\ t → pt-⌈𝕀⌉ t) u
 
 -- GWB, Lemma 5.17
 #def is-a-cov-sigma-closed uses (funext weakfunext)
@@ -332,10 +352,10 @@ GWB, Lemma 5.14
             let cov-B' : (s : ⌈𝕀⌉) → (a : C s) → is-a-cov (realize-dependent-family A' B' s a)
               := \ s → match s (point i ⇒ second (second (second (g i)))) in
             is-covariant-arrow-II-Σ funext A' B'
-              (is-covariant-arrow-is-a-cov A' (\ i → first (second (g i))))
-              (is-covariant-II-is-a-cov (Σ (s : ⌈𝕀⌉) , C s)
-                (\ (s , a) → realize-dependent-family A' B' s a)
-                (\ (s , a) → cov-B' s a))))
+              ( is-covariant-arrow-is-a-cov A' (\ i → first (second (g i))))
+              ( is-covariant-II-is-a-cov (Σ (s : ⌈𝕀⌉) , C s)
+                ( \ (s , a) → realize-dependent-family A' B' s a)
+                ( \ (s , a) → cov-B' s a))))
       ( A , (is-a-cov-A , (B , is-a-cov-B)))
 
 
@@ -450,10 +470,11 @@ GWB, Lemma 5.14
                         ( a1 , h)))))
       ( i)
 ```
+
 ## Amazing covariance of function types
 
-We first work with a type in the opposite modality. The parameter
-package contains only types and terms; it does not quantify over topes.
+We first work with a type in the opposite modality. The parameter package
+contains only types and terms; it does not quantify over topes.
 
 ```rzk
 #def is-a-cov-equiv uses (funext weakfunext)
@@ -525,8 +546,8 @@ package contains only types and terms; it does not quantify over topes.
 
 ## Extensions over a tope
 
-Lemma 5.18 follows by replacing the extension with functions out of the
-opposite shape realisation. The tope remains a schematic parameter.
+Lemma 5.18 follows by replacing the extension with functions out of the opposite
+shape realisation. The tope remains a schematic parameter.
 
 ```rzk
 #def equiv-ext-op-shape-function uses (funext)
@@ -565,8 +586,8 @@ opposite shape realisation. The tope remains a schematic parameter.
 
 ## Extensions over an arbitrary shape
 
-The domain need not be a proposition. We require its opposite realisation
-to be amazingly covariant, and the codomain to be amazingly covariant.
+The domain need not be a proposition. We require its opposite realisation to be
+amazingly covariant, and the codomain to be amazingly covariant.
 
 ```rzk
 #def equiv-double-op

@@ -1143,7 +1143,8 @@ generality is needed.
   ( is-contr-fiberwise-A : (t : ψ) → is-contr (A t))
   : ( t : ψ)
   → ( f t
-    =_{ A t} first
+    =_{ A t}
+  first
       ( htpy-ext-prop-is-fiberwise-contr
         htpy-ext-prop
         I ψ ϕ A a
@@ -1207,7 +1208,8 @@ f(t) = a'(t) \biggr|^\phi_{\lambda t.refl} \right\rangle$
     htpy-ext-prop I ψ ϕ
     ( \ t →
       ( ( f t)
-      =_{A t} first
+      =_{A t}
+  first
         ( htpy-ext-prop-is-fiberwise-contr
           htpy-ext-prop
           I ψ ϕ A a
@@ -1277,7 +1279,7 @@ cube.
   ( f g : (t : ψ) → A t [ϕ t ↦ a t])
   ( h : (t : ψ) → (f t =_{A t} g t) [ϕ t ↦ refl])
   : ap
-      ( (t : ψ) → A t [ϕ t ↦ a t])
+      ( ( t : ψ) → A t [ϕ t ↦ a t])
       ( A t0)
       f g
       ( \ φ → φ t0)
@@ -1285,7 +1287,7 @@ cube.
     = h t0
   :=
     let s
-      : ( (t : ψ) → (f t =_{A t} g t) [ϕ t ↦ refl]) → (f = g)
+      : ( ( t : ψ) → (f t =_{A t} g t) [ϕ t ↦ refl]) → (f = g)
       := first (second (extext I ψ ϕ A a f g))
     in
     let η
@@ -1297,7 +1299,7 @@ cube.
         = ext-htpy-eq I ψ ϕ A a f g (s h) t0
       :=
         ind-path
-          ( (t : ψ) → A t [ϕ t ↦ a t])
+          ( ( t : ψ) → A t [ϕ t ↦ a t])
           f
           ( \ g' p' →
               ap ((t : ψ) → A t [ϕ t ↦ a t]) (A t0) f g' (\ φ → φ t0) p'
@@ -1313,7 +1315,7 @@ cube.
         ( h t0)
         ap=htpy
         ( ap
-            ( (t : ψ) → (f t =_{A t} g t) [ϕ t ↦ refl])
+            ( ( t : ψ) → (f t =_{A t} g t) [ϕ t ↦ refl])
             ( f t0 =_{A t0} g t0)
             ( ext-htpy-eq I ψ ϕ A a f g (s h))
             h
@@ -1910,66 +1912,66 @@ equivalent to extending the fiber.
 
 ```rzk
 #def op-ext-flip-fwd
-  ( ψ :_op (𝕀 → TOPE))
-  ( ϕ :_op ((t : 𝕀 | ψ t) → TOPE))
-  ( A :_op (t : 𝕀 | ψ t) → U)
-  ( x :_op (t : ϕ) → A t)
-  ( h :_op ((t : 𝕀 | ψ t) → A t [ ϕ t ↦ x t ]))
+  ( ψ :ᵒᵖ (𝕀 → TOPE))
+  ( ϕ :ᵒᵖ ((t : 𝕀 | ψ t) → TOPE))
+  ( A :ᵒᵖ (t : 𝕀 | ψ t) → U)
+  ( x :ᵒᵖ (t : ϕ) → A t)
+  ( h :ᵒᵖ ((t : 𝕀 | ψ t) → A t [ ϕ t ↦ x t ]))
   : ( t : 𝕀 |
-      let mod _op ft := flip_op t in
-      _op (ψ ft)) →
-    let mod _op ft := flip_op t in
-    (_op (A ft)) [ uninv_op (mod _op (ϕ ft)) ↦ mod _op (x ft) ]
+      let mod ᵒᵖ ft := flipᵒᵖ t in
+      ᵒᵖ (ψ ft))
+  → let mod ᵒᵖ ft := flipᵒᵖ t in
+    ( ᵒᵖ (A ft)) [ uninvᵒᵖ (mod ᵒᵖ (ϕ ft)) ↦ mod ᵒᵖ (x ft) ]
   := \ t →
-    let mod _op s := flip_op t in
-    mod _op (h s)
+    let mod ᵒᵖ s := flipᵒᵖ t in
+    mod ᵒᵖ (h s)
 
 #def op-ext-flip-bwd
-  ( ψ :_op (𝕀 → TOPE))
-  ( ϕ :_op ((t : 𝕀 | ψ t) → TOPE))
-  ( A :_op (t : 𝕀 | ψ t) → U)
-  ( x :_op (t : ϕ) → A t)
+  ( ψ :ᵒᵖ (𝕀 → TOPE))
+  ( ϕ :ᵒᵖ ((t : 𝕀 | ψ t) → TOPE))
+  ( A :ᵒᵖ (t : 𝕀 | ψ t) → U)
+  ( x :ᵒᵖ (t : ϕ) → A t)
   ( k
     : ( t : 𝕀 |
-        let mod _op ft := flip_op t in
-        _op (ψ ft)) →
-        let mod _op ft := flip_op t in
-        (_op (A ft)) [ uninv_op (mod _op (ϕ ft)) ↦ mod _op (x ft) ])
-  : _op ((t : 𝕀 | ψ t) → A t [ ϕ t ↦ x t ])
+        let mod ᵒᵖ ft := flipᵒᵖ t in
+        ᵒᵖ (ψ ft))
+      → let mod ᵒᵖ ft := flipᵒᵖ t in
+        ( ᵒᵖ (A ft)) [ uninvᵒᵖ (mod ᵒᵖ (ϕ ft)) ↦ mod ᵒᵖ (x ft) ])
+  : ᵒᵖ ((t : 𝕀 | ψ t) → A t [ ϕ t ↦ x t ])
   :=
-    mod _op (\ t →
-      let ᵒᵖ mod ᵒᵖ b := k (unflip_op (mod _op t)) in
+    mod ᵒᵖ (\ t →
+      let ᵒᵖ mod ᵒᵖ b := k (unflipᵒᵖ (mod ᵒᵖ t)) in
         b)
 
 #def op-ext-flip-2-fwd
-  ( ψ :_op (2 → TOPE))
-  ( ϕ :_op ((t : 2 | ψ t) → TOPE))
-  ( A :_op (t : 2 | ψ t) → U)
-  ( x :_op (t : ϕ) → A t)
-  ( h :_op ((t : 2 | ψ t) → A t [ ϕ t ↦ x t ]))
+  ( ψ :ᵒᵖ (2 → TOPE))
+  ( ϕ :ᵒᵖ ((t : 2 | ψ t) → TOPE))
+  ( A :ᵒᵖ (t : 2 | ψ t) → U)
+  ( x :ᵒᵖ (t : ϕ) → A t)
+  ( h :ᵒᵖ ((t : 2 | ψ t) → A t [ ϕ t ↦ x t ]))
   : ( t : 2 |
-      let mod _op ft := flip_op t in
-      _op (ψ ft)) →
-    let mod _op ft := flip_op t in
-    (_op (A ft)) [ uninv_op (mod _op (ϕ ft)) ↦ mod _op (x ft) ]
+      let mod ᵒᵖ ft := flipᵒᵖ t in
+      ᵒᵖ (ψ ft))
+  → let mod ᵒᵖ ft := flipᵒᵖ t in
+    ( ᵒᵖ (A ft)) [ uninvᵒᵖ (mod ᵒᵖ (ϕ ft)) ↦ mod ᵒᵖ (x ft) ]
   := \ t →
-    let mod _op s := flip_op t in
-    mod _op (h s)
+    let mod ᵒᵖ s := flipᵒᵖ t in
+    mod ᵒᵖ (h s)
 
 #def op-ext-flip-2-bwd
-  ( ψ :_op (2 → TOPE))
-  ( ϕ :_op ((t : 2 | ψ t) → TOPE))
-  ( A :_op (t : 2 | ψ t) → U)
-  ( x :_op (t : ϕ) → A t)
+  ( ψ :ᵒᵖ (2 → TOPE))
+  ( ϕ :ᵒᵖ ((t : 2 | ψ t) → TOPE))
+  ( A :ᵒᵖ (t : 2 | ψ t) → U)
+  ( x :ᵒᵖ (t : ϕ) → A t)
   ( k
     : ( t : 2 |
-        let mod _op ft := flip_op t in
-        _op (ψ ft)) →
-        let mod _op ft := flip_op t in
-        (_op (A ft)) [ uninv_op (mod _op (ϕ ft)) ↦ mod _op (x ft) ])
-  : _op ((t : 2 | ψ t) → A t [ ϕ t ↦ x t ])
+        let mod ᵒᵖ ft := flipᵒᵖ t in
+        ᵒᵖ (ψ ft))
+      → let mod ᵒᵖ ft := flipᵒᵖ t in
+        ( ᵒᵖ (A ft)) [ uninvᵒᵖ (mod ᵒᵖ (ϕ ft)) ↦ mod ᵒᵖ (x ft) ])
+  : ᵒᵖ ((t : 2 | ψ t) → A t [ ϕ t ↦ x t ])
   :=
-    mod _op (\ t →
-      let ᵒᵖ mod ᵒᵖ b := k (unflip_op (mod _op t)) in
+    mod ᵒᵖ (\ t →
+      let ᵒᵖ mod ᵒᵖ b := k (unflipᵒᵖ (mod ᵒᵖ t)) in
         b)
 ```

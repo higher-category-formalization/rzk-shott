@@ -105,8 +105,8 @@
 
 ## Evaluation of covariant sections
 
-A pointed directed contraction extends a value at its initial point to a
-section by covariant transport. Uniqueness of lifts gives the inverse laws.
+A pointed directed contraction extends a value at its initial point to a section
+by covariant transport. Uniqueness of lifts gives the inverse laws.
 
 ```rzk
 #def sections-over-map
@@ -591,14 +591,14 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.
     let T := dhom-from-II A x y f (\ a → Σ (c : C a) , D (a , c)) (c , d) in
     let split : Equiv T (Σ (l : L) , M l) :=
       equiv-has-inverse T (Σ (l : L) , M l)
-        (\ ((c' , d') , h) → ((c' , \ t → first (h t)) , (d' , \ t → second (h t))))
-        (\ ((c' , h) , (d' , k)) → ((c' , d') , \ t → (h t , k t)))
-        (\ _ → refl) (\ _ → refl) in
+        ( \ ((c' , d') , h) → ((c' , \ t → first (h t)) , (d' , \ t → second (h t))))
+        ( \ ((c' , h) , (d' , k)) → ((c' , d') , \ t → (h t , k t)))
+        ( \ _ → refl) (\ _ → refl) in
     is-contr-equiv-is-contr' T (Σ (l : L) , M l) split
-      (is-contr-equiv-is-contr' (Σ (l : L) , M l) L
-        (equiv-total-type-is-contr-fiber L M
-          (\ (c' , h) → cov-D (x , c) (y , c') (\ t → (f t , h t)) d))
-        (cov-C x y f c))
+      ( is-contr-equiv-is-contr' (Σ (l : L) , M l) L
+        ( equiv-total-type-is-contr-fiber L M
+          ( \ (c' , h) → cov-D (x , c) (y , c') (\ t → (f t , h t)) d))
+        ( cov-C x y f c))
 
 #def equiv-lifts-with-fixed-domain-II
   ( A : U)
@@ -607,8 +607,8 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.
   ( f : hom-II A x y)
   ( u : C x)
   : Equiv
-      ((t : 𝕀) → C (f t) [t ≡ 0₂ ↦ u])
-      (dhom-from-II A x y f C u)
+      ( ( t : 𝕀) → C (f t) [t ≡ 0₂ ↦ u])
+      ( dhom-from-II A x y f C u)
   :=
     ( \ h → (h 1₂ , \ t → h t)
     , ( ( \ fg t → second fg t , \ _ → refl)
@@ -623,18 +623,18 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.
   := \ x y f p →
     let D : A → U := \ a → u a = v a in
     is-contr-equiv-is-contr
-      ((t : 𝕀) → D (f t) [t ≡ 0₂ ↦ p]) (dhom-from-II A x y f D p)
-      (equiv-lifts-with-fixed-domain-II A D x y f p)
-      (is-contr-extensions-Id extext 𝕀 □¹ (\ t → t ≡ 0₂) (\ t → C (f t))
-        (\ s → is-contr-equiv-is-contr'
-          ((t : 𝕀) → C (f t) [t ≡ 0₂ ↦ s 0₂]) (dhom-from-II A x y f C (s 0₂))
-          (equiv-lifts-with-fixed-domain-II A C x y f (s 0₂)) (cov-C x y f (s 0₂)))
-        (\ t → u (f t)) (\ t → v (f t)) (\ _ → p))
+      ( ( t : 𝕀) → D (f t) [t ≡ 0₂ ↦ p]) (dhom-from-II A x y f D p)
+      ( equiv-lifts-with-fixed-domain-II A D x y f p)
+      ( is-contr-extensions-Id extext 𝕀 □¹ (\ t → t ≡ 0₂) (\ t → C (f t))
+        ( \ s → is-contr-equiv-is-contr'
+          ( ( t : 𝕀) → C (f t) [t ≡ 0₂ ↦ s 0₂]) (dhom-from-II A x y f C (s 0₂))
+          ( equiv-lifts-with-fixed-domain-II A C x y f (s 0₂)) (cov-C x y f (s 0₂)))
+        ( \ t → u (f t)) (\ t → v (f t)) (\ _ → p))
 
 #def realize-dependent-family
   ( A : 𝕀 → U)
   ( B : (i : 𝕀) → A i → U)
-  : (s : ⌈𝕀⌉) → equiv-ext-shape-family-fwd 𝕀 □¹ A s → U
+  : ( s : ⌈𝕀⌉) → equiv-ext-shape-family-fwd 𝕀 □¹ A s → U
   := \ s → match s (point i ⇒ B i)
 
 #def is-covariant-arrow-II-Σ uses (funext)
@@ -642,8 +642,8 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.
   ( B : (i : 𝕀) → A i → U)
   ( cov-a : is-covariant-arrow-II A)
   ( cov-B : is-covariant-II
-      (Σ (s : ⌈𝕀⌉) , equiv-ext-shape-family-fwd 𝕀 □¹ A s)
-      (\ (s , a) → realize-dependent-family A B s a))
+      ( Σ ( s : ⌈𝕀⌉) , equiv-ext-shape-family-fwd 𝕀 □¹ A s)
+      ( \ (s , a) → realize-dependent-family A B s a))
   : is-covariant-arrow-II (\ i → Σ (a : A i) , B i a)
   :=
     let C : ⌈𝕀⌉ → U := equiv-ext-shape-family-fwd 𝕀 □¹ A in
@@ -651,10 +651,10 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.
       := \ (s , a) → realize-dependent-family A B s a
     in
     equiv-is-covariant-II ⌈𝕀⌉
-      (equiv-ext-shape-family-fwd 𝕀 □¹ (\ i → Σ (a : A i) , B i a))
-      (\ s → Σ (a : C s) , D (s , a))
-      (\ s → match s (point i ⇒ equiv-identity (Σ (a : A i) , B i a)))
-      (is-covariant-II-Σ ⌈𝕀⌉ C D cov-a cov-B)
+      ( equiv-ext-shape-family-fwd 𝕀 □¹ (\ i → Σ (a : A i) , B i a))
+      ( \ s → Σ (a : C s) , D (s , a))
+      ( \ s → match s (point i ⇒ equiv-identity (Σ (a : A i) , B i a)))
+      ( is-covariant-II-Σ ⌈𝕀⌉ C D cov-a cov-B)
 
 #def is-covariant-arrow-II-Id uses (funext extext)
   ( A : 𝕀 → U)
@@ -666,10 +666,10 @@ section by covariant transport. Uniqueness of lifts gives the inverse laws.
     let u' : (s : ⌈𝕀⌉) → C s := \ s → match s (point i ⇒ u i) in
     let v' : (s : ⌈𝕀⌉) → C s := \ s → match s (point i ⇒ v i) in
     equiv-is-covariant-II ⌈𝕀⌉
-      (equiv-ext-shape-family-fwd 𝕀 □¹ (\ i → u i = v i))
-      (\ s → u' s = v' s)
-      (\ s → match s (point i ⇒ equiv-identity (u i = v i)))
-      (is-covariant-II-Id ⌈𝕀⌉ C is-cov-A u' v')
+      ( equiv-ext-shape-family-fwd 𝕀 □¹ (\ i → u i = v i))
+      ( \ s → u' s = v' s)
+      ( \ s → match s (point i ⇒ equiv-identity (u i = v i)))
+      ( is-covariant-II-Id ⌈𝕀⌉ C is-cov-A u' v')
 
 
 -- Transport on a constant opposite line is the identity.

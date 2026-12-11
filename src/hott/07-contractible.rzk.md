@@ -322,7 +322,7 @@ consider transport in the family `\φ → φ x0 = a` along a path between sectio
   ( b : φ = ψ)
   ( α : φ x0 = a)
   : transport
-      ( (x : X) → E x)
+      ( ( x : X) → E x)
       ( \ χ → χ x0 = a)
       φ ψ b α
     = concat
@@ -345,7 +345,7 @@ consider transport in the family `\φ → φ x0 = a` along a path between sectio
               ( ap ((x : X) → E x) (E x0) φ ψ (\ χ → χ x0) b))
           α)
       ( transport-substitution
-          ( (x : X) → E x)
+          ( ( x : X) → E x)
           ( E x0)
           ( \ z → z = a)
           ( \ χ → χ x0)
@@ -366,7 +366,7 @@ consider transport in the family `\φ → φ x0 = a` along a path between sectio
   ( d=ap : d
       = ap ((x : X) → E x) (E x0) φ ψ (\ χ → χ x0) b)
   : transport
-      ( (x : X) → E x)
+      ( ( x : X) → E x)
       ( \ χ → χ x0 = a)
       φ ψ b
       ( concat (E x0) (φ x0) (ψ x0) a d q)
@@ -418,7 +418,7 @@ universe from `U`.
   ( b : φ = ψ)
   ( α : φ x0 = a)
   : transport
-      ( (x : X) → E x)
+      ( ( x : X) → E x)
       ( \ χ → χ x0 = a)
       φ ψ b α
     = concat
@@ -441,7 +441,7 @@ universe from `U`.
               ( ap ((x : X) → E x) (E x0) φ ψ (\ χ → χ x0) b))
           α)
       ( transport-substitution
-          ( (x : X) → E x)
+          ( ( x : X) → E x)
           ( E x0)
           ( \ z → z = a)
           ( \ χ → χ x0)
@@ -462,7 +462,7 @@ universe from `U`.
   ( d=ap : d
       = ap ((x : X) → E x) (E x0) φ ψ (\ χ → χ x0) b)
   : transport
-      ( (x : X) → E x)
+      ( ( x : X) → E x)
       ( \ χ → χ x0 = a)
       φ ψ b
       ( concat (E x0) (φ x0) (ψ x0) a d q)
